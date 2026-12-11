@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-02-22T11:08:52.082Z",
+  "sampleCount": 20,
+  "recommendedThresholds": {
+    "accept": 79,
+    "review": 53
+  },
+  "configOverrides": {
+    "thresholds": {
+      "minimumAts": 55
+    },
+    "weights": {
+      "smartScreening": {
+        "jobMatch": 0.2198,
+        "ats": 0.5495,
+        "experienceDepth": 0.0879,
+        "evidenceProjects": 0.0879,
+        "freshness": 0.0549
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+*/node_modules/
+*/*/node_modules/
+
+# Build Outputs
+dist/
+*/dist/
+build/
+out/
+.next/
+
+# Python Virtual Environments & Caches
+venv/
+*/venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+*.pyc
+*.pyo
+
+# Environment Variables
+.env
+.env.local
+*.env
+!.env.example
+
+# Heavy Offline Raw Datasets
+*.csv
+*.jsonl
+model-engine/cv-analyzer-engine-v2/esco-csv/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

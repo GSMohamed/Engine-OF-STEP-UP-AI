@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-02-22T11:08:52.081Z",
+  "preset": "growth",
+  "sampleCount": 20,
+  "report": {
+    "recommendation": {
+      "acceptThreshold": 79,
+      "reviewThreshold": 53,
+      "averageUtility": 3.1517,
+      "metrics": {
+        "sampleCount": 20,
+        "mae": 28.65,
+        "rmse": 38.293,
+        "brier": 0.1967,
+        "acceptMetrics": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "accuracy": 1
+        },
+        "confusionMatrix": {
+          "accept": {
+            "accept": 4,
+            "review": 0,
+            "reject": 0
+          },
+          "review": {
+            "accept": 0,
+            "review": 5,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "review": 7,
+            "reject": 4
+          }
+        }
+      }
+    },
+    "weightRecommendation": {
+      "weights": {
+        "jobMatch": 0.2198,
+        "ats": 0.5495,
+        "experienceDepth": 0.0879,
+        "evidenceProjects": 0.0879,
+        "freshness": 0.0549
+      },
+      "objective": 2.6374,
+      "evaluatedCombos": 588
+    },
+    "notes": [
+      "Sample size is small; threshold recommendations are directional, not final."
+    ],
+    "configOverrides": {
+      "thresholds": {
+        "minimumAts": 55
+      },
+      "weights": {
+        "smartScreening": {
+          "jobMatch": 0.2198,
+          "ats": 0.5495,
+          "experienceDepth": 0.0879,
+          "evidenceProjects": 0.0879,
+          "freshness": 0.0549
+        }
+      }
+    }
+  }
+}

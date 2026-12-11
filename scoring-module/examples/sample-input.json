@@ -1,0 +1,121 @@
+{
+  "ats": {
+    "fileName": "Mohamed-Shaban-Resume.pdf",
+    "cvText": "Professional Summary\nData-focused BI Analyst with 4 years of experience...\nSkills\nSQL, Power BI, Python, Data Modeling\nExperience\n- Built dashboards that reduced reporting time by 35%\n- Automated ETL process and cut manual work by 40%",
+    "sectionPresence": {
+      "contactInfo": true,
+      "professionalSummary": true,
+      "skills": true,
+      "workExperience": true,
+      "education": true,
+      "certificationsOrProjects": true
+    },
+    "sectionOrder": ["Contact Information", "Professional Summary", "Skills", "Work Experience", "Education", "Projects"],
+    "formatting": {
+      "isScanned": false,
+      "hasTables": false,
+      "hasTextBoxes": false,
+      "hasMultiColumnLayout": false,
+      "hasDecorativeIcons": false,
+      "hasHeaderFooterNoise": false,
+      "usesAllowedFonts": true,
+      "usesSimpleColors": true
+    },
+    "jobKeywords": ["BI Analyst", "SQL", "Power BI", "Data Visualization", "Dashboard"],
+    "cvKeywords": ["SQL", "Power BI", "Python", "Data Analysis", "Dashboard"],
+    "cvSkills": ["SQL", "Power BI", "Python", "Excel"],
+    "achievements": [
+      "Reduced reporting time by 35%",
+      "Improved data accuracy to 99%",
+      "Saved 120+ hours/month through automation"
+    ]
+  },
+  "jobMatch": {
+    "candidate": {
+      "roleTitle": "BI Analyst",
+      "headline": "Business Intelligence Analyst",
+      "skills": ["SQL", "Power BI", "Python", "Excel", "Data Visualization"],
+      "totalExperienceMonths": 52,
+      "relevantExperienceMonths": 46,
+      "educationLevel": "bachelor",
+      "certifications": ["PL-300"],
+      "preferredEmploymentTypes": ["full_time"],
+      "preferredWorkModes": ["hybrid", "remote"],
+      "location": "Cairo",
+      "profileCompleteness": 0.86,
+      "lastUpdatedAt": "2026-01-10",
+      "projects": [
+        { "name": "Retail KPI Dashboard", "hasQuantifiedImpact": true },
+        { "name": "Automated Revenue Forecasting", "hasQuantifiedImpact": true }
+      ]
+    },
+    "job": {
+      "title": "Business Intelligence Engineer",
+      "description": "Build dashboards and analytics pipelines.",
+      "requiredSkills": ["SQL", "Power BI", "Data Visualization"],
+      "optionalSkills": ["Python", "DAX", "ETL"],
+      "minExperienceMonths": 36,
+      "preferredExperienceMonths": 48,
+      "requiredEducationLevel": "bachelor",
+      "preferredCertifications": ["PL-300"],
+      "employmentType": "full_time",
+      "workMode": "hybrid",
+      "location": "Cairo"
+    }
+  },
+  "smartScreening": {
+    "candidate": {
+      "roleTitle": "BI Analyst",
+      "skills": ["SQL", "Power BI", "Python", "Excel", "Data Visualization"],
+      "totalExperienceMonths": 52,
+      "relevantExperienceMonths": 46,
+      "educationLevel": "bachelor",
+      "certifications": ["PL-300"],
+      "profileCompleteness": 0.86,
+      "lastUpdatedAt": "2026-01-10",
+      "projects": [
+        { "name": "Retail KPI Dashboard", "hasQuantifiedImpact": true },
+        { "name": "Automated Revenue Forecasting", "hasQuantifiedImpact": true }
+      ],
+      "experiences": [
+        {
+          "title": "BI Analyst",
+          "durationMonths": 30,
+          "achievements": ["Reduced reporting time by 35%", "Saved 120+ hours/month"]
+        }
+      ]
+    },
+    "job": {
+      "title": "Business Intelligence Engineer",
+      "description": "Build dashboards and analytics pipelines.",
+      "requiredSkills": ["SQL", "Power BI", "Data Visualization"],
+      "optionalSkills": ["Python", "DAX", "ETL"],
+      "minExperienceMonths": 36,
+      "employmentType": "full_time",
+      "workMode": "hybrid",
+      "location": "Cairo"
+    }
+  },
+  "jobPostQuality": {
+    "title": "Senior BI Engineer",
+    "description": "Responsibilities: Build scalable BI dashboards, optimize ETL, partner with finance and product teams. Requirements: SQL, Power BI, Python, stakeholder communication.",
+    "requirements": [
+      "5+ years experience in BI/Data Analytics",
+      "Strong SQL and Power BI",
+      "Experience with Python and ETL pipelines",
+      "Ability to present insights to stakeholders"
+    ],
+    "responsibilities": [
+      "Build and maintain business dashboards",
+      "Improve data quality and reporting SLAs",
+      "Translate business questions into measurable metrics"
+    ],
+    "salaryMin": 3500,
+    "salaryMax": 5000,
+    "salaryPeriod": "month",
+    "seniority": "senior",
+    "employmentType": "full_time",
+    "workMode": "hybrid",
+    "location": "Cairo"
+  }
+}

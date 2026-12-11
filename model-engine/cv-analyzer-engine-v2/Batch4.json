@@ -1,0 +1,1942 @@
+[
+  {
+    "track_name": "Data Architect",
+    "recommendation_keywords": [
+      "Data Modeling", "Data Warehousing", "Data Lakehouse", "Snowflake", "BigQuery",
+      "Databricks", "Apache Spark", "dbt", "ETL / ELT", "Data Governance",
+      "Master Data Management", "Data Quality", "Metadata Management", "SQL",
+      "Python", "Cloud Data Platforms (AWS / Azure / GCP)", "Kafka", "Data Mesh",
+      "Domain-Driven Design", "Enterprise Architecture (TOGAF)"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Data Architect - Junior",
+        "text": "We are looking for a Junior Data Architect to join our data team.\nResponsibilities:\n• Assist in designing data models.\n• Document data flows and lineage.\n• Support senior architects in platform design.\n• Learn enterprise data standards.\nRequirements: 2-3 years of data engineering or analytics experience, strong SQL skills, and understanding of data warehousing concepts.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Data Architect",
+        "text": "We are looking for a Data Architect with 5-7 years of experience.\nWhat you will do:\n• Design enterprise data architectures.\n• Define data modeling standards.\n• Lead implementation of lakehouse and warehouse solutions.\n• Establish data governance frameworks.\n• Collaborate with business and engineering teams.\nWe value experience with Snowflake, dbt, and Databricks.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Data Architect",
+        "text": "We are looking for a Senior Data Architect to lead enterprise data strategy.\nResponsibilities:\n• Define multi-year data architecture roadmap.\n• Lead a team of data architects.\n• Establish data mesh and domain-driven design principles.\n• Drive cloud data platform adoption.\n• Engage with executive stakeholders.\nRequires 8+ years of experience, with proven enterprise architecture leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Data Architect - Cloud",
+        "text": "We are looking for a Data Architect specialized in cloud data platforms.\n• Design cloud-native data architectures on AWS, Azure, or GCP.\n• Implement data lakehouse patterns.\n• Optimize cost and performance.\n• Establish security and compliance controls.\n• Mentor data engineers.\n5-7 years of experience with strong cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Data Architect - Data Governance",
+        "text": "We are looking for a Data Architect specialized in data governance.\n• Design governance frameworks.\n• Implement metadata management solutions.\n• Define data quality standards.\n• Lead master data management initiatives.\n• Collaborate with compliance teams.\n5-7 years of experience with governance expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Data Architect",
+        "text": "We are looking for a Lead Data Architect to lead a team of architects.\nResponsibilities:\n• Define architecture principles and standards.\n• Lead cross-functional architecture initiatives.\n• Partner with product and engineering leadership.\n• Drive innovation in data platforms.\n• Develop the architecture team.\nRequires 10+ years of experience with leadership track record.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Data Architect - Real-Time",
+        "text": "We are looking for a Data Architect specialized in real-time data.\n• Design streaming data architectures.\n• Implement Kafka and Flink pipelines.\n• Ensure low-latency data delivery.\n• Define event-driven patterns.\n• Optimize performance.\n5-7 years of experience with streaming expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Enterprise Data Architect",
+        "text": "We are looking for an Enterprise Data Architect to define the organization's data blueprint.\nResponsibilities:\n• Align data architecture with business strategy.\n• Apply TOGAF and enterprise architecture frameworks.\n• Govern architectural decisions across domains.\n• Lead data modernization programs.\n• Engage with C-level stakeholders.\nRequires 10+ years of experience including enterprise-level architecture.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Data Architect - Financial Sector",
+        "text": "We are looking for a Data Architect to work in the financial sector.\n• Design regulatory-compliant data architectures.\n• Implement lineage and auditability.\n• Support risk and compliance reporting.\n• Lead data integration across core systems.\n• Document architecture decisions.\n5-7 years of experience with financial data expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Data Architect - Internship",
+        "text": "Paid internship for 3 months in data architecture.\nWhat you will learn:\n• Data modeling fundamentals.\n• Data warehousing concepts.\n• Cloud data platforms.\n• Documentation best practices.\nRequirements: Student or recent graduate with strong SQL and analytical skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Head of Data Architecture",
+        "text": "We are looking for a Head of Data Architecture to lead the practice.\nResponsibilities:\n• Define the data architecture vision at the company level.\n• Lead multiple architecture teams.\n• Govern standards and policies.\n• Drive strategic data initiatives.\n• Collaborate with executive leadership.\nRequires 12+ years of experience including 5 years in management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master data modeling and SQL first. Everything else in data architecture builds on a strong foundation of relational and dimensional modeling.",
+          "topics": ["Relational Data Modeling", "Dimensional Modeling (Kimball)", "Advanced SQL", "Data Warehousing Concepts", "ETL Fundamentals", "Cloud Basics"],
+          "resources": [
+            {"title": "The Data Warehouse Toolkit", "url": "https://www.oreilly.com/library/view/the-data-warehouse/9781118530801/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Classic reference by Ralph Kimball on dimensional modeling."},
+            {"title": "Google Cloud Data Engineering", "url": "https://www.coursera.org/professional-certificates/gcp-data-engineering", "provider": "Google / Coursera", "is_free": false, "language": "en", "notes": "Foundational data engineering on GCP."},
+            {"title": "SQL for Data Analysis - Mode Analytics", "url": "https://mode.com/sql-tutorial/", "provider": "Mode Analytics", "is_free": true, "language": "en", "notes": "Interactive SQL tutorial."}
+          ]
+        },
+        {
+          "advice": "Study existing architectures. Read engineering blogs from Netflix, Uber, Airbnb to understand how real systems are designed.",
+          "topics": ["Data Lake vs Warehouse", "Data Lakehouse Patterns", "Metadata Management", "Data Governance Basics", "Documentation with C4 Model"],
+          "resources": [
+            {"title": "Designing Data-Intensive Applications", "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Essential reference for understanding distributed data systems."},
+            {"title": "Databricks Lakehouse Whitepaper", "url": "https://www.databricks.com/product/data-lakehouse", "provider": "Databricks", "is_free": true, "language": "en", "notes": "Introduction to the lakehouse paradigm."},
+            {"title": "C4 Model", "url": "https://c4model.com/", "provider": "C4 Model", "is_free": true, "language": "en", "notes": "Simple approach to documenting architecture."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from designing tables to designing platforms. Learn how to make architecture decisions and document trade-offs with ADRs.",
+          "topics": ["Data Mesh Principles", "Domain-Driven Design", "Data Contracts", "Advanced dbt", "Snowflake / BigQuery Deep Dive", "Streaming with Kafka"],
+          "resources": [
+            {"title": "Data Mesh - Zhamak Dehghani", "url": "https://www.oreilly.com/library/view/data-mesh/9781492092384/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Reference on data mesh and decentralized data architecture."},
+            {"title": "dbt Learn", "url": "https://learn.getdbt.com/", "provider": "dbt Labs", "is_free": true, "language": "en", "notes": "Learn dbt for building transformation layers."},
+            {"title": "Kafka: The Definitive Guide", "url": "https://www.oreilly.com/library/view/kafka-the-definitive/9781491936153/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Comprehensive Kafka reference."}
+          ]
+        },
+        {
+          "advice": "Architecture is about trade-offs, not perfection. Practice writing Architecture Decision Records (ADRs) for every significant choice.",
+          "topics": ["Architecture Decision Records", "Cost Optimization for Data Platforms", "Data Security and Compliance", "Data Observability", "Advanced Spark Optimization"],
+          "resources": [
+            {"title": "Fundamentals of Data Engineering", "url": "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Modern data engineering and architecture."},
+            {"title": "AWS Well-Architected Framework - Data Analytics Lens", "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/analytics-lens.html", "provider": "AWS", "is_free": true, "language": "en", "notes": "AWS best practices for data architectures."},
+            {"title": "Monte Carlo - Data Observability Guide", "url": "https://www.montecarlodata.com/blog-data-observability/", "provider": "Monte Carlo", "is_free": true, "language": "en", "notes": "Data observability practices."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Think in decades, not quarters. Your architecture will outlive you, so invest heavily in documentation, standards, and mentoring.",
+          "topics": ["Enterprise Architecture (TOGAF)", "Multi-Cloud Data Strategy", "Data Products and Monetization", "Organizational Data Maturity", "Leadership and Team Building"],
+          "resources": [
+            {"title": "TOGAF Standard", "url": "https://www.opengroup.org/togaf", "provider": "Open Group", "is_free": false, "language": "en", "notes": "Enterprise architecture framework."},
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Staff Engineer - Will Larson", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        },
+        {
+          "advice": "Build a system of decision-making that does not depend on you. Empower other architects and engineers to make sound decisions.",
+          "topics": ["Federated Governance", "Data Strategy Alignment", "Executive Communication", "M&A Data Integration", "Vendor and Tool Evaluation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Accelerate", "url": "https://www.oreilly.com/library/view/accelerate/9781457191435/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Measuring high-performing technology organizations."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Computer Vision Engineer",
+    "recommendation_keywords": [
+      "Python", "PyTorch", "TensorFlow", "OpenCV", "CNN", "YOLO", "Detectron2",
+      "Segmentation (U-Net, Mask R-CNN)", "Object Detection", "Image Classification",
+      "Transfer Learning", "Data Augmentation", "CUDA", "TensorRT", "ONNX",
+      "Edge AI (Jetson)", "3D Vision", "SLAM", "Depth Estimation", "Model Optimization"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Computer Vision Engineer - Junior",
+        "text": "We are looking for a Junior Computer Vision Engineer to join our AI team.\nResponsibilities:\n• Build image classification models using PyTorch.\n• Preprocess image data and augment datasets.\n• Evaluate model performance.\n• Document experiments.\nRequirements: 0-2 years of experience, strong Python skills, and understanding of CNN fundamentals.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Computer Vision Engineer",
+        "text": "We are looking for a Computer Vision Engineer with 3-5 years of experience.\nWhat you will do:\n• Develop object detection and segmentation models.\n• Deploy models to production using TensorRT or ONNX.\n• Optimize inference latency on GPUs and edge devices.\n• Collaborate with product and data teams.\nWe value experience with YOLO, Detectron2, and OpenCV.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Computer Vision Engineer",
+        "text": "We are looking for a Senior Computer Vision Engineer to lead vision projects.\nResponsibilities:\n• Lead end-to-end computer vision projects.\n• Design multi-modal systems.\n• Mentor junior engineers.\n• Define evaluation metrics and datasets.\n• Collaborate with research and product teams.\nRequires 6+ years of experience with production CV systems.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Computer Vision Engineer - Edge AI",
+        "text": "We are looking for a CV Engineer specialized in edge deployment.\n• Deploy models on NVIDIA Jetson and similar hardware.\n• Quantize and prune models.\n• Optimize inference performance.\n• Build edge inference pipelines.\n• Collaborate with hardware teams.\n3-5 years of experience with edge AI expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Computer Vision Engineer - 3D Vision",
+        "text": "We are looking for a CV Engineer specialized in 3D vision.\n• Develop depth estimation and SLAM algorithms.\n• Work with point clouds.\n• Implement multi-view geometry.\n• Optimize 3D reconstruction.\n• Collaborate with robotics teams.\n3-5 years of experience with 3D vision expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Computer Vision Engineer",
+        "text": "We are looking for a Lead CV Engineer to lead a vision team.\nResponsibilities:\n• Define the vision roadmap.\n• Lead a team of CV engineers.\n• Partner with product and research.\n• Drive innovation in vision systems.\n• Recruit and develop talent.\nRequires 8+ years of experience with team leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Computer Vision Engineer - Healthcare Imaging",
+        "text": "We are looking for a CV Engineer in healthcare imaging.\n• Develop medical image analysis models.\n• Work with DICOM data.\n• Ensure regulatory compliance.\n• Collaborate with radiologists.\n• Document model performance.\n3-5 years of experience with medical imaging expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Computer Vision Engineer - Autonomous Systems",
+        "text": "We are looking for a CV Engineer for autonomous systems.\n• Develop perception systems for autonomous vehicles.\n• Implement sensor fusion.\n• Optimize real-time inference.\n• Collaborate with robotics teams.\n• Document pipelines.\n3-5 years of experience with autonomous systems.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Computer Vision Engineer - Internship",
+        "text": "Paid internship for 3 months in computer vision.\nWhat you will learn:\n• CNN fundamentals.\n• PyTorch workflows.\n• Data augmentation.\n• Model evaluation.\nRequirements: Student or recent graduate with strong Python and ML fundamentals.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Computer Vision Engineer",
+        "text": "We are looking for a Principal CV Engineer to define the technical vision.\nResponsibilities:\n• Set the long-term CV technical direction.\n• Lead multiple teams.\n• Represent the company in research communities.\n• Drive innovation and patents.\n• Mentor senior engineers.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Computer Vision",
+        "text": "We are looking for a Head of Computer Vision to lead the practice.\nResponsibilities:\n• Define the CV vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets and resources.\n• Build partnerships and talent pipelines.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Build strong Python and deep learning fundamentals before specializing. Computer vision is applied deep learning — master the basics first.",
+          "topics": ["Python & NumPy", "Deep Learning Fundamentals", "CNNs", "PyTorch Basics", "Image Processing with OpenCV", "Data Augmentation"],
+          "resources": [
+            {"title": "Deep Learning Specialization", "url": "https://www.coursera.org/specializations/deep-learning", "provider": "DeepLearning.AI / Coursera", "is_free": false, "language": "en", "notes": "Foundational deep learning specialization."},
+            {"title": "Fast.ai Practical Deep Learning", "url": "https://course.fast.ai/", "provider": "Fast.ai", "is_free": true, "language": "en", "notes": "Practical hands-on deep learning course."},
+            {"title": "OpenCV Documentation", "url": "https://docs.opencv.org/", "provider": "OpenCV", "is_free": true, "language": "en", "notes": "Official OpenCV reference."}
+          ]
+        },
+        {
+          "advice": "Build projects on Kaggle and reproduce papers. Reading and implementing classic CV papers accelerates your growth dramatically.",
+          "topics": ["Object Detection (YOLO, Faster R-CNN)", "Segmentation (U-Net, Mask R-CNN)", "Transfer Learning", "Model Evaluation Metrics", "Kaggle Competitions"],
+          "resources": [
+            {"title": "PyTorch Official Tutorials", "url": "https://pytorch.org/tutorials/", "provider": "PyTorch", "is_free": true, "language": "en", "notes": "Official PyTorch tutorials including CV."},
+            {"title": "Papers with Code - Computer Vision", "url": "https://paperswithcode.com/area/computer-vision", "provider": "Papers with Code", "is_free": true, "language": "en", "notes": "Latest CV papers with implementations."},
+            {"title": "Kaggle Computer Vision Courses", "url": "https://www.kaggle.com/learn/computer-vision", "provider": "Kaggle", "is_free": true, "language": "en", "notes": "Free hands-on CV course."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from model accuracy to production performance. Learn optimization, quantization, and deployment.",
+          "topics": ["TensorRT", "ONNX", "Model Quantization and Pruning", "Edge AI (Jetson)", "Multi-GPU Training", "MLOps for CV"],
+          "resources": [
+            {"title": "NVIDIA Deep Learning Institute", "url": "https://www.nvidia.com/en-us/training/", "provider": "NVIDIA", "is_free": false, "language": "en", "notes": "NVIDIA courses on GPU and edge AI."},
+            {"title": "TensorRT Developer Guide", "url": "https://docs.nvidia.com/deeplearning/tensorrt/", "provider": "NVIDIA", "is_free": true, "language": "en", "notes": "Official TensorRT documentation."},
+            {"title": "Full Stack Deep Learning", "url": "https://fullstackdeeplearning.com/", "provider": "Full Stack Deep Learning", "is_free": true, "language": "en", "notes": "Building deep learning systems in production."}
+          ]
+        },
+        {
+          "advice": "Specialize in a domain — autonomous systems, healthcare, retail. Domain expertise is more valuable than generic CV skills.",
+          "topics": ["3D Vision", "SLAM", "Sensor Fusion", "Multi-Modal Models", "Vision Transformers (ViT)"],
+          "resources": [
+            {"title": "Multiple View Geometry in Computer Vision", "url": "https://www.robots.ox.ac.uk/~vgg/hzbook/", "provider": "Cambridge University Press", "is_free": false, "language": "en", "notes": "Classic reference on 3D vision."},
+            {"title": "Vision Transformer Paper", "url": "https://arxiv.org/abs/2010.11929", "provider": "arXiv", "is_free": true, "language": "en", "notes": "Foundational ViT paper."},
+            {"title": "Autoware Foundation", "url": "https://www.autoware.org/", "provider": "Autoware", "is_free": true, "language": "en", "notes": "Open-source autonomous driving stack."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from delivering models to setting vision strategy. Great CV leaders connect technical work to business outcomes.",
+          "topics": ["Vision System Architecture", "Team Leadership", "Research Direction", "Cross-functional Collaboration"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Designing Machine Learning Systems", "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Building production ML systems."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        },
+        {
+          "advice": "Contribute to the research community. Publishing and presenting positions you as a leader and attracts top talent.",
+          "topics": ["Advanced Research Methods", "Patents and Publications", "Recruiting Senior Talent", "Executive Communication"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "CVPR Conference Proceedings", "url": "https://openaccess.thecvf.com/", "provider": "CVPR", "is_free": true, "language": "en", "notes": "Latest computer vision research."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "DevSecOps Engineer",
+    "recommendation_keywords": [
+      "CI/CD Security", "SAST", "DAST", "SCA", "Container Security", "Kubernetes Security",
+      "IaC Scanning (Checkov, tfsec)", "Secrets Management (Vault)", "OWASP Top 10",
+      "Supply Chain Security (SLSA)", "SBOM", "Policy as Code (OPA)", "Zero Trust",
+      "Cloud Security (AWS / Azure / GCP)", "Terraform", "Docker", "Kubernetes",
+      "Python / Go", "Threat Modeling", "Compliance Automation"
+    ],
+    "job_descriptions": [
+      {
+        "title": "DevSecOps Engineer - Junior",
+        "text": "We are looking for a Junior DevSecOps Engineer to join our platform security team.\nResponsibilities:\n• Integrate SAST and DAST tools into CI/CD pipelines.\n• Triage security findings.\n• Maintain secrets management.\n• Document security processes.\nRequirements: 0-2 years of experience, understanding of CI/CD, and familiarity with OWASP Top 10.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "DevSecOps Engineer",
+        "text": "We are looking for a DevSecOps Engineer with 3-5 years of experience.\nWhat you will do:\n• Build security pipelines for container and Kubernetes workloads.\n• Implement IaC scanning and policy as code.\n• Manage secrets with Vault or cloud KMS.\n• Automate compliance checks.\n• Partner with development teams.\nWe value experience with OPA, Trivy, and Terraform.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior DevSecOps Engineer",
+        "text": "We are looking for a Senior DevSecOps Engineer to lead security automation.\nResponsibilities:\n• Define DevSecOps strategy and standards.\n• Lead a team of engineers.\n• Implement supply chain security (SLSA, SBOM).\n• Drive threat modeling practices.\n• Engage with auditors and leadership.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "DevSecOps Engineer - Kubernetes Security",
+        "text": "We are looking for a DevSecOps Engineer specialized in Kubernetes security.\n• Harden Kubernetes clusters.\n• Implement admission controllers.\n• Enforce network policies.\n• Scan container images.\n• Automate compliance.\n3-5 years of experience with strong Kubernetes expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "DevSecOps Engineer - Cloud Security",
+        "text": "We are looking for a DevSecOps Engineer specialized in cloud security.\n• Secure multi-cloud environments.\n• Implement CSPM tools.\n• Automate security controls with Terraform.\n• Lead incident response in the cloud.\n• Document security architectures.\n3-5 years of experience with cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead DevSecOps Engineer",
+        "text": "We are looking for a Lead DevSecOps Engineer to lead a security engineering team.\nResponsibilities:\n• Define the security engineering roadmap.\n• Lead multiple engineers.\n• Drive cross-team security initiatives.\n• Partner with CISO and engineering leadership.\n• Mentor engineers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "DevSecOps Engineer - Financial Sector",
+        "text": "We are looking for a DevSecOps Engineer in the financial sector.\n• Implement compliance automation (PCI-DSS, SOC2).\n• Secure pipelines and infrastructure.\n• Lead threat modeling.\n• Collaborate with auditors.\n• Document controls.\n3-5 years of experience with financial compliance.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "DevSecOps Engineer - Supply Chain Security",
+        "text": "We are looking for a DevSecOps Engineer specialized in supply chain security.\n• Implement SLSA framework.\n• Generate and manage SBOMs.\n• Sign artifacts (Sigstore, Cosign).\n• Automate provenance.\n• Partner with development teams.\n3-5 years of experience with supply chain expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior DevSecOps Engineer - Internship",
+        "text": "Paid internship for 3 months in DevSecOps.\nWhat you will learn:\n• CI/CD fundamentals.\n• SAST and DAST tools.\n• Secrets management.\n• Container basics.\nRequirements: Student or recent graduate with strong Linux and scripting skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal DevSecOps Engineer",
+        "text": "We are looking for a Principal DevSecOps Engineer to define the technical vision.\nResponsibilities:\n• Set long-term DevSecOps direction.\n• Lead architecture for security automation.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of DevSecOps",
+        "text": "We are looking for a Head of DevSecOps to lead the practice.\nResponsibilities:\n• Define the DevSecOps vision across the company.\n• Lead multiple teams.\n• Align with business and security objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master Linux, networking, and scripting before diving into security tooling. Foundations matter more than tools.",
+          "topics": ["Linux Administration", "Bash and Python Scripting", "Networking Fundamentals", "CI/CD Basics (GitHub Actions)", "Docker Fundamentals", "OWASP Top 10"],
+          "resources": [
+            {"title": "Linux Journey", "url": "https://linuxjourney.com/", "provider": "Linux Journey", "is_free": true, "language": "en", "notes": "Interactive Linux learning."},
+            {"title": "GitHub Actions Documentation", "url": "https://docs.github.com/en/actions", "provider": "GitHub", "is_free": true, "language": "en", "notes": "Learn CI/CD with GitHub Actions."},
+            {"title": "OWASP Top 10", "url": "https://owasp.org/www-project-top-ten/", "provider": "OWASP", "is_free": true, "language": "en", "notes": "Top 10 web application security risks."}
+          ]
+        },
+        {
+          "advice": "Build a home lab and integrate security tools into a sample pipeline. Hands-on practice is essential.",
+          "topics": ["SAST (Semgrep, SonarQube)", "DAST (ZAP)", "SCA (Dependabot, Snyk)", "Secrets Scanning (Gitleaks)", "Container Scanning (Trivy)"],
+          "resources": [
+            {"title": "OWASP ZAP", "url": "https://www.zaproxy.org/", "provider": "OWASP", "is_free": true, "language": "en", "notes": "Free DAST tool."},
+            {"title": "Semgrep Documentation", "url": "https://semgrep.dev/docs/", "provider": "Semgrep", "is_free": true, "language": "en", "notes": "Fast static analysis tool."},
+            {"title": "Trivy Documentation", "url": "https://aquasecurity.github.io/trivy/", "provider": "Aqua Security", "is_free": true, "language": "en", "notes": "Vulnerability scanner for containers."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Shift from adding tools to embedding security into the developer workflow. Developer experience is a security control.",
+          "topics": ["Kubernetes Security", "Policy as Code (OPA, Kyverno)", "Secrets Management (Vault)", "IaC Scanning (Checkov, tfsec)", "Threat Modeling", "CSPM"],
+          "resources": [
+            {"title": "Kubernetes Security Documentation", "url": "https://kubernetes.io/docs/concepts/security/", "provider": "Kubernetes", "is_free": true, "language": "en", "notes": "Official Kubernetes security docs."},
+            {"title": "HashiCorp Vault Learn", "url": "https://developer.hashicorp.com/vault/tutorials", "provider": "HashiCorp", "is_free": true, "language": "en", "notes": "Learn secrets management with Vault."},
+            {"title": "OPA Documentation", "url": "https://www.openpolicyagent.org/docs/", "provider": "Open Policy Agent", "is_free": true, "language": "en", "notes": "Policy as code with OPA."}
+          ]
+        },
+        {
+          "advice": "Learn to think like an attacker. Threat modeling is more valuable than a hundred security tools.",
+          "topics": ["Threat Modeling (STRIDE)", "Attack Surface Analysis", "Zero Trust Architecture", "Supply Chain Security (SLSA, SBOM)", "Incident Response in Cloud"],
+          "resources": [
+            {"title": "Threat Modeling - Adam Shostack", "url": "https://www.oreilly.com/library/view/threat-modeling/9781118810049/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Practical threat modeling guide."},
+            {"title": "SLSA Framework", "url": "https://slsa.dev/", "provider": "SLSA", "is_free": true, "language": "en", "notes": "Supply chain security framework."},
+            {"title": "Google BeyondCorp Paper", "url": "https://cloud.google.com/beyondcorp", "provider": "Google", "is_free": true, "language": "en", "notes": "Zero trust reference architecture."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from securing systems to securing the organization. Your biggest lever is influencing engineering culture and priorities.",
+          "topics": ["Security Program Leadership", "Executive Communication", "Compliance Automation", "Cross-team Security Strategy"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Security Engineering - Ross Anderson", "url": "https://www.cl.cam.ac.uk/~rja14/book.html", "provider": "Cambridge", "is_free": true, "language": "en", "notes": "Comprehensive security engineering reference."},
+            {"title": "The CISO's Guide to Success", "url": "https://www.oreilly.com/library/view/the-cisos-guide/9781484226179/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide for security leaders."}
+          ]
+        },
+        {
+          "advice": "Build a security program that scales without you. Empower product teams to own their security outcomes.",
+          "topics": ["Security Champions Programs", "Platform Security Strategy", "M&A Security Integration", "Vendor Security Evaluation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Cloud Security Engineer",
+    "recommendation_keywords": [
+      "AWS Security", "Azure Security", "GCP Security", "IAM", "CSPM", "CWPP", "CIEM",
+      "Zero Trust", "Encryption (KMS, TLS)", "Network Security in Cloud", "VPC Design",
+      "WAF / DDoS Protection", "Container Security", "Kubernetes Security", "Terraform",
+      "Python / Go", "Threat Detection (GuardDuty, Defender)", "Compliance (SOC2, ISO)",
+      "Incident Response in Cloud", "Cloud Forensics"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Cloud Security Engineer - Junior",
+        "text": "We are looking for a Junior Cloud Security Engineer to join our security team.\nResponsibilities:\n• Assist in securing cloud accounts.\n• Configure IAM policies.\n• Review cloud security findings.\n• Document security controls.\nRequirements: 0-2 years of experience, understanding of cloud fundamentals, and familiarity with AWS or Azure security services.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Cloud Security Engineer",
+        "text": "We are looking for a Cloud Security Engineer with 3-5 years of experience.\nWhat you will do:\n• Design secure cloud architectures.\n• Implement CSPM and CIEM solutions.\n• Automate security controls with Terraform.\n• Lead cloud incident response.\n• Partner with cloud engineering teams.\nWe value experience with AWS Security Hub, GuardDuty, and IAM.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Cloud Security Engineer",
+        "text": "We are looking for a Senior Cloud Security Engineer to lead cloud security initiatives.\nResponsibilities:\n• Define cloud security standards.\n• Lead a team of engineers.\n• Drive zero trust adoption.\n• Automate compliance.\n• Engage with auditors and executives.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Cloud Security Engineer - AWS",
+        "text": "We are looking for a Cloud Security Engineer specialized in AWS.\n• Design secure AWS architectures.\n• Implement IAM best practices.\n• Deploy GuardDuty, Security Hub, Macie.\n• Automate security with Terraform.\n• Lead incident response.\n3-5 years of experience with AWS expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Cloud Security Engineer - Kubernetes",
+        "text": "We are looking for a Cloud Security Engineer specialized in Kubernetes.\n• Harden Kubernetes clusters.\n• Implement runtime security (Falco).\n• Enforce admission policies.\n• Scan container images.\n• Automate compliance.\n3-5 years of experience with strong Kubernetes expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Cloud Security Engineer",
+        "text": "We are looking for a Lead Cloud Security Engineer to lead a security team.\nResponsibilities:\n• Define the cloud security roadmap.\n• Lead engineers.\n• Drive cross-cloud security strategy.\n• Partner with CISO and cloud leadership.\n• Mentor engineers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Cloud Security Engineer - Financial Sector",
+        "text": "We are looking for a Cloud Security Engineer in the financial sector.\n• Secure regulated cloud workloads.\n• Implement compliance controls (PCI-DSS, SOC2).\n• Lead audits.\n• Automate evidence collection.\n• Document controls.\n3-5 years of experience with financial compliance.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Cloud Security Engineer - Multi-Cloud",
+        "text": "We are looking for a Cloud Security Engineer specialized in multi-cloud.\n• Secure AWS, Azure, and GCP.\n• Standardize security controls.\n• Implement CSPM across clouds.\n• Automate compliance.\n• Collaborate with platform teams.\n3-5 years of experience with multi-cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Cloud Security Engineer - Internship",
+        "text": "Paid internship for 3 months in cloud security.\nWhat you will learn:\n• Cloud fundamentals.\n• IAM policies.\n• Security services.\n• Cloud networking.\nRequirements: Student or recent graduate with cloud and security basics.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Cloud Security Engineer",
+        "text": "We are looking for a Principal Cloud Security Engineer to define the technical vision.\nResponsibilities:\n• Set long-term cloud security direction.\n• Lead architecture for security controls.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Cloud Security",
+        "text": "We are looking for a Head of Cloud Security to lead the practice.\nResponsibilities:\n• Define the cloud security vision.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master one cloud deeply before branching out. AWS is the most common entry point, but any major cloud will build transferable skills.",
+          "topics": ["AWS Fundamentals", "IAM Basics", "VPC Networking", "Encryption (KMS, TLS)", "Cloud Security Services (GuardDuty, Security Hub)", "Linux and Networking"],
+          "resources": [
+            {"title": "AWS Security Fundamentals", "url": "https://aws.amazon.com/training/digital/aws-security-fundamentals/", "provider": "AWS", "is_free": true, "language": "en", "notes": "Free AWS security course."},
+            {"title": "Microsoft Learn - Azure Security", "url": "https://learn.microsoft.com/en-us/training/paths/secure-your-cloud-azure/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Azure cloud security fundamentals."},
+            {"title": "CompTIA Security+ (Professor Messer)", "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/", "provider": "Professor Messer", "is_free": true, "language": "en", "notes": "Security fundamentals."}
+          ]
+        },
+        {
+          "advice": "Build a home lab with a cloud account and practice IAM, network security, and logging. Hands-on practice is critical.",
+          "topics": ["Advanced IAM", "CloudTrail and Logging", "Cloud Networking Security", "Terraform Basics", "Cloud Security Posture Management"],
+          "resources": [
+            {"title": "AWS Well-Architected Security Pillar", "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html", "provider": "AWS", "is_free": true, "language": "en", "notes": "AWS security best practices."},
+            {"title": "Terraform Up & Running", "url": "https://www.oreilly.com/library/view/terraform-up-and/9781098116743/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Learn infrastructure as code."},
+            {"title": "Cloud Security Alliance", "url": "https://cloudsecurityalliance.org/", "provider": "CSA", "is_free": true, "language": "en", "notes": "Cloud security research and guidance."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Shift from implementing controls to automating them. Policy as code and CI/CD security are the future.",
+          "topics": ["CSPM / CIEM / CWPP", "Policy as Code (OPA)", "Kubernetes Security", "Container Security", "Cloud Incident Response", "Cloud Forensics"],
+          "resources": [
+            {"title": "Falco Documentation", "url": "https://falco.org/docs/", "provider": "Falco", "is_free": true, "language": "en", "notes": "Runtime security for Kubernetes."},
+            {"title": "AWS Security Hub", "url": "https://docs.aws.amazon.com/securityhub/", "provider": "AWS", "is_free": true, "language": "en", "notes": "Centralized security findings."},
+            {"title": "Cloud Security Podcast", "url": "https://cloudsecuritypodcast.tv/", "provider": "Google Cloud", "is_free": true, "language": "en", "notes": "Cloud security topics with experts."}
+          ]
+        },
+        {
+          "advice": "Learn threat detection and incident response in the cloud. Building detection engineering skills elevates your value.",
+          "topics": ["Detection Engineering in Cloud", "Cloud SIEM", "GuardDuty / Defender for Cloud", "Zero Trust Architecture", "Compliance Automation"],
+          "resources": [
+            {"title": "AWS GuardDuty Documentation", "url": "https://docs.aws.amazon.com/guardduty/", "provider": "AWS", "is_free": true, "language": "en", "notes": "Threat detection service."},
+            {"title": "Microsoft Defender for Cloud", "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Cloud security posture and workload protection."},
+            {"title": "Google BeyondCorp", "url": "https://cloud.google.com/beyondcorp", "provider": "Google", "is_free": true, "language": "en", "notes": "Zero trust reference architecture."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from securing infrastructure to shaping security strategy. Influence how the organization builds and operates.",
+          "topics": ["Cloud Security Strategy", "Executive Communication", "Regulatory Compliance", "Team Leadership"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Security Engineering - Ross Anderson", "url": "https://www.cl.cam.ac.uk/~rja14/book.html", "provider": "Cambridge", "is_free": true, "language": "en", "notes": "Comprehensive security engineering reference."},
+            {"title": "The CISO's Guide to Success", "url": "https://www.oreilly.com/library/view/the-cisos-guide/9781484226179/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide for security leaders."}
+          ]
+        },
+        {
+          "advice": "Build a security program that scales without you. Empower cloud teams to own their security outcomes.",
+          "topics": ["Security Champions Programs", "Cloud Security Architecture", "M&A Security Integration", "Vendor Security Evaluation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Platform Engineer",
+    "recommendation_keywords": [
+      "Kubernetes", "Docker", "Terraform", "Helm", "ArgoCD", "GitOps", "Backstage",
+      "CI/CD (GitHub Actions, GitLab CI)", "AWS / GCP / Azure", "Python / Go",
+      "Linux", "Networking", "Observability (Prometheus, Grafana)", "Service Mesh (Istio)",
+      "Developer Experience (DevEx)", "Self-Service Platforms", "Golden Paths",
+      "Multi-tenancy", "Cost Optimization", "Security as Code"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Platform Engineer - Junior",
+        "text": "We are looking for a Junior Platform Engineer to join our platform team.\nResponsibilities:\n• Build and maintain Kubernetes clusters.\n• Support developer teams on platform usage.\n• Automate with Terraform and Helm.\n• Document runbooks.\nRequirements: 0-2 years of experience, strong Linux skills, and understanding of container fundamentals.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Platform Engineer",
+        "text": "We are looking for a Platform Engineer with 3-5 years of experience.\nWhat you will do:\n• Build internal developer platforms.\n• Operate multi-tenant Kubernetes clusters.\n• Implement GitOps workflows with ArgoCD.\n• Improve developer experience.\n• Partner with product teams.\nWe value experience with Backstage, ArgoCD, and Terraform.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Platform Engineer",
+        "text": "We are looking for a Senior Platform Engineer to lead platform initiatives.\nResponsibilities:\n• Define platform architecture.\n• Lead a team of engineers.\n• Drive developer experience improvements.\n• Establish golden paths.\n• Engage with stakeholders.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Platform Engineer - Kubernetes",
+        "text": "We are looking for a Platform Engineer specialized in Kubernetes.\n• Operate large-scale Kubernetes clusters.\n• Implement cluster autoscaling.\n• Optimize resource usage.\n• Enforce security policies.\n• Build self-service tooling.\n3-5 years of experience with deep Kubernetes expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Platform Engineer - Developer Experience",
+        "text": "We are looking for a Platform Engineer specialized in DevEx.\n• Build internal developer portals (Backstage).\n• Define golden paths.\n• Reduce developer friction.\n• Measure DevEx metrics.\n• Partner with developer teams.\n3-5 years of experience with DevEx focus.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Platform Engineer",
+        "text": "We are looking for a Lead Platform Engineer to lead the platform team.\nResponsibilities:\n• Define the platform roadmap.\n• Lead engineers.\n• Drive cross-team platform adoption.\n• Partner with engineering leadership.\n• Mentor engineers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Platform Engineer - GitOps",
+        "text": "We are looking for a Platform Engineer specialized in GitOps.\n• Implement GitOps workflows.\n• Manage ArgoCD and Flux.\n• Automate deployments.\n• Ensure auditability.\n• Document workflows.\n3-5 years of experience with GitOps expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Platform Engineer - Multi-Cloud",
+        "text": "We are looking for a Platform Engineer specialized in multi-cloud.\n• Build platform abstractions across clouds.\n• Standardize tooling.\n• Automate with Terraform.\n• Optimize cost.\n• Collaborate with teams.\n3-5 years of experience with multi-cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Platform Engineer - Internship",
+        "text": "Paid internship for 3 months in platform engineering.\nWhat you will learn:\n• Kubernetes fundamentals.\n• Docker.\n• Terraform basics.\n• CI/CD.\nRequirements: Student or recent graduate with strong Linux skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Platform Engineer",
+        "text": "We are looking for a Principal Platform Engineer to define the technical vision.\nResponsibilities:\n• Set long-term platform direction.\n• Lead architecture across teams.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Platform Engineering",
+        "text": "We are looking for a Head of Platform Engineering to lead the practice.\nResponsibilities:\n• Define the platform vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master Linux, networking, and container fundamentals first. Kubernetes is easy to use badly; solid foundations prevent that.",
+          "topics": ["Linux Administration", "Networking Fundamentals", "Docker", "Kubernetes Basics", "Terraform Basics", "CI/CD (GitHub Actions)"],
+          "resources": [
+            {"title": "Kubernetes Documentation", "url": "https://kubernetes.io/docs/home/", "provider": "Kubernetes", "is_free": true, "language": "en", "notes": "Official Kubernetes docs."},
+            {"title": "Docker Get Started", "url": "https://docs.docker.com/get-started/", "provider": "Docker", "is_free": true, "language": "en", "notes": "Official Docker tutorial."},
+            {"title": "Terraform Learn", "url": "https://developer.hashicorp.com/terraform/tutorials", "provider": "HashiCorp", "is_free": true, "language": "en", "notes": "Learn Terraform from the official tutorials."}
+          ]
+        },
+        {
+          "advice": "Build a home Kubernetes cluster and deploy real workloads. The best platform engineers run what they build.",
+          "topics": ["Helm", "Advanced Kubernetes", "Prometheus and Grafana", "Ingress Controllers", "Certificate Management"],
+          "resources": [
+            {"title": "Helm Documentation", "url": "https://helm.sh/docs/", "provider": "Helm", "is_free": true, "language": "en", "notes": "Helm package manager."},
+            {"title": "Prometheus Documentation", "url": "https://prometheus.io/docs/", "provider": "Prometheus", "is_free": true, "language": "en", "notes": "Monitoring and alerting."},
+            {"title": "Cert-Manager Documentation", "url": "https://cert-manager.io/docs/", "provider": "Cert-Manager", "is_free": true, "language": "en", "notes": "Certificate management for Kubernetes."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Shift from running infrastructure to building self-service platforms. Developer experience is the product.",
+          "topics": ["Backstage", "GitOps (ArgoCD)", "Multi-tenancy", "Service Mesh (Istio)", "Golden Paths", "Cost Optimization"],
+          "resources": [
+            {"title": "Backstage Documentation", "url": "https://backstage.io/docs/", "provider": "Backstage", "is_free": true, "language": "en", "notes": "Internal developer portal."},
+            {"title": "ArgoCD Documentation", "url": "https://argo-cd.readthedocs.io/", "provider": "ArgoCD", "is_free": true, "language": "en", "notes": "GitOps continuous delivery."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."}
+          ]
+        },
+        {
+          "advice": "Treat developers as your customers. Measure Developer Experience with DORA metrics and act on them.",
+          "topics": ["DORA Metrics", "SPACE Framework", "Developer Portals", "Platform as a Product", "Backstage Plugins"],
+          "resources": [
+            {"title": "Accelerate", "url": "https://www.oreilly.com/library/view/accelerate/9781457191435/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "DORA metrics and high-performing teams."},
+            {"title": "Google Cloud Platform Engineering", "url": "https://cloud.google.com/architecture/devops", "provider": "Google Cloud", "is_free": true, "language": "en", "notes": "Google DevOps research."},
+            {"title": "Humanitec - Platform Engineering", "url": "https://humanitec.com/blog", "provider": "Humanitec", "is_free": true, "language": "en", "notes": "Platform engineering best practices."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from building the platform to shaping its strategy. Align platform investments with business outcomes.",
+          "topics": ["Platform Strategy", "Executive Communication", "Team Leadership", "Platform Economics"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Platform Engineering Maturity Model", "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/", "provider": "CNCF", "is_free": true, "language": "en", "notes": "CNCF platform engineering whitepaper."}
+          ]
+        },
+        {
+          "advice": "Build a platform organization that scales without you. Empower platform teams to make decisions.",
+          "topics": ["Platform Organization Design", "Cross-team Strategy", "Vendor Evaluation", "Multi-year Roadmap"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."},
+            {"title": "Platformcon Talks", "url": "https://platformcon.com/", "provider": "PlatformCon", "is_free": true, "language": "en", "notes": "Annual platform engineering conference."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "IAM Engineer",
+    "recommendation_keywords": [
+      "Identity and Access Management (IAM)", "SSO", "OAuth 2.0", "OpenID Connect (OIDC)",
+      "SAML", "LDAP", "Active Directory", "Azure AD / Entra ID", "Okta", "Ping Identity",
+      "Keycloak", "Privileged Access Management (PAM)", "Multi-Factor Authentication (MFA)",
+      "Role-Based Access Control (RBAC)", "Attribute-Based Access Control (ABAC)",
+      "Zero Trust", "Identity Governance", "CIAM", "PKI", "Secrets Management"
+    ],
+    "job_descriptions": [
+      {
+        "title": "IAM Engineer - Junior",
+        "text": "We are looking for a Junior IAM Engineer to join our identity team.\nResponsibilities:\n• Support SSO integrations.\n• Configure MFA policies.\n• Manage user lifecycle (joiner/mover/leaver).\n• Troubleshoot identity issues.\nRequirements: 0-2 years of experience, understanding of Active Directory, and familiarity with OAuth or SAML.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "IAM Engineer",
+        "text": "We are looking for an IAM Engineer with 3-5 years of experience.\nWhat you will do:\n• Implement SSO with OIDC and SAML.\n• Design RBAC and ABAC policies.\n• Automate identity lifecycle.\n• Integrate with Okta or Entra ID.\n• Partner with security and application teams.\nWe value experience with Okta, Keycloak, and PAM.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior IAM Engineer",
+        "text": "We are looking for a Senior IAM Engineer to lead identity initiatives.\nResponsibilities:\n• Define IAM architecture and standards.\n• Lead a team of engineers.\n• Drive zero trust and CIAM programs.\n• Implement identity governance.\n• Engage with auditors.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "IAM Engineer - Okta",
+        "text": "We are looking for an IAM Engineer specialized in Okta.\n• Configure Okta SSO and MFA.\n• Automate user provisioning with SCIM.\n• Integrate applications.\n• Implement lifecycle management.\n• Document configurations.\n3-5 years of experience with Okta expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "IAM Engineer - Privileged Access Management",
+        "text": "We are looking for an IAM Engineer specialized in PAM.\n• Implement PAM solutions (CyberArk, BeyondTrust).\n• Manage privileged accounts.\n• Implement session recording.\n• Automate credential rotation.\n• Document processes.\n3-5 years of experience with PAM expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead IAM Engineer",
+        "text": "We are looking for a Lead IAM Engineer to lead the identity team.\nResponsibilities:\n• Define the IAM roadmap.\n• Lead engineers.\n• Drive cross-team identity strategy.\n• Partner with security leadership.\n• Mentor engineers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "IAM Engineer - Customer Identity (CIAM)",
+        "text": "We are looking for an IAM Engineer specialized in CIAM.\n• Design customer identity flows.\n• Implement OIDC and OAuth for customers.\n• Support social login and progressive profiling.\n• Ensure privacy and consent.\n• Document architectures.\n3-5 years of experience with CIAM expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "IAM Engineer - Zero Trust",
+        "text": "We are looking for an IAM Engineer specialized in zero trust.\n• Implement zero trust identity controls.\n• Design conditional access policies.\n• Integrate device trust.\n• Automate identity risk scoring.\n• Document architectures.\n3-5 years of experience with zero trust expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior IAM Engineer - Internship",
+        "text": "Paid internship for 3 months in IAM.\nWhat you will learn:\n• Identity fundamentals.\n• SSO basics.\n• Active Directory.\n• MFA configuration.\nRequirements: Student or recent graduate with security and networking basics.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal IAM Engineer",
+        "text": "We are looking for a Principal IAM Engineer to define the technical vision.\nResponsibilities:\n• Set long-term IAM direction.\n• Lead architecture across the company.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of IAM",
+        "text": "We are looking for a Head of IAM to lead the practice.\nResponsibilities:\n• Define the IAM vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Learn identity fundamentals before tools. Understanding authentication, authorization, and directory services is essential.",
+          "topics": ["Authentication vs Authorization", "Active Directory", "LDAP", "SSO Fundamentals", "OAuth 2.0 Basics", "MFA"],
+          "resources": [
+            {"title": "Microsoft Learn - Identity and Access", "url": "https://learn.microsoft.com/en-us/entra/identity/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Microsoft Entra identity documentation."},
+            {"title": "OAuth 2.0 Simplified", "url": "https://www.oauth.com/", "provider": "OAuth.com", "is_free": true, "language": "en", "notes": "Practical guide to OAuth 2.0."},
+            {"title": "Okta Developer", "url": "https://developer.okta.com/", "provider": "Okta", "is_free": true, "language": "en", "notes": "Okta developer resources."}
+          ]
+        },
+        {
+          "advice": "Build small integrations with OIDC and SAML. Hands-on experience with real identity providers is essential.",
+          "topics": ["OIDC Deep Dive", "SAML 2.0", "SCIM Provisioning", "Directory Integration", "Application Onboarding"],
+          "resources": [
+            {"title": "Auth0 Identity Fundamentals", "url": "https://auth0.com/docs/", "provider": "Auth0", "is_free": true, "language": "en", "notes": "Auth0 documentation and guides."},
+            {"title": "Keycloak Documentation", "url": "https://www.keycloak.org/documentation", "provider": "Keycloak", "is_free": true, "language": "en", "notes": "Open-source identity and access management."},
+            {"title": "OpenID Connect Spec", "url": "https://openid.net/connect/", "provider": "OpenID Foundation", "is_free": true, "language": "en", "notes": "Official OIDC specification."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from integrating apps to designing identity architecture. Identity is the new perimeter in modern security.",
+          "topics": ["Privileged Access Management", "Identity Governance", "Advanced RBAC / ABAC", "Zero Trust Identity", "CIAM", "Secrets Management"],
+          "resources": [
+            {"title": "CyberArk Documentation", "url": "https://docs.cyberark.com/", "provider": "CyberArk", "is_free": true, "language": "en", "notes": "PAM solutions documentation."},
+            {"title": "SailPoint Identity Governance", "url": "https://www.sailpoint.com/identity-library/", "provider": "SailPoint", "is_free": true, "language": "en", "notes": "Identity governance resources."},
+            {"title": "NIST SP 800-207 Zero Trust Architecture", "url": "https://csrc.nist.gov/publications/detail/sp/800-207/final", "provider": "NIST", "is_free": true, "language": "en", "notes": "NIST zero trust architecture guidance."}
+          ]
+        },
+        {
+          "advice": "Automate identity lifecycle. Manual identity management does not scale and creates security gaps.",
+          "topics": ["Identity Automation", "SCIM at Scale", "API Security for Identity", "Conditional Access Policies", "Identity Analytics"],
+          "resources": [
+            {"title": "SCIM Specification", "url": "https://scim.cloud/", "provider": "SCIM", "is_free": true, "language": "en", "notes": "SCIM provisioning specification."},
+            {"title": "Microsoft Entra Conditional Access", "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Conditional access documentation."},
+            {"title": "Okta Identity Engine", "url": "https://developer.okta.com/docs/concepts/ie-intro/", "provider": "Okta", "is_free": true, "language": "en", "notes": "Okta Identity Engine concepts."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from designing identity systems to shaping identity strategy. Identity is central to zero trust and business agility.",
+          "topics": ["Identity Strategy", "Executive Communication", "Regulatory Compliance", "Team Leadership"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Gartner IAM Research", "url": "https://www.gartner.com/en/information-technology/topics/identity-access-management", "provider": "Gartner", "is_free": false, "language": "en", "notes": "Analyst research on IAM."},
+            {"title": "The CISO's Guide to Success", "url": "https://www.oreilly.com/library/view/the-cisos-guide/9781484226179/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide for security leaders."}
+          ]
+        },
+        {
+          "advice": "Build an identity program that scales without you. Empower application teams to onboard themselves.",
+          "topics": ["Self-Service Identity", "Federated Identity", "Identity as a Product", "Vendor Consolidation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Prompt Engineer",
+    "recommendation_keywords": [
+      "Large Language Models (LLMs)", "Prompt Design", "Few-Shot Learning",
+      "Chain-of-Thought (CoT)", "ReAct", "RAG", "Function Calling", "OpenAI API",
+      "Anthropic Claude API", "LangChain", "LlamaIndex", "Evaluation Frameworks",
+      "Guardrails", "Structured Outputs", "Agents", "Fine-Tuning",
+      "Prompt Injection Defense", "A/B Testing for Prompts", "Python", "Git"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Prompt Engineer - Junior",
+        "text": "We are looking for a Junior Prompt Engineer to join our AI product team.\nResponsibilities:\n• Design prompts for LLM-based features.\n• Run A/B tests on prompt variants.\n• Document prompt patterns.\n• Assist in evaluation workflows.\nRequirements: 0-2 years of experience, strong writing skills, and familiarity with LLM APIs.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Prompt Engineer",
+        "text": "We are looking for a Prompt Engineer with 2-4 years of experience.\nWhat you will do:\n• Design and iterate prompts for production features.\n• Implement few-shot and chain-of-thought patterns.\n• Build evaluation pipelines.\n• Defend against prompt injection.\n• Collaborate with ML and product teams.\nWe value experience with LangChain and RAG.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Prompt Engineer",
+        "text": "We are looking for a Senior Prompt Engineer to lead prompt strategy.\nResponsibilities:\n• Define prompt engineering standards.\n• Lead a team of prompt engineers.\n• Design agentic workflows.\n• Establish evaluation frameworks.\n• Partner with research and product.\nRequires 5+ years of experience with production LLM systems.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Prompt Engineer - RAG",
+        "text": "We are looking for a Prompt Engineer specialized in RAG.\n• Design RAG pipelines.\n• Optimize retrieval and reranking.\n• Build evaluation for groundedness.\n• Improve context management.\n• Document patterns.\n2-4 years of experience with RAG expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Prompt Engineer - Agents",
+        "text": "We are looking for a Prompt Engineer specialized in agentic systems.\n• Design multi-agent workflows.\n• Implement tool-use patterns.\n• Build evaluation frameworks for agents.\n• Optimize reasoning chains.\n• Document architectures.\n2-4 years of experience with agentic AI.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Prompt Engineer",
+        "text": "We are looking for a Lead Prompt Engineer to lead the practice.\nResponsibilities:\n• Define the prompt engineering roadmap.\n• Lead a team.\n• Drive cross-team adoption.\n• Partner with ML and product leadership.\n• Mentor engineers.\nRequires 6+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Prompt Engineer - Safety",
+        "text": "We are looking for a Prompt Engineer specialized in AI safety.\n• Design guardrails and safety prompts.\n• Defend against prompt injection and jailbreaks.\n• Implement moderation pipelines.\n• Red-team LLM features.\n• Document safety patterns.\n2-4 years of experience with AI safety expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Prompt Engineer - Evaluation",
+        "text": "We are looking for a Prompt Engineer specialized in evaluation.\n• Design evaluation datasets.\n• Implement automated evaluation frameworks.\n• Build human-in-the-loop workflows.\n• Analyze model performance.\n• Document findings.\n2-4 years of experience with evaluation expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Prompt Engineer - Internship",
+        "text": "Paid internship for 3 months in prompt engineering.\nWhat you will learn:\n• LLM fundamentals.\n• Prompt patterns.\n• Evaluation basics.\n• API usage.\nRequirements: Student or recent graduate with strong writing and analytical skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Prompt Engineer",
+        "text": "We are looking for a Principal Prompt Engineer to define the technical vision.\nResponsibilities:\n• Set long-term prompt engineering direction.\n• Lead architecture across teams.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 8+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of AI Prompting",
+        "text": "We are looking for a Head of AI Prompting to lead the practice.\nResponsibilities:\n• Define the prompting vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 10+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Learn LLM fundamentals before prompt patterns. Understanding how models reason and hallucinate is essential.",
+          "topics": ["LLM Fundamentals", "Prompt Patterns (Zero-shot, Few-shot)", "Chain-of-Thought", "OpenAI API Basics", "Evaluation Basics"],
+          "resources": [
+            {"title": "ChatGPT Prompt Engineering for Developers", "url": "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/", "provider": "DeepLearning.AI", "is_free": true, "language": "en", "notes": "Free short course on prompt engineering."},
+            {"title": "OpenAI Prompt Engineering Guide", "url": "https://platform.openai.com/docs/guides/prompt-engineering", "provider": "OpenAI", "is_free": true, "language": "en", "notes": "Official OpenAI prompt engineering guide."},
+            {"title": "Anthropic Prompt Engineering", "url": "https://docs.anthropic.com/claude/docs/prompt-engineering", "provider": "Anthropic", "is_free": true, "language": "en", "notes": "Claude prompt engineering guide."}
+          ]
+        },
+        {
+          "advice": "Build a portfolio of prompts and their evaluations. Show measurable improvement, not just clever wording.",
+          "topics": ["Advanced Prompt Patterns", "RAG Fundamentals", "Function Calling", "Structured Outputs", "Prompt Security Basics"],
+          "resources": [
+            {"title": "LangChain Documentation", "url": "https://python.langchain.com/docs/", "provider": "LangChain", "is_free": true, "language": "en", "notes": "Build LLM applications with LangChain."},
+            {"title": "Prompt Engineering Guide", "url": "https://www.promptingguide.ai/", "provider": "DAIR.AI", "is_free": true, "language": "en", "notes": "Comprehensive prompt engineering guide."},
+            {"title": "OpenAI Cookbook", "url": "https://cookbook.openai.com/", "provider": "OpenAI", "is_free": true, "language": "en", "notes": "Practical examples for LLM applications."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from writing prompts to engineering systems. Prompt engineering is about evaluation, iteration, and reliability.",
+          "topics": ["Advanced RAG", "Agentic Workflows", "Evaluation Frameworks (RAGAS)", "Guardrails", "Prompt Injection Defense"],
+          "resources": [
+            {"title": "RAGAS Documentation", "url": "https://docs.ragas.io/", "provider": "RAGAS", "is_free": true, "language": "en", "notes": "Evaluation framework for RAG."},
+            {"title": "Guardrails AI", "url": "https://www.guardrailsai.com/", "provider": "Guardrails AI", "is_free": true, "language": "en", "notes": "Guardrails for LLM applications."},
+            {"title": "OWASP Top 10 for LLM Applications", "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "provider": "OWASP", "is_free": true, "language": "en", "notes": "Top 10 LLM security risks."}
+          ]
+        },
+        {
+          "advice": "Learn to measure quality. Without evaluation, prompt engineering is just guessing.",
+          "topics": ["Automated Evaluation", "Human-in-the-Loop", "A/B Testing at Scale", "Cost and Latency Optimization"],
+          "resources": [
+            {"title": "LangSmith Documentation", "url": "https://docs.smith.langchain.com/", "provider": "LangChain", "is_free": true, "language": "en", "notes": "LLM observability and evaluation."},
+            {"title": "Weights & Biases - LLM Evaluation", "url": "https://wandb.ai/site/llms", "provider": "Weights & Biases", "is_free": true, "language": "en", "notes": "LLM evaluation tooling."},
+            {"title": "LMSYS Chatbot Arena", "url": "https://chat.lmsys.org/", "provider": "LMSYS", "is_free": true, "language": "en", "notes": "Crowdsourced LLM evaluation."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from engineering prompts to shaping AI product strategy. Prompt engineering is a component, not the whole product.",
+          "topics": ["AI Product Strategy", "Executive Communication", "Team Leadership", "Safety and Ethics"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Designing Machine Learning Systems", "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Building production ML systems."},
+            {"title": "NIST AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "provider": "NIST", "is_free": true, "language": "en", "notes": "Framework for AI risk management."}
+          ]
+        },
+        {
+          "advice": "Build a prompt engineering practice that scales without you. Empower product teams to own their prompting.",
+          "topics": ["Center of Excellence Models", "Prompt Libraries", "Knowledge Sharing", "Cross-team Governance"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "UX Researcher",
+    "recommendation_keywords": [
+      "Qualitative Research", "Quantitative Research", "User Interviews",
+      "Usability Testing", "Surveys", "Diary Studies", "Contextual Inquiry",
+      "Personas", "Journey Mapping", "A/B Testing", "Analytics (Mixpanel, Amplitude)",
+      "Statistical Analysis", "Research Ops", "Accessibility Research",
+      "Ethnography", "Jobs-to-be-Done", "Synthesis and Storytelling",
+      "Figma", "Dovetail", "Stakeholder Management"
+    ],
+    "job_descriptions": [
+      {
+        "title": "UX Researcher - Junior",
+        "text": "We are looking for a Junior UX Researcher to join our design team.\nResponsibilities:\n• Conduct user interviews and usability tests.\n• Assist with survey design.\n• Synthesize findings into insights.\n• Support senior researchers.\nRequirements: 0-2 years of experience, strong communication skills, and understanding of research methods.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "UX Researcher",
+        "text": "We are looking for a UX Researcher with 3-5 years of experience.\nWhat you will do:\n• Design and run mixed-methods research.\n• Lead generative and evaluative studies.\n• Translate findings into product recommendations.\n• Partner with designers and PMs.\n• Build research repositories.\nWe value experience with Dovetail, Figma, and analytics tools.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior UX Researcher",
+        "text": "We are looking for a Senior UX Researcher to lead strategic research.\nResponsibilities:\n• Define research strategy.\n• Lead cross-functional research programs.\n• Mentor researchers.\n• Influence product strategy with insights.\n• Build research operations.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "UX Researcher - Quantitative",
+        "text": "We are looking for a UX Researcher specialized in quantitative methods.\n• Design surveys and experiments.\n• Analyze product analytics.\n• Run A/B tests and interpret results.\n• Build dashboards.\n• Partner with data science.\n3-5 years of experience with strong quantitative skills.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "UX Researcher - Accessibility",
+        "text": "We are looking for a UX Researcher specialized in accessibility.\n• Conduct accessibility research.\n• Test with assistive technologies.\n• Partner with design and engineering.\n• Document accessibility insights.\n• Drive inclusive design practices.\n3-5 years of experience with accessibility expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead UX Researcher",
+        "text": "We are looking for a Lead UX Researcher to lead a research team.\nResponsibilities:\n• Define research vision.\n• Lead multiple researchers.\n• Drive research operations maturity.\n• Partner with product leadership.\n• Mentor researchers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "UX Researcher - Enterprise",
+        "text": "We are looking for a UX Researcher for enterprise products.\n• Research complex enterprise workflows.\n• Conduct contextual inquiry.\n• Map stakeholder ecosystems.\n• Partner with enterprise customers.\n• Document insights.\n3-5 years of experience with enterprise research.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "UX Researcher - Growth",
+        "text": "We are looking for a UX Researcher focused on growth.\n• Research onboarding and activation.\n• Run experiments with growth team.\n• Analyze funnels.\n• Document insights.\n• Partner with PMs and designers.\n3-5 years of experience with growth research.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior UX Researcher - Internship",
+        "text": "Paid internship for 3 months in UX research.\nWhat you will learn:\n• Research fundamentals.\n• Interview techniques.\n• Usability testing.\n• Synthesis methods.\nRequirements: Student or recent graduate in HCI, Psychology, or related field.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal UX Researcher",
+        "text": "We are looking for a Principal UX Researcher to define the practice.\nResponsibilities:\n• Set the research vision across the company.\n• Lead strategic research programs.\n• Represent the company externally.\n• Mentor senior researchers.\n• Drive research innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of UX Research",
+        "text": "We are looking for a Head of UX Research to lead the practice.\nResponsibilities:\n• Define the research vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master research fundamentals before tools. Great researchers are great listeners and synthesizers, not tool experts.",
+          "topics": ["Research Methods Overview", "User Interviews", "Usability Testing", "Survey Design", "Synthesis Techniques"],
+          "resources": [
+            {"title": "Google UX Design Professional Certificate", "url": "https://www.coursera.org/professional-certificates/google-ux-design", "provider": "Google / Coursera", "is_free": false, "language": "en", "notes": "Comprehensive UX certificate."},
+            {"title": "Nielsen Norman Group Articles", "url": "https://www.nngroup.com/articles/", "provider": "Nielsen Norman Group", "is_free": true, "language": "en", "notes": "Authoritative UX research articles."},
+            {"title": "Just Enough Research - Erika Hall", "url": "https://abookapart.com/products/just-enough-research", "provider": "A Book Apart", "is_free": false, "language": "en", "notes": "Practical research guide."}
+          ]
+        },
+        {
+          "advice": "Practice with real users. Research skills develop through conducting studies, not reading about them.",
+          "topics": ["Advanced Interview Techniques", "Diary Studies", "Contextual Inquiry", "Journey Mapping", "Research Repositories"],
+          "resources": [
+            {"title": "Dovetail Resources", "url": "https://dovetail.com/resources/", "provider": "Dovetail", "is_free": true, "language": "en", "notes": "Research repository and resources."},
+            {"title": "The Mom Test - Rob Fitzpatrick", "url": "https://www.momtestbook.com/", "provider": "Rob Fitzpatrick", "is_free": false, "language": "en", "notes": "Practical customer interview guide."},
+            {"title": "Interviewing Users - Steve Portigal", "url": "https://www.oreilly.com/library/view/interviewing-users/9781933820122/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Reference for user interviews."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Add quantitative methods to your toolkit. Mixed-methods researchers are the most influential.",
+          "topics": ["Survey Design at Scale", "A/B Testing", "Product Analytics", "Statistical Analysis", "Mixed-Methods Research"],
+          "resources": [
+            {"title": "Quantifying the User Experience", "url": "https://www.oreilly.com/library/view/quantifying-the-user/9780128023082/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Quantitative UX research reference."},
+            {"title": "Measuring the User Experience", "url": "https://www.oreilly.com/library/view/measuring-the-user/9781492055457/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Comprehensive UX measurement guide."},
+            {"title": "Amplitude Product Analytics", "url": "https://amplitude.com/blog/category/product-analytics", "provider": "Amplitude", "is_free": true, "language": "en", "notes": "Product analytics resources."}
+          ]
+        },
+        {
+          "advice": "Learn to influence product decisions. Research that does not drive decisions is wasted effort.",
+          "topics": ["Research Impact", "Stakeholder Management", "Insight Storytelling", "Research Operations", "Strategic Research"],
+          "resources": [
+            {"title": "ResearchOps Community", "url": "https://researchops.community/", "provider": "ResearchOps Community", "is_free": true, "language": "en", "notes": "Community for research operations."},
+            {"title": "Storytelling with Data", "url": "https://www.storytellingwithdata.com/", "provider": "Storytelling with Data", "is_free": true, "language": "en", "notes": "Learn to present findings effectively."},
+            {"title": "Continuous Discovery Habits - Teresa Torres", "url": "https://www.producttalk.org/", "provider": "Product Talk", "is_free": true, "language": "en", "notes": "Continuous discovery practices."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from delivering insights to shaping research strategy. Research maturity is a business differentiator.",
+          "topics": ["Research Strategy", "Executive Communication", "Team Leadership", "Research Maturity Models"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Research Maturity Model", "url": "https://www.nngroup.com/articles/research-maturity/", "provider": "Nielsen Norman Group", "is_free": true, "language": "en", "notes": "Framework for research maturity."},
+            {"title": "Mixed Methods Research", "url": "https://www.oreilly.com/library/view/mixed-methods/9781119427247/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Reference for mixed-methods research."}
+          ]
+        },
+        {
+          "advice": "Build a research practice that scales without you. Empower product teams to run their own studies.",
+          "topics": ["Research Democratization", "Research Enablement", "Cross-team Programs", "Vendor Partnerships"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Technical Writer",
+    "recommendation_keywords": [
+      "API Documentation", "Developer Documentation", "Docs-as-Code", "Markdown",
+      "DITA", "OpenAPI / Swagger", "Git", "Static Site Generators (Docusaurus, MkDocs)",
+      "Information Architecture", "Content Strategy", "Style Guides",
+      "Audience Analysis", "Usability Testing for Docs", "Diagrams (Mermaid)",
+      "Accessibility", "Localization", "SEO for Docs", "Analytics for Docs",
+      "Product Documentation", "Release Notes"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Technical Writer - Junior",
+        "text": "We are looking for a Junior Technical Writer to join our documentation team.\nResponsibilities:\n• Write and edit user documentation.\n• Maintain documentation in Git.\n• Follow style guides.\n• Collaborate with engineers and product managers.\nRequirements: 0-2 years of experience, excellent writing skills, and familiarity with Markdown or docs-as-code.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Technical Writer",
+        "text": "We are looking for a Technical Writer with 3-5 years of experience.\nWhat you will do:\n• Write API and product documentation.\n• Design information architecture.\n• Work with engineering to document new features.\n• Maintain docs-as-code workflows.\n• Improve content quality with analytics.\nWe value experience with OpenAPI, Docusaurus, and Git.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Technical Writer",
+        "text": "We are looking for a Senior Technical Writer to lead documentation initiatives.\nResponsibilities:\n• Define documentation strategy.\n• Lead a team of writers.\n• Establish style guides and standards.\n• Drive docs-as-code adoption.\n• Partner with product and engineering leadership.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Technical Writer - API Documentation",
+        "text": "We are looking for a Technical Writer specialized in API documentation.\n• Write and maintain API references.\n• Work with OpenAPI specs.\n• Create developer guides and tutorials.\n• Test code samples.\n• Improve developer experience.\n3-5 years of experience with API documentation.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Technical Writer - Developer Documentation",
+        "text": "We are looking for a Technical Writer specialized in developer docs.\n• Write developer guides and tutorials.\n• Build docs with static site generators.\n• Maintain docs-as-code workflows.\n• Collaborate with DevRel.\n• Improve content discoverability.\n3-5 years of experience with developer documentation.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Technical Writer",
+        "text": "We are looking for a Lead Technical Writer to lead a documentation team.\nResponsibilities:\n• Define the documentation roadmap.\n• Lead writers.\n• Establish style guides and standards.\n• Drive cross-team documentation strategy.\n• Mentor writers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Technical Writer - UX Writing",
+        "text": "We are looking for a Technical Writer specialized in UX writing.\n• Write UI microcopy.\n• Define voice and tone.\n• Partner with designers.\n• Test copy with users.\n• Maintain content guidelines.\n3-5 years of experience with UX writing expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Technical Writer - Localization",
+        "text": "We are looking for a Technical Writer specialized in localization.\n• Prepare content for localization.\n• Work with translation vendors.\n• Maintain terminology databases.\n• Ensure cultural appropriateness.\n• Document localization processes.\n3-5 years of experience with localization expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Technical Writer - Internship",
+        "text": "Paid internship for 3 months in technical writing.\nWhat you will learn:\n• Documentation fundamentals.\n• Markdown and Git.\n• Style guides.\n• Collaboration with engineers.\nRequirements: Student or recent graduate with strong writing skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Technical Writer",
+        "text": "We are looking for a Principal Technical Writer to define the practice.\nResponsibilities:\n• Set documentation vision across the company.\n• Lead strategic documentation programs.\n• Represent the company externally.\n• Mentor senior writers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Documentation",
+        "text": "We are looking for a Head of Documentation to lead the practice.\nResponsibilities:\n• Define the documentation vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master clear writing before tooling. A great writer with basic tools beats a mediocre writer with all the tools.",
+          "topics": ["Technical Writing Fundamentals", "Markdown", "Git Basics", "Style Guides (Google, Microsoft)", "Audience Analysis"],
+          "resources": [
+            {"title": "Google Technical Writing Course", "url": "https://developers.google.com/tech-writing", "provider": "Google", "is_free": true, "language": "en", "notes": "Free technical writing courses from Google."},
+            {"title": "Google Developer Documentation Style Guide", "url": "https://developers.google.com/style", "provider": "Google", "is_free": true, "language": "en", "notes": "Comprehensive style guide."},
+            {"title": "Docs for Developers", "url": "https://docsfordevelopers.com/", "provider": "Apress", "is_free": false, "language": "en", "notes": "Practical guide to developer documentation."}
+          ]
+        },
+        {
+          "advice": "Build a portfolio of writing samples. Technical writing is a craft that develops through practice.",
+          "topics": ["API Documentation Basics", "Information Architecture", "Static Site Generators", "Docs-as-Code", "Diagramming (Mermaid)"],
+          "resources": [
+            {"title": "Write the Docs", "url": "https://www.writethedocs.org/", "provider": "Write the Docs", "is_free": true, "language": "en", "notes": "Community for documentarians."},
+            {"title": "Docusaurus Documentation", "url": "https://docusaurus.io/docs", "provider": "Meta", "is_free": true, "language": "en", "notes": "Static site generator for documentation."},
+            {"title": "Mermaid Documentation", "url": "https://mermaid.js.org/", "provider": "Mermaid", "is_free": true, "language": "en", "notes": "Diagrams as code."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from writing docs to designing documentation systems. Information architecture and content strategy matter at scale.",
+          "topics": ["OpenAPI / Swagger", "Content Strategy", "Documentation Analytics", "Accessibility for Docs", "SEO for Docs"],
+          "resources": [
+            {"title": "OpenAPI Specification", "url": "https://spec.openapis.org/oas/latest.html", "provider": "OpenAPI Initiative", "is_free": true, "language": "en", "notes": "OpenAPI specification."},
+            {"title": "The Product is Docs", "url": "https://www.productisdocs.com/", "provider": "Splunk", "is_free": false, "language": "en", "notes": "Book on documentation as a product."},
+            {"title": "Redocly Documentation", "url": "https://redocly.com/docs/", "provider": "Redocly", "is_free": true, "language": "en", "notes": "API documentation tooling."}
+          ]
+        },
+        {
+          "advice": "Learn to measure documentation impact. Analytics and user feedback turn writing into a data-driven practice.",
+          "topics": ["Documentation Analytics", "User Feedback Loops", "Docs Testing", "Content Maintenance Strategy"],
+          "resources": [
+            {"title": "Algolia DocSearch", "url": "https://docsearch.algolia.com/", "provider": "Algolia", "is_free": true, "language": "en", "notes": "Search for documentation sites."},
+            {"title": "Google Analytics for Docs", "url": "https://developers.google.com/analytics", "provider": "Google", "is_free": true, "language": "en", "notes": "Analytics for documentation."},
+            {"title": "Docs as Code Blog", "url": "https://docsascode.org/", "provider": "Docs as Code", "is_free": true, "language": "en", "notes": "Docs-as-code practices."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from writing to shaping documentation strategy. Documentation is a product with users, metrics, and roadmaps.",
+          "topics": ["Documentation Strategy", "Executive Communication", "Team Leadership", "Content Operations"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Every Page is Page One - Mark Baker", "url": "https://everypageispageone.com/", "provider": "XML Press", "is_free": false, "language": "en", "notes": "Modern topic-based authoring."},
+            {"title": "Content Strategy for the Web", "url": "https://www.oreilly.com/library/view/content-strategy-for/9780321808301/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Content strategy reference."}
+          ]
+        },
+        {
+          "advice": "Build a documentation practice that scales without you. Empower product teams to contribute quality content.",
+          "topics": ["Documentation as Code at Scale", "Content Governance", "Cross-team Programs", "Vendor Evaluation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Product Owner",
+    "recommendation_keywords": [
+      "Product Backlog Management", "User Stories", "Acceptance Criteria", "Scrum",
+      "Stakeholder Management", "Prioritization (MoSCoW, RICE)", "Roadmap Planning",
+      "OKRs", "Agile Metrics", "Product Analytics", "A/B Testing", "Customer Discovery",
+      "Value Stream Mapping", "Jira", "Confluence", "Domain Knowledge",
+      "Communication Skills", "Decision Making", "Backlog Refinement", "Release Planning"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Product Owner - Junior",
+        "text": "We are looking for a Junior Product Owner to join our product team.\nResponsibilities:\n• Write user stories with acceptance criteria.\n• Manage the product backlog.\n• Support sprint planning and reviews.\n• Gather feedback from stakeholders.\nRequirements: 0-2 years of experience, understanding of Scrum, and strong communication skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Product Owner",
+        "text": "We are looking for a Product Owner with 3-5 years of experience.\nWhat you will do:\n• Own and prioritize the product backlog.\n• Define and communicate the product vision.\n• Work closely with development teams.\n• Manage stakeholder expectations.\n• Track product metrics.\nWe value experience with Jira, Confluence, and product analytics.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Product Owner",
+        "text": "We are looking for a Senior Product Owner to lead product initiatives.\nResponsibilities:\n• Define product strategy and roadmap.\n• Lead multiple teams.\n• Mentor junior POs.\n• Drive cross-functional alignment.\n• Engage with executives.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Product Owner - Financial Sector",
+        "text": "We are looking for a Product Owner in the financial sector.\n• Manage financial product backlogs.\n• Ensure regulatory compliance.\n• Partner with risk and compliance.\n• Track product KPIs.\n• Communicate with stakeholders.\n3-5 years of experience with financial expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Product Owner - SaaS",
+        "text": "We are looking for a Product Owner for a SaaS product.\n• Own the SaaS backlog.\n• Define feature priorities.\n• Analyze usage data.\n• Partner with customer success.\n• Track product metrics.\n3-5 years of experience with SaaS expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Product Owner",
+        "text": "We are looking for a Lead Product Owner to lead a team of POs.\nResponsibilities:\n• Define the product ownership practice.\n• Lead multiple POs.\n• Drive cross-team product strategy.\n• Partner with product and engineering leadership.\n• Mentor POs.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Product Owner - Platform",
+        "text": "We are looking for a Product Owner for a platform team.\n• Own the platform backlog.\n• Prioritize platform investments.\n• Partner with engineering teams.\n• Track developer experience metrics.\n• Document decisions.\n3-5 years of experience with platform expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Product Owner - Data",
+        "text": "We are looking for a Product Owner for a data team.\n• Own the data product backlog.\n• Prioritize data initiatives.\n• Partner with data engineers and analysts.\n• Track data quality metrics.\n• Document decisions.\n3-5 years of experience with data expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Product Owner - Internship",
+        "text": "Paid internship for 3 months in product ownership.\nWhat you will learn:\n• Scrum fundamentals.\n• User story writing.\n• Backlog management.\n• Stakeholder communication.\nRequirements: Student or recent graduate with strong communication skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Product Owner",
+        "text": "We are looking for a Principal Product Owner to define the practice.\nResponsibilities:\n• Set the product ownership vision.\n• Lead strategic product programs.\n• Represent the company externally.\n• Mentor senior POs.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Product Ownership",
+        "text": "We are looking for a Head of Product Ownership to lead the practice.\nResponsibilities:\n• Define the PO vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Read the Scrum Guide first. Product ownership is a role within Scrum, and understanding the framework is essential.",
+          "topics": ["Scrum Framework", "User Story Writing", "Acceptance Criteria", "Backlog Management", "Stakeholder Communication"],
+          "resources": [
+            {"title": "The Scrum Guide", "url": "https://scrumguides.org/", "provider": "Scrum.org", "is_free": true, "language": "en", "notes": "Definitive guide to Scrum."},
+            {"title": "Professional Scrum Product Owner I", "url": "https://www.scrum.org/courses/professional-scrum-product-owner-training", "provider": "Scrum.org", "is_free": false, "language": "en", "notes": "PSPO I certification."},
+            {"title": "User Story Mapping - Jeff Patton", "url": "https://www.oreilly.com/library/view/user-story-mapping/9781491904893/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Reference for user story mapping."}
+          ]
+        },
+        {
+          "advice": "Shadow an experienced PO. Product ownership is a skill learned through mentorship and practice.",
+          "topics": ["Advanced Backlog Management", "Prioritization Frameworks", "Sprint Planning", "Release Planning", "Metrics"],
+          "resources": [
+            {"title": "Jira Documentation", "url": "https://www.atlassian.com/software/jira/guides", "provider": "Atlassian", "is_free": true, "language": "en", "notes": "Jira guides."},
+            {"title": "Inspired - Marty Cagan", "url": "https://www.oreilly.com/library/view/inspired-2nd-edition/9781119387503/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Classic product management book."},
+            {"title": "Product Analytics Guide", "url": "https://amplitude.com/blog/product-analytics", "provider": "Amplitude", "is_free": true, "language": "en", "notes": "Product analytics fundamentals."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from managing the backlog to owning the product vision. Strategic thinking distinguishes great POs.",
+          "topics": ["Product Vision", "Roadmap Planning", "OKRs", "Customer Discovery", "Value Stream Mapping"],
+          "resources": [
+            {"title": "Escaping the Build Trap - Melissa Perri", "url": "https://www.oreilly.com/library/view/escaping-the-build/9781491973790/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Building valuable products."},
+            {"title": "Continuous Discovery Habits", "url": "https://www.producttalk.org/", "provider": "Product Talk", "is_free": true, "language": "en", "notes": "Continuous discovery practices."},
+            {"title": "Measure What Matters - John Doerr", "url": "https://www.oreilly.com/library/view/measure-what-matters/9780525536222/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "OKRs reference."}
+          ]
+        },
+        {
+          "advice": "Learn to say no. Great POs prioritize ruthlessly and defend their team's focus.",
+          "topics": ["RICE Prioritization", "MoSCoW", "Stakeholder Management at Scale", "Product Metrics and KPIs"],
+          "resources": [
+            {"title": "SVPG Blog - Marty Cagan", "url": "https://www.svpg.com/articles/", "provider": "SVPG", "is_free": true, "language": "en", "notes": "Product management insights."},
+            {"title": "Product Compass Newsletter", "url": "https://www.productcompass.pm/", "provider": "Product Compass", "is_free": true, "language": "en", "notes": "Product management articles."},
+            {"title": "Reforge Product Programs", "url": "https://www.reforge.com/", "provider": "Reforge", "is_free": false, "language": "en", "notes": "Advanced product programs."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from owning a product to shaping product strategy. Your job is to align product direction with business outcomes.",
+          "topics": ["Product Strategy", "Executive Communication", "Team Leadership", "Product Portfolio Management"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Product Leadership - Richard Banfield", "url": "https://www.oreilly.com/library/view/product-leadership/9781491975275/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Building high-performing product teams."},
+            {"title": "Good Strategy Bad Strategy", "url": "https://www.oreilly.com/library/view/good-strategy-bad/9780307886231/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Strategy fundamentals."}
+          ]
+        },
+        {
+          "advice": "Build a product culture that scales without you. Empower teams to own outcomes, not just outputs.",
+          "topics": ["Product Culture", "Empowered Teams", "Cross-team Product Strategy", "Vendor Evaluation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Empowered - Marty Cagan", "url": "https://www.oreilly.com/library/view/empowered/9781119691297/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Building empowered product teams."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Developer Advocate (DevRel)",
+    "recommendation_keywords": [
+      "Public Speaking", "Technical Writing", "Content Creation", "Live Coding",
+      "Community Building", "Developer Experience (DevEx)", "Open Source",
+      "Video Production", "Social Media", "Conference Talks", "Workshops",
+      "API Design", "Developer Documentation", "Product Feedback Loops",
+      "JavaScript / Python / Go", "GitHub", "Twitch / YouTube", "Podcasting",
+      "Technical Marketing", "Metrics for DevRel"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Developer Advocate - Junior",
+        "text": "We are looking for a Junior Developer Advocate to join our DevRel team.\nResponsibilities:\n• Create technical content (blog posts, videos).\n• Engage with developer communities.\n• Support developer events and meetups.\n• Gather developer feedback for product teams.\nRequirements: 0-2 years of experience, strong coding skills, and excellent communication.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Developer Advocate",
+        "text": "We are looking for a Developer Advocate with 3-5 years of experience.\nWhat you will do:\n• Create technical content and demos.\n• Speak at conferences and meetups.\n• Build sample apps and SDKs.\n• Represent the developer community internally.\n• Collaborate with product and marketing.\nWe value experience with public speaking and open-source contribution.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Developer Advocate",
+        "text": "We are looking for a Senior Developer Advocate to lead DevRel initiatives.\nResponsibilities:\n• Define the DevRel strategy.\n• Lead a team of advocates.\n• Build community programs at scale.\n• Influence product direction with developer insights.\n• Mentor advocates.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Developer Advocate - Content",
+        "text": "We are looking for a Developer Advocate specialized in content.\n• Create technical blogs, videos, and tutorials.\n• Run a developer YouTube channel.\n• Produce live streams.\n• Grow developer audiences.\n• Measure content impact.\n3-5 years of experience with content expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Developer Advocate - Community",
+        "text": "We are looking for a Developer Advocate specialized in community.\n• Build and grow developer communities.\n• Run meetups and hackathons.\n• Moderate forums and Discord.\n• Foster contributor programs.\n• Measure community health.\n3-5 years of experience with community expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Developer Advocate",
+        "text": "We are looking for a Lead Developer Advocate to lead the DevRel team.\nResponsibilities:\n• Define the DevRel roadmap.\n• Lead advocates.\n• Drive cross-team developer strategy.\n• Partner with product and marketing leadership.\n• Mentor advocates.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Developer Advocate - Open Source",
+        "text": "We are looking for a Developer Advocate specialized in open source.\n• Maintain open-source projects.\n• Grow contributor communities.\n• Review PRs.\n• Represent the project externally.\n• Document project strategy.\n3-5 years of experience with open-source expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Developer Advocate - Cloud",
+        "text": "We are looking for a Developer Advocate specialized in cloud.\n• Create cloud developer content.\n• Build sample apps on AWS, Azure, or GCP.\n• Run workshops.\n• Engage with cloud developer communities.\n• Document patterns.\n3-5 years of experience with cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Developer Advocate - Internship",
+        "text": "Paid internship for 3 months in DevRel.\nWhat you will learn:\n• Content creation.\n• Community engagement.\n• Public speaking basics.\n• Technical writing.\nRequirements: Student or recent graduate with coding and communication skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Developer Advocate",
+        "text": "We are looking for a Principal Developer Advocate to define the practice.\nResponsibilities:\n• Set the DevRel vision across the company.\n• Lead strategic developer programs.\n• Represent the company externally.\n• Mentor senior advocates.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Developer Relations",
+        "text": "We are looking for a Head of Developer Relations to lead the practice.\nResponsibilities:\n• Define the DevRel vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Build coding credibility first. Developers trust advocates who can actually code.",
+          "topics": ["Strong Programming Skills", "Technical Writing", "Public Speaking Basics", "Social Media Presence", "Community Participation"],
+          "resources": [
+            {"title": "Developer Relations - Caroline Lewko", "url": "https://www.oreilly.com/library/view/developer-relations/9781484271477/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Comprehensive DevRel guide."},
+            {"title": "Write the Docs", "url": "https://www.writethedocs.org/", "provider": "Write the Docs", "is_free": true, "language": "en", "notes": "Community for technical writers."},
+            {"title": "Toastmasters International", "url": "https://www.toastmasters.org/", "provider": "Toastmasters", "is_free": false, "language": "en", "notes": "Public speaking practice."}
+          ]
+        },
+        {
+          "advice": "Start creating in public. Blog posts, videos, and talks build your reputation and network.",
+          "topics": ["Content Creation", "Live Coding", "Video Production", "Conference Speaking", "Open Source Contribution"],
+          "resources": [
+            {"title": "DevRel.Academy", "url": "https://devrel.academy/", "provider": "DevRel.Academy", "is_free": true, "language": "en", "notes": "Free DevRel learning resources."},
+            {"title": "The Developer Marketing Guide", "url": "https://www.devrel.agency/", "provider": "DevRel Agency", "is_free": true, "language": "en", "notes": "Developer marketing and DevRel resources."},
+            {"title": "GitHub Open Source Guides", "url": "https://opensource.guide/", "provider": "GitHub", "is_free": true, "language": "en", "notes": "Guides for open source contribution."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from creating content to building programs. DevRel at scale requires strategy and measurement.",
+          "topics": ["DevRel Strategy", "Community Programs", "Metrics for DevRel", "Developer Experience", "Product Feedback Loops"],
+          "resources": [
+            {"title": "DevRelCon Talks", "url": "https://devrelcon.dev/", "provider": "DevRelCon", "is_free": true, "language": "en", "notes": "DevRel conference talks."},
+            {"title": "Orbit Model for Community", "url": "https://orbit.love/", "provider": "Orbit", "is_free": true, "language": "en", "notes": "Community metrics framework."},
+            {"title": "Developer Experience Research", "url": "https://developerexperience.io/", "provider": "DevEx", "is_free": true, "language": "en", "notes": "Developer experience research."}
+          ]
+        },
+        {
+          "advice": "Learn to influence product decisions with developer insights. The best DevRel teams are the voice of the developer internally.",
+          "topics": ["Product Feedback Systems", "Cross-functional Collaboration", "Developer Journey Mapping", "Program Management"],
+          "resources": [
+            {"title": "The DevRel Show", "url": "https://www.devrelshow.com/", "provider": "DevRel Show", "is_free": true, "language": "en", "notes": "Podcast on DevRel practices."},
+            {"title": "Common Room Blog", "url": "https://www.commonroom.io/blog/", "provider": "Common Room", "is_free": true, "language": "en", "notes": "Community-led growth resources."},
+            {"title": "Open Source Program Office", "url": "https://todogroup.org/", "provider": "TODO Group", "is_free": true, "language": "en", "notes": "Open source program best practices."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from running DevRel programs to shaping developer strategy. Align DevRel with business outcomes.",
+          "topics": ["DevRel Strategy", "Executive Communication", "Team Leadership", "Business Alignment"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Developer Relations - Caroline Lewko", "url": "https://www.oreilly.com/library/view/developer-relations/9781484271477/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Comprehensive DevRel guide."},
+            {"title": "Business of DevRel", "url": "https://www.devrel.agency/", "provider": "DevRel Agency", "is_free": true, "language": "en", "notes": "Business aspects of DevRel."}
+          ]
+        },
+        {
+          "advice": "Build a DevRel organization that scales without you. Empower advocates and community leaders.",
+          "topics": ["DevRel Team Structure", "Global Community Strategy", "Vendor Evaluation", "Cross-team Programs"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Pre-Sales / Sales Engineer",
+    "recommendation_keywords": [
+      "Technical Discovery", "Solution Design", "Product Demonstrations",
+      "Proof of Concept (PoC)", "RFP / RFI Responses", "Technical Presentations",
+      "Customer Relationship Management", "Salesforce", "Cloud Architecture",
+      "API Integration", "Security and Compliance", "Competitive Analysis",
+      "Value Engineering", "Total Cost of Ownership (TCO)", "Negotiation",
+      "Stakeholder Management", "Public Speaking", "Discovery Calls",
+      "CRM Tools", "Sales Cycle Management"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Sales Engineer - Junior",
+        "text": "We are looking for a Junior Sales Engineer to join our pre-sales team.\nResponsibilities:\n• Support product demos.\n• Assist with technical discovery calls.\n• Prepare technical responses for RFPs.\n• Learn the product deeply.\nRequirements: 0-2 years of experience, strong technical background, and excellent communication.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Sales Engineer",
+        "text": "We are looking for a Sales Engineer with 3-5 years of experience.\nWhat you will do:\n• Run technical discovery and demo calls.\n• Design solutions for customer needs.\n• Lead proof of concept engagements.\n• Respond to RFPs and RFIs.\n• Partner with account executives.\nWe value experience with cloud, APIs, and security.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Sales Engineer",
+        "text": "We are looking for a Senior Sales Engineer to lead strategic deals.\nResponsibilities:\n• Lead technical strategy for enterprise accounts.\n• Mentor junior SEs.\n• Build reusable demo and POC assets.\n• Influence product roadmap with field feedback.\n• Engage with C-level stakeholders.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Sales Engineer - Cloud",
+        "text": "We are looking for a Sales Engineer specialized in cloud.\n• Design cloud solutions for customers.\n• Lead technical deep dives.\n• Support cloud migrations.\n• Handle security reviews.\n• Document solutions.\n3-5 years of experience with cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Sales Engineer - Security",
+        "text": "We are looking for a Sales Engineer specialized in security.\n• Lead security-focused demos.\n• Handle security questionnaires.\n• Design compliant solutions.\n• Support customer security reviews.\n• Document architectures.\n3-5 years of experience with security expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Sales Engineer",
+        "text": "We are looking for a Lead Sales Engineer to lead a pre-sales team.\nResponsibilities:\n• Define pre-sales strategy.\n• Lead a team of SEs.\n• Drive cross-team pre-sales excellence.\n• Partner with sales leadership.\n• Mentor SEs.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Sales Engineer - Data & Analytics",
+        "text": "We are looking for a Sales Engineer specialized in data and analytics.\n• Design data solutions for customers.\n• Lead technical POCs.\n• Support data migrations.\n• Handle technical objections.\n• Document solutions.\n3-5 years of experience with data expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Sales Engineer - Enterprise",
+        "text": "We are looking for a Sales Engineer focused on enterprise accounts.\n• Lead technical strategy for F500 accounts.\n• Navigate complex procurement.\n• Build executive relationships.\n• Coordinate internal teams.\n• Document engagements.\n3-5 years of experience with enterprise expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Sales Engineer - Internship",
+        "text": "Paid internship for 3 months in sales engineering.\nWhat you will learn:\n• Product knowledge.\n• Demo skills.\n• Technical discovery.\n• RFP responses.\nRequirements: Student or recent graduate with strong technical and communication skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Sales Engineer",
+        "text": "We are looking for a Principal Sales Engineer to define the practice.\nResponsibilities:\n• Set the SE vision across the company.\n• Lead strategic customer engagements.\n• Represent the company externally.\n• Mentor senior SEs.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Sales Engineering",
+        "text": "We are looking for a Head of Sales Engineering to lead the practice.\nResponsibilities:\n• Define the SE vision across the company.\n• Lead multiple teams.\n• Align with sales objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Build deep technical skills first. Sales engineers must be credible technologists before they are persuasive sellers.",
+          "topics": ["Technical Fundamentals (Cloud, APIs, Security)", "Product Knowledge", "Demo Skills", "Presentation Basics", "Discovery Call Fundamentals"],
+          "resources": [
+            {"title": "Pre-Sales Collective", "url": "https://presalescollective.com/", "provider": "Pre-Sales Collective", "is_free": true, "language": "en", "notes": "Community for pre-sales professionals."},
+            {"title": "AWS Solutions Architect", "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/", "provider": "AWS", "is_free": false, "language": "en", "notes": "Foundational architecture certification."},
+            {"title": "Presentation Zen", "url": "https://www.presentationzen.com/", "provider": "Garr Reynolds", "is_free": true, "language": "en", "notes": "Presentation skills."}
+          ]
+        },
+        {
+          "advice": "Practice demos relentlessly. The best SEs have given hundreds of demos before their first customer call.",
+          "topics": ["Demo Craft", "Technical Discovery", "RFP Responses", "Objection Handling", "POC Design"],
+          "resources": [
+            {"title": "Great Demo! - Peter Cohan", "url": "https://www.greatdemo.com/", "provider": "Great Demo", "is_free": false, "language": "en", "notes": "Reference on demo excellence."},
+            {"title": "Sales Engineering Handbook", "url": "https://www.salesengineering.com/", "provider": "Sales Engineering", "is_free": true, "language": "en", "notes": "Sales engineering resources."},
+            {"title": "MEDDIC Sales Methodology", "url": "https://meddic.academy/", "provider": "MEDDIC Academy", "is_free": false, "language": "en", "notes": "Sales qualification framework."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from demos to solution architecture. Enterprise customers need strategic technical partners, not just presenters.",
+          "topics": ["Solution Architecture", "Value Engineering", "TCO Analysis", "Security Reviews", "Competitive Positioning"],
+          "resources": [
+            {"title": "Value Selling Associates", "url": "https://valueselling.com/", "provider": "Value Selling", "is_free": false, "language": "en", "notes": "Value-based selling framework."},
+            {"title": "Cloud Architecture Center", "url": "https://learn.microsoft.com/en-us/azure/architecture/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Azure architecture patterns."},
+            {"title": "Solution Selling - Michael Bosworth", "url": "https://www.oreilly.com/library/view/solution-selling/9780071403322/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Classic solution selling reference."}
+          ]
+        },
+        {
+          "advice": "Build relationships at all levels of customer organizations. Champions and blockers often sit in unexpected places.",
+          "topics": ["Executive Communication", "Stakeholder Mapping", "Cross-functional Coordination", "Deal Strategy"],
+          "resources": [
+            {"title": "The Challenger Sale", "url": "https://www.oreilly.com/library/view/the-challenger-sale/9781591844352/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Modern sales methodology."},
+            {"title": "Never Split the Difference", "url": "https://www.oreilly.com/library/view/never-split-the/9780062407801/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Negotiation reference."},
+            {"title": "Gartner Sales Research", "url": "https://www.gartner.com/en/sales", "provider": "Gartner", "is_free": false, "language": "en", "notes": "Analyst research on enterprise sales."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from closing deals to shaping sales strategy. Your job is to scale technical selling across the organization.",
+          "topics": ["Pre-Sales Strategy", "Executive Communication", "Team Leadership", "Sales Enablement"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Sales Enablement Society", "url": "https://salesenablement.pro/", "provider": "Sales Enablement", "is_free": true, "language": "en", "notes": "Sales enablement resources."},
+            {"title": "Revenue Operations Alliance", "url": "https://revopsalliance.com/", "provider": "RevOps", "is_free": true, "language": "en", "notes": "Revenue operations community."}
+          ]
+        },
+        {
+          "advice": "Build a pre-sales organization that scales without you. Empower SEs and partner teams to win.",
+          "topics": ["Global Pre-Sales Strategy", "Partner Enablement", "Product Feedback Systems", "Vendor and Tool Evaluation"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Low-Code / No-Code Developer",
+    "recommendation_keywords": [
+      "Bubble", "Webflow", "Airtable", "Zapier", "Make (Integromat)", "Power Apps",
+      "Power Automate", "Retool", "Glide", "AppSheet", "Notion", "Monday.com",
+      "API Integration", "Database Design", "Workflow Automation", "UX Design Basics",
+      "JavaScript (for custom code)", "SQL", "REST APIs", "Citizen Development"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Low-Code Developer - Junior",
+        "text": "We are looking for a Junior Low-Code Developer to join our automation team.\nResponsibilities:\n• Build simple apps with Bubble or Power Apps.\n• Automate workflows with Zapier or Make.\n• Integrate APIs.\n• Document solutions.\nRequirements: 0-2 years of experience, basic programming knowledge, and strong problem-solving skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Low-Code / No-Code Developer",
+        "text": "We are looking for a Low-Code / No-Code Developer with 3-5 years of experience.\nWhat you will do:\n• Build production apps with Bubble, Webflow, or Power Apps.\n• Design complex automations with Make or Zapier.\n• Integrate with external APIs.\n• Partner with business teams.\n• Document and maintain solutions.\nWe value experience with Airtable, Retool, and JavaScript.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Low-Code Developer",
+        "text": "We are looking for a Senior Low-Code Developer to lead citizen development.\nResponsibilities:\n• Define the low-code strategy.\n• Lead a team of developers.\n• Set standards and governance.\n• Mentor citizen developers.\n• Partner with IT leadership.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Low-Code Developer - Power Platform",
+        "text": "We are looking for a Low-Code Developer specialized in Power Platform.\n• Build Power Apps solutions.\n• Automate with Power Automate.\n• Design Dataverse data models.\n• Integrate with Microsoft 365.\n• Document solutions.\n3-5 years of experience with Power Platform expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Low-Code Developer - Webflow",
+        "text": "We are looking for a Low-Code Developer specialized in Webflow.\n• Build marketing websites with Webflow.\n• Implement CMS-driven content.\n• Custom code for interactions.\n• Optimize for SEO and performance.\n• Document workflows.\n3-5 years of experience with Webflow expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Low-Code Developer",
+        "text": "We are looking for a Lead Low-Code Developer to lead a team.\nResponsibilities:\n• Define the low-code roadmap.\n• Lead developers.\n• Drive cross-team adoption.\n• Partner with IT and business leadership.\n• Mentor developers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Low-Code Developer - Automation",
+        "text": "We are looking for a Low-Code Developer specialized in automation.\n• Build complex automations with Make and Zapier.\n• Integrate multi-step workflows.\n• Handle error recovery.\n• Optimize automation costs.\n• Document processes.\n3-5 years of experience with automation expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Low-Code Developer - Internal Tools",
+        "text": "We are looking for a Low-Code Developer specialized in internal tools.\n• Build internal tools with Retool.\n• Design admin dashboards.\n• Connect to databases.\n• Partner with operations teams.\n• Document solutions.\n3-5 years of experience with internal tools.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Low-Code Developer - Internship",
+        "text": "Paid internship for 3 months in low-code development.\nWhat you will learn:\n• Bubble or Power Apps fundamentals.\n• Automation with Zapier or Make.\n• API integration.\n• Documentation.\nRequirements: Student or recent graduate with problem-solving skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Low-Code Developer",
+        "text": "We are looking for a Principal Low-Code Developer to define the practice.\nResponsibilities:\n• Set the low-code vision across the company.\n• Lead strategic programs.\n• Represent the company externally.\n• Mentor senior developers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Citizen Development",
+        "text": "We are looking for a Head of Citizen Development to lead the practice.\nResponsibilities:\n• Define the citizen development vision.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Pick one platform and go deep before learning others. Bubble, Power Apps, or Webflow — mastery of one beats familiarity with all.",
+          "topics": ["No-Code Fundamentals", "Bubble or Power Apps Basics", "Zapier or Make Basics", "API Fundamentals", "Database Basics"],
+          "resources": [
+            {"title": "Bubble Academy", "url": "https://bubble.io/academy", "provider": "Bubble", "is_free": true, "language": "en", "notes": "Official Bubble tutorials."},
+            {"title": "Microsoft Learn - Power Platform", "url": "https://learn.microsoft.com/en-us/training/powerplatform/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Power Platform training."},
+            {"title": "Zapier Learn", "url": "https://zapier.com/learn/", "provider": "Zapier", "is_free": true, "language": "en", "notes": "Automation basics."}
+          ]
+        },
+        {
+          "advice": "Build real apps for yourself and others. Real projects teach you more than tutorials.",
+          "topics": ["Advanced Bubble / Power Apps", "Complex Automations", "API Integration", "Custom Code (JavaScript)", "Data Modeling"],
+          "resources": [
+            {"title": "Webflow University", "url": "https://university.webflow.com/", "provider": "Webflow", "is_free": true, "language": "en", "notes": "Free Webflow courses."},
+            {"title": "Airtable Academy", "url": "https://www.airtable.com/learn", "provider": "Airtable", "is_free": true, "language": "en", "notes": "Learn Airtable."},
+            {"title": "Make Academy", "url": "https://www.make.com/en/academy", "provider": "Make", "is_free": true, "language": "en", "notes": "Make automation training."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from simple apps to complex integrations. Business-critical applications need robust error handling and scale.",
+          "topics": ["Advanced Automation", "Custom Code in No-Code Tools", "Governance and Security", "Performance Optimization", "Cost Management"],
+          "resources": [
+            {"title": "Retool Documentation", "url": "https://docs.retool.com/", "provider": "Retool", "is_free": true, "language": "en", "notes": "Build internal tools."},
+            {"title": "Power Platform Center of Excellence", "url": "https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "CoE starter kit for governance."},
+            {"title": "NoCode Founders", "url": "https://nocodefounders.com/", "provider": "NoCode Founders", "is_free": true, "language": "en", "notes": "No-code community."}
+          ]
+        },
+        {
+          "advice": "Learn to recognize when low-code is the wrong choice. Enterprise systems need code, and knowing the boundary makes you valuable.",
+          "topics": ["Low-Code vs Pro-Code Decisions", "Enterprise Integration Patterns", "API Design", "Data Governance"],
+          "resources": [
+            {"title": "Gartner Low-Code Research", "url": "https://www.gartner.com/en/information-technology/insights/low-code", "provider": "Gartner", "is_free": false, "language": "en", "notes": "Analyst research on low-code."},
+            {"title": "Integration Patterns - Enterprise Integration", "url": "https://www.enterpriseintegrationpatterns.com/", "provider": "Enterprise Integration Patterns", "is_free": true, "language": "en", "notes": "Integration pattern reference."},
+            {"title": "Zapier Engineering Blog", "url": "https://zapier.com/engineering/", "provider": "Zapier", "is_free": true, "language": "en", "notes": "Automation engineering insights."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from building solutions to shaping citizen development strategy. Your job is governance, enablement, and scaling.",
+          "topics": ["Citizen Development Strategy", "Governance Frameworks", "Executive Communication", "Team Leadership"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Microsoft Power Platform Adoption", "url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Adoption framework."},
+            {"title": "No-Code Movement Research", "url": "https://www.nocode.mba/", "provider": "NoCode MBA", "is_free": false, "language": "en", "notes": "No-code trends and research."}
+          ]
+        },
+        {
+          "advice": "Build a low-code practice that scales without you. Empower business teams to own their own solutions.",
+          "topics": ["Federated Governance", "Enablement Programs", "Tool Evaluation", "Center of Excellence"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Cloud FinOps Engineer",
+    "recommendation_keywords": [
+      "AWS Cost Explorer", "Azure Cost Management", "GCP Billing", "Kubecost",
+      "CloudHealth", "Cloudability", "Right-sizing", "Reserved Instances",
+      "Savings Plans", "Spot Instances", "Showback / Chargeback", "Tagging Strategies",
+      "Unit Economics", "Cost Anomaly Detection", "FinOps Foundation Framework",
+      "Terraform", "Python", "SQL", "Kubernetes Cost Optimization", "Budget Forecasting"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Cloud FinOps Engineer - Junior",
+        "text": "We are looking for a Junior Cloud FinOps Engineer to join our cloud team.\nResponsibilities:\n• Monitor cloud spend and usage.\n• Maintain tagging strategies.\n• Assist with cost reports.\n• Support optimization initiatives.\nRequirements: 0-2 years of experience, understanding of cloud billing, and strong analytical skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Cloud FinOps Engineer",
+        "text": "We are looking for a Cloud FinOps Engineer with 3-5 years of experience.\nWhat you will do:\n• Implement cost optimization strategies (right-sizing, savings plans).\n• Build showback and chargeback models.\n• Automate cost reports and anomaly detection.\n• Partner with engineering and finance.\n• Drive cost culture.\nWe value experience with AWS, Azure, or GCP cost tools.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Cloud FinOps Engineer",
+        "text": "We are looking for a Senior Cloud FinOps Engineer to lead cost optimization.\nResponsibilities:\n• Define the FinOps strategy.\n• Lead a team of engineers.\n• Drive unit economics improvements.\n• Partner with finance and engineering leadership.\n• Mentor engineers.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Cloud FinOps Engineer - Kubernetes",
+        "text": "We are looking for a FinOps Engineer specialized in Kubernetes cost.\n• Optimize Kubernetes spend with Kubecost.\n• Right-size workloads.\n• Implement autoscaling.\n• Analyze container costs.\n• Document strategies.\n3-5 years of experience with Kubernetes expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Cloud FinOps Engineer - AWS",
+        "text": "We are looking for a FinOps Engineer specialized in AWS.\n• Optimize AWS spend.\n• Manage Savings Plans and Reserved Instances.\n• Implement Cost Explorer dashboards.\n• Drive cost anomalies detection.\n• Document strategies.\n3-5 years of experience with AWS expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Cloud FinOps Engineer",
+        "text": "We are looking for a Lead Cloud FinOps Engineer to lead a team.\nResponsibilities:\n• Define the FinOps roadmap.\n• Lead engineers.\n• Drive cross-team cost optimization.\n• Partner with finance and cloud leadership.\n• Mentor engineers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Cloud FinOps Engineer - Multi-Cloud",
+        "text": "We are looking for a FinOps Engineer specialized in multi-cloud.\n• Optimize across AWS, Azure, and GCP.\n• Standardize cost controls.\n• Implement cross-cloud dashboards.\n• Drive cost culture.\n• Document strategies.\n3-5 years of experience with multi-cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Cloud FinOps Engineer - Data & Analytics",
+        "text": "We are looking for a FinOps Engineer specialized in data workloads.\n• Optimize data warehouse and lakehouse spend.\n• Right-size Spark and Snowflake workloads.\n• Analyze query costs.\n• Partner with data teams.\n• Document strategies.\n3-5 years of experience with data workload expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Cloud FinOps Engineer - Internship",
+        "text": "Paid internship for 3 months in FinOps.\nWhat you will learn:\n• Cloud billing fundamentals.\n• Tagging strategies.\n• Cost reporting.\n• Optimization basics.\nRequirements: Student or recent graduate with strong analytical skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Cloud FinOps Engineer",
+        "text": "We are looking for a Principal Cloud FinOps Engineer to define the practice.\nResponsibilities:\n• Set the FinOps vision across the company.\n• Lead strategic programs.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Cloud FinOps",
+        "text": "We are looking for a Head of Cloud FinOps to lead the practice.\nResponsibilities:\n• Define the FinOps vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Learn cloud fundamentals and billing mechanics first. FinOps is applied cloud economics — understand the platform before optimizing it.",
+          "topics": ["Cloud Fundamentals (AWS, Azure, or GCP)", "Cloud Billing and Cost Explorer", "Tagging Strategies", "Cost Reporting Basics", "FinOps Foundation Framework"],
+          "resources": [
+            {"title": "FinOps Foundation - Introduction", "url": "https://www.finops.org/introduction/what-is-finops/", "provider": "FinOps Foundation", "is_free": true, "language": "en", "notes": "Introduction to FinOps."},
+            {"title": "AWS Cost Management", "url": "https://aws.amazon.com/aws-cost-management/", "provider": "AWS", "is_free": true, "language": "en", "notes": "AWS cost management tools."},
+            {"title": "Microsoft Cost Management", "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Azure cost management."}
+          ]
+        },
+        {
+          "advice": "Build a home lab and analyze your own cloud spend. Practicing on small bills builds intuition for large ones.",
+          "topics": ["Reserved Instances and Savings Plans", "Right-sizing", "Spot Instances", "Budget Alerts", "Cost Anomaly Detection"],
+          "resources": [
+            {"title": "AWS Well-Architected Cost Optimization Pillar", "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html", "provider": "AWS", "is_free": true, "language": "en", "notes": "AWS cost optimization best practices."},
+            {"title": "Azure Well-Architected Cost Optimization", "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Azure cost optimization."},
+            {"title": "Google Cloud Cost Optimization", "url": "https://cloud.google.com/architecture/framework/cost-optimization", "provider": "Google Cloud", "is_free": true, "language": "en", "notes": "GCP cost optimization."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from reporting to influencing engineering behavior. Cost optimization is 20% tooling, 80% culture.",
+          "topics": ["Showback and Chargeback", "Unit Economics", "FinOps Automation", "Kubernetes Cost Optimization (Kubecost)", "Multi-cloud Strategy"],
+          "resources": [
+            {"title": "Kubecost Documentation", "url": "https://docs.kubecost.com/", "provider": "Kubecost", "is_free": true, "language": "en", "notes": "Kubernetes cost monitoring."},
+            {"title": "FinOps Foundation Framework", "url": "https://www.finops.org/framework/", "provider": "FinOps Foundation", "is_free": true, "language": "en", "notes": "Comprehensive FinOps framework."},
+            {"title": "Cloud FinOps - O'Reilly", "url": "https://www.oreilly.com/library/view/cloud-finops/9781492054627/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Comprehensive FinOps reference."}
+          ]
+        },
+        {
+          "advice": "Learn to speak both engineering and finance. The most effective FinOps engineers translate between both languages.",
+          "topics": ["Financial Modeling for Cloud", "Forecasting", "Cost-Aware Architecture", "Procurement and Negotiation"],
+          "resources": [
+            {"title": "FinOps Certified Practitioner", "url": "https://www.finops.org/certification/", "provider": "FinOps Foundation", "is_free": false, "language": "en", "notes": "FinOps certification."},
+            {"title": "Cloud Zero Blog", "url": "https://www.cloudzero.com/blog/", "provider": "CloudZero", "is_free": true, "language": "en", "notes": "FinOps and unit economics resources."},
+            {"title": "Vantage Blog", "url": "https://www.vantage.sh/blog", "provider": "Vantage", "is_free": true, "language": "en", "notes": "Cloud cost insights."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from optimizing infrastructure to shaping cloud economics strategy. Your job is aligning cloud spend with business value.",
+          "topics": ["FinOps Strategy", "Executive Communication", "Team Leadership", "Business Alignment"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "Cloud FinOps - O'Reilly", "url": "https://www.oreilly.com/library/view/cloud-finops/9781492054627/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Comprehensive FinOps reference."},
+            {"title": "FinOps Foundation State of FinOps Report", "url": "https://www.finops.org/", "provider": "FinOps Foundation", "is_free": true, "language": "en", "notes": "Annual FinOps industry report."}
+          ]
+        },
+        {
+          "advice": "Build a FinOps practice that scales without you. Empower engineering teams to own their cost outcomes.",
+          "topics": ["Federated FinOps", "Cost Culture Programs", "Vendor Negotiation", "Unit Economics Strategy"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "track_name": "Technical Support Engineer",
+    "recommendation_keywords": [
+      "Troubleshooting", "Linux", "Networking (TCP/IP, DNS, HTTP)", "SQL",
+      "Log Analysis", "REST APIs", "Scripting (Python, Bash, PowerShell)",
+      "Ticketing Systems (Zendesk, ServiceNow)", "Salesforce", "Jira",
+      "Root Cause Analysis", "Customer Communication", "Product Knowledge",
+      "Cloud Platforms (AWS, Azure, GCP)", "Docker", "Kubernetes",
+      "Escalation Management", "Knowledge Base Writing", "SLA Management",
+      "Postman"
+    ],
+    "job_descriptions": [
+      {
+        "title": "Technical Support Engineer - Junior",
+        "text": "We are looking for a Junior Technical Support Engineer to join our support team.\nResponsibilities:\n• Troubleshoot customer technical issues.\n• Document solutions in knowledge base.\n• Escalate complex issues to engineering.\n• Meet SLA targets.\nRequirements: 0-2 years of experience, strong Linux and networking fundamentals, and excellent communication.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Technical Support Engineer",
+        "text": "We are looking for a Technical Support Engineer with 3-5 years of experience.\nWhat you will do:\n• Diagnose and resolve complex technical issues.\n• Analyze logs and APIs.\n• Partner with engineering on escalations.\n• Author knowledge base articles.\n• Improve support processes.\nWe value experience with cloud platforms, Docker, and scripting.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Senior Technical Support Engineer",
+        "text": "We are looking for a Senior Technical Support Engineer to lead complex escalations.\nResponsibilities:\n• Lead critical customer escalations.\n• Mentor junior engineers.\n• Drive root cause analysis.\n• Improve support tooling.\n• Partner with product and engineering.\nRequires 6+ years of experience with proven leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Technical Support Engineer - Cloud",
+        "text": "We are looking for a Technical Support Engineer specialized in cloud.\n• Support cloud customers on AWS, Azure, or GCP.\n• Troubleshoot Kubernetes and container issues.\n• Analyze cloud networking.\n• Partner with engineering.\n• Document solutions.\n3-5 years of experience with cloud expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Technical Support Engineer - API",
+        "text": "We are looking for a Technical Support Engineer specialized in APIs.\n• Troubleshoot API integration issues.\n• Use Postman to reproduce issues.\n• Analyze HTTP traces.\n• Document API solutions.\n• Partner with engineering.\n3-5 years of experience with API expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Lead Technical Support Engineer",
+        "text": "We are looking for a Lead Technical Support Engineer to lead a team.\nResponsibilities:\n• Define support strategy.\n• Lead engineers.\n• Drive cross-team support excellence.\n• Partner with engineering leadership.\n• Mentor engineers.\nRequires 8+ years of experience including leadership.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Technical Support Engineer - Database",
+        "text": "We are looking for a Technical Support Engineer specialized in databases.\n• Troubleshoot database issues.\n• Analyze slow queries.\n• Support replication and backups.\n• Document solutions.\n• Partner with engineering.\n3-5 years of experience with database expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Technical Support Engineer - Enterprise",
+        "text": "We are looking for a Technical Support Engineer focused on enterprise customers.\n• Support F500 accounts.\n• Handle critical escalations.\n• Drive executive communication.\n• Coordinate internal teams.\n• Document engagements.\n3-5 years of experience with enterprise expertise.",
+        "seniority_level": "Mid"
+      },
+      {
+        "title": "Junior Technical Support Engineer - Internship",
+        "text": "Paid internship for 3 months in technical support.\nWhat you will learn:\n• Troubleshooting fundamentals.\n• Ticketing systems.\n• Log analysis.\n• Customer communication.\nRequirements: Student or recent graduate with strong technical and communication skills.",
+        "seniority_level": "Junior"
+      },
+      {
+        "title": "Principal Technical Support Engineer",
+        "text": "We are looking for a Principal Technical Support Engineer to define the practice.\nResponsibilities:\n• Set the support vision across the company.\n• Lead strategic support programs.\n• Represent the company externally.\n• Mentor senior engineers.\n• Drive innovation.\nRequires 10+ years of experience with recognized expertise.",
+        "seniority_level": "Senior"
+      },
+      {
+        "title": "Head of Technical Support",
+        "text": "We are looking for a Head of Technical Support to lead the practice.\nResponsibilities:\n• Define the support vision across the company.\n• Lead multiple teams.\n• Align with business objectives.\n• Manage budgets.\n• Develop talent.\nRequires 12+ years of experience including management.",
+        "seniority_level": "Senior"
+      }
+    ],
+    "roadmaps": {
+      "beginner": [
+        {
+          "advice": "Master Linux, networking, and SQL before product-specific knowledge. Strong fundamentals transfer across every product.",
+          "topics": ["Linux Administration", "Networking (TCP/IP, DNS, HTTP)", "SQL", "Ticketing Systems", "Product Knowledge"],
+          "resources": [
+            {"title": "Linux Journey", "url": "https://linuxjourney.com/", "provider": "Linux Journey", "is_free": true, "language": "en", "notes": "Interactive Linux learning."},
+            {"title": "SQLBolt", "url": "https://sqlbolt.com/", "provider": "SQLBolt", "is_free": true, "language": "en", "notes": "Interactive SQL tutorial."},
+            {"title": "Microsoft Learn - Support Fundamentals", "url": "https://learn.microsoft.com/en-us/training/", "provider": "Microsoft Learn", "is_free": true, "language": "en", "notes": "Fundamental support training."}
+          ]
+        },
+        {
+          "advice": "Build a home lab and reproduce customer issues. Technical support is a hands-on craft.",
+          "topics": ["Log Analysis", "REST APIs (Postman)", "Scripting (Bash, Python)", "Docker Basics", "Knowledge Base Writing"],
+          "resources": [
+            {"title": "Postman Learning Center", "url": "https://learning.postman.com/", "provider": "Postman", "is_free": true, "language": "en", "notes": "Learn API testing with Postman."},
+            {"title": "Docker Get Started", "url": "https://docs.docker.com/get-started/", "provider": "Docker", "is_free": true, "language": "en", "notes": "Docker fundamentals."},
+            {"title": "Zendesk Resources", "url": "https://support.zendesk.com/hc/en-us", "provider": "Zendesk", "is_free": true, "language": "en", "notes": "Support best practices."}
+          ]
+        }
+      ],
+      "mid_level": [
+        {
+          "advice": "Move from solving tickets to preventing them. Root cause analysis and knowledge sharing scale your impact.",
+          "topics": ["Root Cause Analysis", "Advanced Log Analysis", "Cloud Platforms (AWS, Azure)", "Kubernetes Troubleshooting", "Escalation Management"],
+          "resources": [
+            {"title": "AWS Support Documentation", "url": "https://aws.amazon.com/premiumsupport/", "provider": "AWS", "is_free": true, "language": "en", "notes": "AWS support documentation."},
+            {"title": "Kubernetes Troubleshooting", "url": "https://kubernetes.io/docs/tasks/debug/", "provider": "Kubernetes", "is_free": true, "language": "en", "notes": "Kubernetes debugging guide."},
+            {"title": "The Site Reliability Workbook", "url": "https://sre.google/workbook/table-of-contents/", "provider": "Google", "is_free": true, "language": "en", "notes": "SRE practices including incident response."}
+          ]
+        },
+        {
+          "advice": "Learn to communicate with executives during incidents. Clear communication during escalations is a career-defining skill.",
+          "topics": ["Executive Communication", "Incident Management", "SLA Management", "Customer Success Partnership"],
+          "resources": [
+            {"title": "Google Incident Response", "url": "https://sre.google/sre-book/managing-incidents/", "provider": "Google", "is_free": true, "language": "en", "notes": "Incident management guide."},
+            {"title": "Customer Support Best Practices", "url": "https://www.zendesk.com/blog/", "provider": "Zendesk", "is_free": true, "language": "en", "notes": "Customer support insights."},
+            {"title": "Support Driven Community", "url": "https://supportdriven.com/", "provider": "Support Driven", "is_free": true, "language": "en", "notes": "Community for support professionals."}
+          ]
+        }
+      ],
+      "senior": [
+        {
+          "advice": "Move from leading escalations to shaping support strategy. Support is a product, with customers, metrics, and roadmaps.",
+          "topics": ["Support Strategy", "Executive Communication", "Team Leadership", "Cross-team Collaboration"],
+          "resources": [
+            {"title": "The Manager's Path", "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Guide to managing technical teams."},
+            {"title": "The Effortless Experience", "url": "https://www.oreilly.com/library/view/the-effortless-experience/9781591845816/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Customer service strategy."},
+            {"title": "Support Driven Leadership", "url": "https://supportdriven.com/", "provider": "Support Driven", "is_free": true, "language": "en", "notes": "Leadership in technical support."}
+          ]
+        },
+        {
+          "advice": "Build a support organization that scales without you. Empower engineers and customers to solve problems independently.",
+          "topics": ["Support Operations", "Self-Service Programs", "Tool Evaluation", "Global Support Strategy"],
+          "resources": [
+            {"title": "An Elegant Puzzle", "url": "https://www.oreilly.com/library/view/an-elegant-puzzle/9781098121212/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Managing engineering organizations."},
+            {"title": "Team Topologies", "url": "https://teamtopologies.com/", "provider": "Team Topologies", "is_free": false, "language": "en", "notes": "Organizing teams for fast flow."},
+            {"title": "Staff Engineer", "url": "https://www.oreilly.com/library/view/staff-engineer/9781098118723/", "provider": "O'Reilly", "is_free": false, "language": "en", "notes": "Path to senior technical leadership."}
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "samples": [
+    {
+      "id": "app-001",
+      "smartScore": 91,
+      "jobMatchScore": 90,
+      "atsScore": 88,
+      "componentScores": {
+        "jobMatch": 90,
+        "ats": 88,
+        "experienceDepth": 86,
+        "evidenceProjects": 84,
+        "freshness": 92
+      },
+      "outcome": "hired"
+    },
+    {
+      "id": "app-002",
+      "smartScore": 86,
+      "jobMatchScore": 82,
+      "atsScore": 84,
+      "componentScores": {
+        "jobMatch": 82,
+        "ats": 84,
+        "experienceDepth": 78,
+        "evidenceProjects": 75,
+        "freshness": 90
+      },
+      "outcome": "offer"
+    },
+    {
+      "id": "app-003",
+      "smartScore": 81,
+      "jobMatchScore": 77,
+      "atsScore": 85,
+      "componentScores": {
+        "jobMatch": 77,
+        "ats": 85,
+        "experienceDepth": 72,
+        "evidenceProjects": 70,
+        "freshness": 82
+      },
+      "outcome": "interview"
+    },
+    {
+      "id": "app-004",
+      "smartScore": 74,
+      "jobMatchScore": 70,
+      "atsScore": 73,
+      "componentScores": {
+        "jobMatch": 70,
+        "ats": 73,
+        "experienceDepth": 68,
+        "evidenceProjects": 66,
+        "freshness": 79
+      },
+      "outcome": "interview"
+    },
+    {
+      "id": "app-005",
+      "smartScore": 68,
+      "jobMatchScore": 66,
+      "atsScore": 62,
+      "componentScores": {
+        "jobMatch": 66,
+        "ats": 62,
+        "experienceDepth": 61,
+        "evidenceProjects": 58,
+        "freshness": 72
+      },
+      "outcome": "screening"
+    },
+    {
+      "id": "app-006",
+      "smartScore": 63,
+      "jobMatchScore": 60,
+      "atsScore": 61,
+      "componentScores": {
+        "jobMatch": 60,
+        "ats": 61,
+        "experienceDepth": 56,
+        "evidenceProjects": 52,
+        "freshness": 74
+      },
+      "outcome": "review"
+    },
+    {
+      "id": "app-007",
+      "smartScore": 58,
+      "jobMatchScore": 54,
+      "atsScore": 59,
+      "componentScores": {
+        "jobMatch": 54,
+        "ats": 59,
+        "experienceDepth": 52,
+        "evidenceProjects": 51,
+        "freshness": 70
+      },
+      "outcome": "rejected"
+    },
+    {
+      "id": "app-008",
+      "smartScore": 55,
+      "jobMatchScore": 49,
+      "atsScore": 60,
+      "componentScores": {
+        "jobMatch": 49,
+        "ats": 60,
+        "experienceDepth": 50,
+        "evidenceProjects": 46,
+        "freshness": 69
+      },
+      "outcome": "rejected"
+    },
+    {
+      "id": "app-009",
+      "smartScore": 50,
+      "jobMatchScore": 45,
+      "atsScore": 58,
+      "componentScores": {
+        "jobMatch": 45,
+        "ats": 58,
+        "experienceDepth": 44,
+        "evidenceProjects": 43,
+        "freshness": 64
+      },
+      "outcome": "rejected"
+    },
+    {
+      "id": "app-010",
+      "smartScore": 46,
+      "jobMatchScore": 42,
+      "atsScore": 53,
+      "componentScores": {
+        "jobMatch": 42,
+        "ats": 53,
+        "experienceDepth": 41,
+        "evidenceProjects": 39,
+        "freshness": 62
+      },
+      "outcome": "withdrawn"
+    },
+    {
+      "id": "app-011",
+      "smartScore": 79,
+      "jobMatchScore": 75,
+      "atsScore": 77,
+      "componentScores": {
+        "jobMatch": 75,
+        "ats": 77,
+        "experienceDepth": 74,
+        "evidenceProjects": 71,
+        "freshness": 82
+      },
+      "outcome": "offer"
+    },
+    {
+      "id": "app-012",
+      "smartScore": 72,
+      "jobMatchScore": 69,
+      "atsScore": 70,
+      "componentScores": {
+        "jobMatch": 69,
+        "ats": 70,
+        "experienceDepth": 68,
+        "evidenceProjects": 65,
+        "freshness": 80
+      },
+      "outcome": "interview"
+    }
+  ]
+}
