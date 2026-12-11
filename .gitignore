@@ -26,11 +26,6 @@ __pycache__/
 *.env
 !.env.example
 
-# Heavy Offline Raw Datasets
-*.csv
-*.jsonl
-model-engine/cv-analyzer-engine-v2/esco-csv/
-
 # OS & Logs
 .DS_Store
 Thumbs.db

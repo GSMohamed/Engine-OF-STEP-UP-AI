@@ -21,10 +21,14 @@ Engine-OF-STEP-UP-AI/
 │   └── tests/                       # 8 ملفات اختبارات وحدة (92 اختباراً عبر Vitest)
 │
 ├── platform-runtime/                # [3] طبقات التقييم والتحليل التشغيلية داخل المنصة
-│   ├── src/lib/                     # cv-analysis-service.ts، scoring-service.ts، cv-parser/، scoring/، semantic/، patterns/، validation/
-│   └── scripts/                     # سكربتات التحقق والمعايرة والاختبار (debug-score، verify-arabic-model، calibrate-scoring-module...)
+│   ├── src/lib/                     # cv-analysis-service.ts، scoring-service.ts، cv-parser/، scoring/، semantic/، patterns/، validation/، rag/
+│   └── scripts/                     # سكربتات التحقق والمعايرة وتوليد/دمج الداتا (debug-score، merge-training-datasets، train-ml-predictor...)
 │
-├── browser-testers/                 # [4] أدوات فحص واختبار الموديل محلياً داخل المتصفح
+├── data/                            # [4] قواعد البيانات التدريبية وقاعدة المهارات (ResumeAtlas، unified_training_data، MENA، learned-weights، skills.json)
+│
+├── training-data-cvs/               # [5] مجموعة السير الذاتية التدريبية والاختبارية المصنفة (2,582 ملف PDF/CV + batch_test_requirements.json)
+│
+├── browser-testers/                 # [6] أدوات فحص واختبار الموديل محلياً داخل المتصفح
 │   ├── standalone_model_tester.html
 │   ├── embedded_model.onnx
 │   ├── cv_score_desktop.html
