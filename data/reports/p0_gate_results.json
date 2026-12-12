@@ -1,0 +1,62 @@
+{
+  "sample": 500,
+  "claims_total": 7071,
+  "unverified_ratio_mean": 0.0,
+  "unverified_ratio_median": 0.0,
+  "unverified_ratio_p90": 0.0,
+  "unverified_ratio_max": 0.0,
+  "hallucinations_total": 0,
+  "injection": {
+    "fabricated_terms": 10,
+    "leaked_to_verified": [],
+    "hallucinations": 0,
+    "real_terms_anchored": [
+      "docker",
+      "java",
+      "sql"
+    ],
+    "unverified_ratio": 0.0,
+    "passed": true
+  },
+  "worst_files": [
+    [
+      0.0,
+      "cv (998)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (992)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (985)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (976)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (974)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (970)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (960)_annotated.json"
+    ],
+    [
+      0.0,
+      "cv (96)_annotated.json"
+    ]
+  ],
+  "gate": {
+    "target_ratio": 0.3,
+    "passed_ratio": true,
+    "target_halluc": 0,
+    "passed_halluc": true,
+    "passed_injection": true
+  }
+}

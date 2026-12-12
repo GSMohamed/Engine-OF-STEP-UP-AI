@@ -1,0 +1,170 @@
+{
+  "files": 3524,
+  "human_gold_spans_raw": 384407,
+  "raw_coverage": 0.175,
+  "human_gold_spans_filtered": 312337,
+  "filtered_coverage": 0.198,
+  "unique_misses": 10376,
+  "top_misses": [
+    {
+      "term": "Service",
+      "count": 1049
+    },
+    {
+      "term": "Control",
+      "count": 1047
+    },
+    {
+      "term": "State",
+      "count": 1045
+    },
+    {
+      "term": "Systems",
+      "count": 1044
+    },
+    {
+      "term": "WELL",
+      "count": 1028
+    },
+    {
+      "term": "Analysis",
+      "count": 994
+    },
+    {
+      "term": "Ability",
+      "count": 973
+    },
+    {
+      "term": "Tech",
+      "count": 965
+    },
+    {
+      "term": "CAN",
+      "count": 964
+    },
+    {
+      "term": "Client",
+      "count": 961
+    },
+    {
+      "term": "Responsibilities",
+      "count": 952
+    },
+    {
+      "term": "Level",
+      "count": 949
+    },
+    {
+      "term": "Growth",
+      "count": 940
+    },
+    {
+      "term": "Planning",
+      "count": 931
+    },
+    {
+      "term": "Environment",
+      "count": 913
+    },
+    {
+      "term": "Business",
+      "count": 907
+    },
+    {
+      "term": "Customer",
+      "count": 896
+    },
+    {
+      "term": "Reports",
+      "count": 890
+    },
+    {
+      "term": "Per",
+      "count": 879
+    },
+    {
+      "term": "Electrical",
+      "count": 876
+    },
+    {
+      "term": "Process",
+      "count": 855
+    },
+    {
+      "term": "Building",
+      "count": 854
+    },
+    {
+      "term": "Support",
+      "count": 846
+    },
+    {
+      "term": "Services",
+      "count": 844
+    },
+    {
+      "term": "Challenging",
+      "count": 836
+    },
+    {
+      "term": "Manager",
+      "count": 836
+    },
+    {
+      "term": "Science",
+      "count": 834
+    },
+    {
+      "term": "Department",
+      "count": 818
+    },
+    {
+      "term": "Work experience",
+      "count": 807
+    },
+    {
+      "term": "Mechanical",
+      "count": 796
+    },
+    {
+      "term": "Curriculum",
+      "count": 793
+    },
+    {
+      "term": "Ensure",
+      "count": 778
+    },
+    {
+      "term": "microsoft",
+      "count": 769
+    },
+    {
+      "term": "Testing",
+      "count": 761
+    },
+    {
+      "term": "Permanent",
+      "count": 750
+    },
+    {
+      "term": "Safety",
+      "count": 743
+    },
+    {
+      "term": "Learning",
+      "count": 736
+    },
+    {
+      "term": "Materials",
+      "count": 733
+    },
+    {
+      "term": "Installation",
+      "count": 729
+    },
+    {
+      "term": "Construction",
+      "count": 724
+    }
+  ]
+}

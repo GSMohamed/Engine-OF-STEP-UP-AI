@@ -1,0 +1,67 @@
+{
+  "scope_rule": "TechScope v1 (tech_score>=2 AND tech_score>anti_effective)",
+  "atlas": {
+    "total": 13389,
+    "tech_selected": 4532,
+    "per_category": {
+      "Java Developer": 348,
+      "Testing": 344,
+      "Business Analyst": 340,
+      "SQL Developer": 338,
+      "Network Security Engineer": 330,
+      "DotNet Developer": 329,
+      "Web Designing": 309,
+      "SAP Developer": 304,
+      "Data Science": 299,
+      "ETL Developer": 294,
+      "DevOps": 289,
+      "Information Technology": 274,
+      "Database": 257,
+      "Python Developer": 248,
+      "React Developer": 182,
+      "Blockchain": 47
+    },
+    "median_chars": 4057
+  },
+  "benchmark": {
+    "total_pairs": 2520,
+    "jd_in_scope": 2126,
+    "cv_in_scope": 2287,
+    "both_in_scope": 2024,
+    "kept_pairs_jd_filter": 2126,
+    "kept_label_dist": {
+      "1": 1083,
+      "0": 1043
+    },
+    "kept_label3_dist": {
+      "No Fit": 1043,
+      "Good Fit": 550,
+      "Potential Fit": 533
+    },
+    "jd_family_dist": {
+      "software_dev": 1018,
+      "data": 417,
+      "none": 394,
+      "infra_devops": 374,
+      "sap_enterprise": 123,
+      "qa_testing": 120,
+      "it_support_network": 46,
+      "web_frontend": 28
+    }
+  },
+  "mehyaar_ner": {
+    "total": 3524,
+    "tech_selected": 871,
+    "family_dist": {
+      "data": 267,
+      "it_support_network": 234,
+      "software_dev": 206,
+      "qa_testing": 90,
+      "web_frontend": 26,
+      "sap_enterprise": 20,
+      "infra_devops": 14,
+      "security": 9,
+      "database_admin": 5
+    }
+  }
+}
