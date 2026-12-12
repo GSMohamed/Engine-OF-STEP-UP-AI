@@ -1,0 +1,201 @@
+pair_id,stratum,label,v1_p,v2_p,v2_pred,selection
+rev001,HN-C_max_overlap,0,0.0049,0.8602,1,targeted
+rev002,benchmark_tech:Potential Fit,1,0.1621,0.9347,1,targeted
+rev003,HN-A_same_family,0,0.0009,0.7571,1,targeted
+rev004,POS_own_track,1,0.3654,0.3761,0,targeted
+rev005,POS_own_track,1,0.033,0.3561,0,targeted
+rev006,POS_own_track,1,0.0011,0.0045,0,targeted
+rev007,benchmark_tech:No Fit,0,0.0171,0.964,1,targeted
+rev008,POS_own_track,1,0.0127,0.5486,1,targeted
+rev009,HN-C_max_overlap,0,0.1016,0.2015,0,representative
+rev010,HN-A_same_family,0,0.0192,0.8058,1,targeted
+rev011,HN-A_same_family,0,0.012,0.8577,1,targeted
+rev012,HN-B_adjacent_family,0,0.1845,0.1168,0,representative
+rev013,HN-B_adjacent_family,0,0.0098,0.914,1,targeted
+rev014,benchmark_tech:Good Fit,1,0.349,0.8253,1,targeted
+rev015,gold274,1,0.8674,0.6904,1,representative
+rev016,HN-A_same_family,0,0.0126,0.042,0,representative
+rev017,gold274,0,0.0013,0.1227,0,representative
+rev018,gold274,0,0.2596,0.494,0,representative
+rev019,HN-B_adjacent_family,0,0.0206,0.8883,1,targeted
+rev020,gold274,0,0.2639,0.7853,1,targeted
+rev021,HN-A_same_family,0,0.0036,0.816,1,targeted
+rev022,HN-C_max_overlap,0,0.707,0.7867,1,targeted
+rev023,HN-B_adjacent_family,0,0.0013,0.8672,1,targeted
+rev024,HN-C_max_overlap,0,0.7383,0.0114,0,targeted
+rev025,gold274,0,0.6226,0.7664,1,targeted
+rev026,benchmark_tech:Potential Fit,1,0.1642,0.9583,1,targeted
+rev027,gold274,0,0.0013,0.0268,0,representative
+rev028,HN-C_max_overlap,0,0.0111,0.0133,0,representative
+rev029,HN-C_max_overlap,0,0.0338,0.8986,1,targeted
+rev030,gold274,0,0.7036,0.7061,1,targeted
+rev031,benchmark_tech:Good Fit,1,0.0071,0.1163,0,targeted
+rev032,HN-A_same_family,0,0.0031,0.0668,0,representative
+rev033,HN-B_adjacent_family,0,0.0025,0.8026,1,targeted
+rev034,POS_own_track,1,0.0012,0.0079,0,targeted
+rev035,benchmark_tech:Good Fit,1,0.0477,0.0731,0,targeted
+rev036,HN-B_adjacent_family,0,0.0014,0.3156,0,representative
+rev037,HN-B_adjacent_family,0,0.0198,0.7688,1,targeted
+rev038,benchmark_tech:No Fit,0,0.7634,0.9823,1,targeted
+rev039,HN-C_max_overlap,0,0.0104,0.8497,1,targeted
+rev040,HN-B_adjacent_family,0,0.0013,0.2021,0,representative
+rev041,HN-C_max_overlap,0,0.007,0.0742,0,representative
+rev042,HN-B_adjacent_family,0,0.0013,0.7842,1,targeted
+rev043,gold274,0,0.7831,0.754,1,targeted
+rev044,gold274,0,0.0027,0.1873,0,representative
+rev045,HN-B_adjacent_family,0,0.081,0.0173,0,representative
+rev046,POS_own_track,1,0.0108,0.7524,1,targeted
+rev047,HN-A_same_family,0,0.5396,0.7894,1,targeted
+rev048,gold274,1,0.1607,0.5105,1,targeted
+rev049,HN-A_same_family,0,0.0071,0.8662,1,targeted
+rev050,HN-A_same_family,0,0.0207,0.1008,0,representative
+rev051,gold274,0,0.7831,0.754,1,targeted
+rev052,HN-B_adjacent_family,0,0.0013,0.1654,0,representative
+rev053,benchmark_tech:Good Fit,1,0.0069,0.4673,0,targeted
+rev054,gold274,0,0.6714,0.6386,1,targeted
+rev055,HN-A_same_family,0,0.0009,0.7921,1,targeted
+rev056,gold274,0,0.0018,0.0309,0,representative
+rev057,POS_own_track,1,0.0013,0.0087,0,targeted
+rev058,gold274,0,0.2639,0.7853,1,targeted
+rev059,gold274,0,0.7831,0.754,1,targeted
+rev060,benchmark_tech:No Fit,0,0.0064,0.0107,0,representative
+rev061,benchmark_tech:No Fit,0,0.1362,0.3378,0,representative
+rev062,POS_own_track,1,0.2053,0.7822,1,targeted
+rev063,POS_own_track,1,0.0014,0.1274,0,targeted
+rev064,HN-B_adjacent_family,0,0.0013,0.7619,1,targeted
+rev065,HN-A_same_family,0,0.0338,0.7916,1,targeted
+rev066,gold274,0,0.0018,0.0331,0,representative
+rev067,HN-A_same_family,0,0.0014,0.0249,0,representative
+rev068,benchmark_tech:No Fit,0,0.051,0.0912,0,representative
+rev069,gold274,1,0.9379,0.9327,1,representative
+rev070,benchmark_tech:Good Fit,1,0.0376,0.8865,1,targeted
+rev071,HN-C_max_overlap,0,0.1845,0.8695,1,targeted
+rev072,HN-A_same_family,0,0.0108,0.0141,0,representative
+rev073,POS_own_track,1,0.001,0.009,0,targeted
+rev074,POS_own_track,1,0.0013,0.0087,0,targeted
+rev075,benchmark_tech:Good Fit,1,0.0021,0.9817,1,targeted
+rev076,HN-A_same_family,0,0.5108,0.0498,0,targeted
+rev077,benchmark_tech:Good Fit,1,0.0413,0.6956,1,targeted
+rev078,benchmark_tech:Good Fit,1,0.0962,0.0878,0,targeted
+rev079,HN-A_same_family,0,0.0012,0.0089,0,representative
+rev080,benchmark_tech:Potential Fit,1,0.0344,0.05,0,targeted
+rev081,gold274,0,0.0074,0.7935,1,targeted
+rev082,POS_own_track,1,0.0111,0.0088,0,targeted
+rev083,gold274,0,0.2841,0.7611,1,targeted
+rev084,POS_own_track,1,0.0111,0.6952,1,targeted
+rev085,POS_own_track,1,0.001,0.007,0,targeted
+rev086,HN-B_adjacent_family,0,0.0011,0.0581,0,representative
+rev087,HN-C_max_overlap,0,0.0338,0.9152,1,targeted
+rev088,benchmark_tech:Good Fit,1,0.0634,0.9747,1,targeted
+rev089,HN-B_adjacent_family,0,0.0211,0.8347,1,targeted
+rev090,HN-A_same_family,0,0.0025,0.0183,0,representative
+rev091,HN-A_same_family,0,0.022,0.7535,1,targeted
+rev092,HN-B_adjacent_family,0,0.0053,0.7621,1,targeted
+rev093,HN-A_same_family,0,0.0073,0.0074,0,representative
+rev094,POS_own_track,1,0.0192,0.0082,0,targeted
+rev095,gold274,0,0.1996,0.8518,1,targeted
+rev096,HN-C_max_overlap,0,0.0013,0.0103,0,representative
+rev097,HN-C_max_overlap,0,0.0152,0.485,0,representative
+rev098,HN-B_adjacent_family,0,0.0202,0.1025,0,representative
+rev099,HN-B_adjacent_family,0,0.0139,0.0835,0,representative
+rev100,POS_own_track,1,0.0012,0.0061,0,targeted
+rev101,HN-A_same_family,0,0.0245,0.1436,0,representative
+rev102,POS_own_track,1,0.0072,0.0083,0,targeted
+rev103,gold274,1,0.0435,0.1789,0,targeted
+rev104,HN-A_same_family,0,0.0046,0.2531,0,representative
+rev105,HN-A_same_family,0,0.0189,0.6593,1,targeted
+rev106,benchmark_tech:Potential Fit,1,0.0012,0.0608,0,targeted
+rev107,HN-A_same_family,0,0.0013,0.758,1,targeted
+rev108,HN-A_same_family,0,0.0055,0.8142,1,targeted
+rev109,HN-A_same_family,0,0.0393,0.0189,0,representative
+rev110,POS_own_track,1,0.0015,0.0075,0,targeted
+rev111,HN-C_max_overlap,0,0.7001,0.4076,0,targeted
+rev112,gold274,1,0.7972,0.7055,1,representative
+rev113,benchmark_tech:Potential Fit,1,0.3721,0.0575,0,targeted
+rev114,POS_own_track,1,0.001,0.0085,0,targeted
+rev115,POS_own_track,1,0.001,0.5693,1,targeted
+rev116,gold274,1,0.661,0.7466,1,representative
+rev117,HN-C_max_overlap,0,0.6571,0.7542,1,targeted
+rev118,HN-B_adjacent_family,0,0.1128,0.8053,1,targeted
+rev119,POS_own_track,1,0.0013,0.0083,0,targeted
+rev120,HN-A_same_family,0,0.0235,0.8419,1,targeted
+rev121,benchmark_tech:Good Fit,1,0.6463,0.0369,0,targeted
+rev122,POS_own_track,1,0.9538,0.4359,0,targeted
+rev123,HN-B_adjacent_family,0,0.0211,0.0481,0,representative
+rev124,benchmark_tech:No Fit,0,0.1289,0.0274,0,representative
+rev125,gold274,0,0.0024,0.0741,0,representative
+rev126,benchmark_tech:Potential Fit,1,0.8976,0.0201,0,targeted
+rev127,HN-A_same_family,0,0.0069,0.8546,1,targeted
+rev128,benchmark_tech:No Fit,0,0.0531,0.954,1,targeted
+rev129,gold274,1,0.8674,0.6904,1,representative
+rev130,gold274,0,0.0095,0.3415,0,representative
+rev131,POS_own_track,1,0.632,0.3762,0,targeted
+rev132,gold274,0,0.011,0.499,0,representative
+rev133,benchmark_tech:No Fit,0,0.495,0.1231,0,targeted
+rev134,gold274,0,0.7036,0.7061,1,targeted
+rev135,benchmark_tech:Good Fit,1,0.1854,0.0411,0,targeted
+rev136,gold274,0,0.6947,0.7544,1,targeted
+rev137,benchmark_tech:No Fit,0,0.157,0.9485,1,targeted
+rev138,HN-C_max_overlap,0,0.0111,0.0089,0,representative
+rev139,benchmark_tech:Potential Fit,1,0.2947,0.0041,0,targeted
+rev140,POS_own_track,1,0.0045,0.0083,0,targeted
+rev141,POS_own_track,1,0.012,0.0203,0,targeted
+rev142,benchmark_tech:Potential Fit,1,0.1569,0.7866,1,targeted
+rev143,benchmark_tech:No Fit,0,0.0171,0.9651,1,targeted
+rev144,HN-C_max_overlap,0,0.0105,0.7943,1,targeted
+rev145,HN-C_max_overlap,0,0.0313,0.6882,1,targeted
+rev146,HN-A_same_family,0,0.056,0.0233,0,representative
+rev147,benchmark_tech:Good Fit,1,0.054,0.0533,0,targeted
+rev148,benchmark_tech:No Fit,0,0.1575,0.2251,0,representative
+rev149,HN-C_max_overlap,0,0.7538,0.7669,1,targeted
+rev150,gold274,0,0.9244,0.9129,1,targeted
+rev151,gold274,0,0.5382,0.7548,1,targeted
+rev152,HN-A_same_family,0,0.0013,0.8208,1,targeted
+rev153,HN-B_adjacent_family,0,0.0009,0.006,0,representative
+rev154,POS_own_track,1,0.0012,0.6463,1,targeted
+rev155,HN-A_same_family,0,0.0012,0.0327,0,representative
+rev156,benchmark_tech:Potential Fit,1,0.0097,0.9735,1,targeted
+rev157,benchmark_tech:Good Fit,1,0.0983,0.0647,0,targeted
+rev158,HN-A_same_family,0,0.1688,0.1284,0,representative
+rev159,POS_own_track,1,0.0108,0.0219,0,targeted
+rev160,gold274,0,0.0017,0.0279,0,representative
+rev161,benchmark_tech:Good Fit,1,0.7379,0.9217,1,representative
+rev162,HN-A_same_family,0,0.0039,0.7511,1,targeted
+rev163,gold274,1,0.7952,0.9199,1,representative
+rev164,HN-A_same_family,0,0.0129,0.8397,1,targeted
+rev165,HN-C_max_overlap,0,0.0243,0.8514,1,targeted
+rev166,HN-A_same_family,0,0.005,0.0344,0,representative
+rev167,benchmark_tech:No Fit,0,0.0021,0.0037,0,representative
+rev168,gold274,1,0.7952,0.9199,1,representative
+rev169,HN-B_adjacent_family,0,0.0011,0.0144,0,representative
+rev170,HN-A_same_family,0,0.0012,0.0352,0,representative
+rev171,benchmark_tech:Potential Fit,1,0.933,0.1945,0,targeted
+rev172,gold274,0,0.0118,0.2137,0,representative
+rev173,HN-B_adjacent_family,0,0.0011,0.0106,0,representative
+rev174,HN-C_max_overlap,0,0.8731,0.0286,0,targeted
+rev175,HN-C_max_overlap,0,0.0111,0.773,1,targeted
+rev176,HN-C_max_overlap,0,0.0196,0.0478,0,representative
+rev177,gold274,0,0.6287,0.7912,1,targeted
+rev178,benchmark_tech:Potential Fit,1,0.1905,0.0702,0,targeted
+rev179,HN-B_adjacent_family,0,0.3654,0.1839,0,representative
+rev180,HN-C_max_overlap,0,0.0198,0.7754,1,targeted
+rev181,gold274,0,0.5892,0.7733,1,targeted
+rev182,HN-A_same_family,0,0.0012,0.7687,1,targeted
+rev183,gold274,0,0.7897,0.722,1,targeted
+rev184,POS_own_track,1,0.3937,0.9055,1,targeted
+rev185,HN-A_same_family,0,0.0362,0.0111,0,representative
+rev186,HN-A_same_family,0,0.0101,0.8142,1,targeted
+rev187,POS_own_track,1,0.0013,0.0058,0,targeted
+rev188,gold274,0,0.072,0.7339,1,targeted
+rev189,benchmark_tech:No Fit,0,0.0027,0.9654,1,targeted
+rev190,gold274,0,0.0096,0.0584,0,representative
+rev191,POS_own_track,1,0.0212,0.0247,0,targeted
+rev192,HN-A_same_family,0,0.181,0.726,1,targeted
+rev193,HN-C_max_overlap,0,0.3462,0.0417,0,representative
+rev194,HN-A_same_family,0,0.6681,0.0864,0,targeted
+rev195,HN-A_same_family,0,0.0224,0.7536,1,targeted
+rev196,benchmark_tech:Potential Fit,1,0.0249,0.7422,1,targeted
+rev197,HN-B_adjacent_family,0,0.0101,0.9305,1,targeted
+rev198,HN-B_adjacent_family,0,0.0248,0.9013,1,targeted
+rev199,HN-C_max_overlap,0,0.0083,0.5445,1,targeted
+rev200,benchmark_tech:Potential Fit,1,0.005,0.7556,1,targeted
