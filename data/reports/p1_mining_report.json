@@ -1,0 +1,50 @@
+{
+  "n_cvs_sampled": 1217,
+  "n_pairs": 4663,
+  "labels": {
+    "1": 1217,
+    "0": 3446
+  },
+  "rules": {
+    "POS_own_track": 1217,
+    "HN-A_same_family": 1061,
+    "HN-B_adjacent_family": 1217,
+    "HN-C_max_overlap": 1168
+  },
+  "overlap_stats_by_rule": {
+    "POS_own_track": {
+      "mean": 0.0585,
+      "max": 0.2048,
+      "p90": 0.1169
+    },
+    "HN-A_same_family": {
+      "mean": 0.0384,
+      "max": 0.1714,
+      "p90": 0.0893
+    },
+    "HN-B_adjacent_family": {
+      "mean": 0.0221,
+      "max": 0.1928,
+      "p90": 0.0562
+    },
+    "HN-C_max_overlap": {
+      "mean": 0.0807,
+      "max": 0.2121,
+      "p90": 0.1343
+    }
+  },
+  "top_HN-C_confusions": {
+    "DotNet Developer -> Low-Code / No-Code Developer": 54,
+    "Database -> Low-Code / No-Code Developer": 51,
+    "SQL Developer -> Low-Code / No-Code Developer": 46,
+    "Java Developer -> Low-Code / No-Code Developer": 36,
+    "Network Security Engineer -> System Administrator": 33,
+    "ETL Developer -> Low-Code / No-Code Developer": 30,
+    "Web Designing -> Full Stack Developer": 26,
+    "Testing -> Prompt Engineer": 23,
+    "Business Analyst -> Product Owner": 23,
+    "React Developer -> Technical Writer": 22,
+    "Web Designing -> Technical Writer": 21,
+    "Network Security Engineer -> IoT Engineer": 20
+  }
+}

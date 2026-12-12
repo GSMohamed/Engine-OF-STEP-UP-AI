@@ -1,0 +1,49 @@
+{
+  "test_partition": {
+    "n": 287
+  },
+  "v1_current_model": {
+    "accuracy": 0.5923,
+    "precision": 0.5556,
+    "recall": 0.2049,
+    "f1": 0.2994,
+    "n": 287,
+    "auc": 0.6403,
+    "threshold": 0.44000000000000006
+  },
+  "v2_p1_model": {
+    "accuracy": 0.6655,
+    "precision": 0.6912,
+    "recall": 0.3852,
+    "f1": 0.4947,
+    "n": 287,
+    "auc": 0.7465,
+    "threshold": 0.5100000000000001
+  },
+  "mcnemar": {
+    "v1_right_v2_wrong": 34,
+    "v1_wrong_v2_right": 55,
+    "exact_p_value": 0.033417,
+    "significant_at_0.05": true
+  },
+  "per_track_thresholds_shrunk": {
+    "Blockchain": {"n": 2, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "Business Analyst": {"n": 7, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "Data Science": {"n": 12, "raw_threshold": 0.05, "shrunk_threshold": 0.338, "raw_f1": 0.25},
+    "Database": {"n": 15, "raw_threshold": 0.05, "shrunk_threshold": 0.313, "raw_f1": 0.333},
+    "DevOps": {"n": 8, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "DotNet Developer": {"n": 14, "raw_threshold": 0.05, "shrunk_threshold": 0.321, "raw_f1": 0.957},
+    "ETL Developer": {"n": 15, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "Information Technology": {"n": 11, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "Java Developer": {"n": 14, "raw_threshold": 0.05, "shrunk_threshold": 0.321, "raw_f1": 0.933},
+    "Network Security Engineer": {"n": 4, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "Python Developer": {"n": 26, "raw_threshold": 0.05, "shrunk_threshold": 0.25, "raw_f1": 0.897},
+    "React Developer": {"n": 9, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "SAP Developer": {"n": 15, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "SQL Developer": {"n": 25, "raw_threshold": 0.05, "shrunk_threshold": 0.254, "raw_f1": 0.222},
+    "Testing": {"n": 5, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "Web Designing": {"n": 3, "threshold": 0.51, "rule": "global (too few pairs)"},
+    "benchmark": {"n": 93, "raw_threshold": 0.22, "shrunk_threshold": 0.271, "raw_f1": 0.786},
+    "gold": {"n": 9, "threshold": 0.51, "rule": "global (too few pairs)"}
+  }
+}
