@@ -5,14 +5,14 @@ Design (ROADMAP 4.5, KG-DRL prune-then-select adapted):
   cheap pass before the full evaluation.
 
 Dictionary (the fix over v1's name-alias failure): for each track, the
-  TF-IDF-weighted vocabulary of its POS CVs — learned ONLY on the train
-  partition (labels used legitimately, same as the model is; the frozen test
-  is never touched). A CV is routed by cosine over these 49 track profiles;
-  the JD text itself is not needed for the CV-side profile (title overlap is
-  a small tie-breaker).
+TF-IDF-weighted vocabulary of its POS CVs — learned ONLY on the train
+partition (labels used legitimately, same as the model is; the frozen test
+is never touched). A CV is routed by cosine over these 49 track profiles;
+the JD text itself is not needed for the CV-side profile (title overlap is
+a small tie-breaker).
 
 Gate: routing recall@7 >= 0.90 on the FROZEN TEST pairs (the true track =
-  the JD's official track), plus the measured cheap-pass latency.
+the JD's official track), plus the measured cheap-pass latency.
 """
 import json
 import math
