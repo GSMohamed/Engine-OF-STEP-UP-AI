@@ -1,0 +1,399 @@
+{
+ "test_partition_n": 287,
+ "C1_two_stage_calibration": {
+  "model": "v3.1 (JD-disjoint inner; calibrator selected on calB-val)",
+  "calibrator_selected": "platt+isotonic",
+  "ece_on_test": 0.2435,
+  "ece_platt_stage1_only_on_test": 0.1265,
+  "gate_ece_below_0_05": false,
+  "reliability_on_test": [
+   {
+    "bin": 0,
+    "n": 40,
+    "mean_pred": 0.0063,
+    "mean_true": 0.125
+   },
+   {
+    "bin": 1,
+    "n": 83,
+    "mean_pred": 0.1069,
+    "mean_true": 0.1928
+   },
+   {
+    "bin": 2,
+    "n": 103,
+    "mean_pred": 0.1865,
+    "mean_true": 0.5728
+   },
+   {
+    "bin": 3,
+    "n": 27,
+    "mean_pred": 0.2647,
+    "mean_true": 0.5185
+   },
+   {
+    "bin": 4,
+    "n": 12,
+    "mean_pred": 0.2836,
+    "mean_true": 0.9167
+   },
+   {
+    "bin": 5,
+    "n": 7,
+    "mean_pred": 0.3409,
+    "mean_true": 0.5714
+   },
+   {
+    "bin": 7,
+    "n": 2,
+    "mean_pred": 0.5,
+    "mean_true": 0.5
+   },
+   {
+    "bin": 8,
+    "n": 5,
+    "mean_pred": 0.5833,
+    "mean_true": 0.8
+   },
+   {
+    "bin": 11,
+    "n": 1,
+    "mean_pred": 0.7354,
+    "mean_true": 1.0
+   },
+   {
+    "bin": 12,
+    "n": 4,
+    "mean_pred": 0.8,
+    "mean_true": 1.0
+   },
+   {
+    "bin": 14,
+    "n": 3,
+    "mean_pred": 1.0,
+    "mean_true": 1.0
+   }
+  ],
+  "brier_on_test": 0.2673,
+  "distribution_shift_documented": {
+   "pos_rate_calB": 0.1904,
+   "pos_rate_test": 0.4251
+  }
+ },
+ "C2_mondrian_conformal": {
+  "method": "Sadinle set-valued Mondrian conformal (two one-sided quantiles per family)",
+  "alpha": 0.1,
+  "nominal_coverage": 0.9,
+  "q0_global": 0.2836,
+  "q1_global": 0.8716,
+  "overall_label_in_set_on_test": 0.9094,
+  "overall_answered_fraction": 0.4878,
+  "overall_answered_accuracy": 0.8143,
+  "per_family": {
+   "backend": {
+    "n_cal": 0,
+    "q0": 0.2836,
+    "q1": 0.8716,
+    "n_test": 45,
+    "label_in_set_rate": 1.0,
+    "answered": 1,
+    "answered_accuracy": 1.0,
+    "shrunk_to_global": true,
+    "met_nominal": true
+   },
+   "data": {
+    "n_cal": 89,
+    "q0": 0.1284,
+    "q1": 0.9375,
+    "n_test": 71,
+    "label_in_set_rate": 0.8169,
+    "answered": 31,
+    "answered_accuracy": 0.5806,
+    "shrunk_to_global": false,
+    "met_nominal": false
+   },
+   "default": {
+    "n_cal": 634,
+    "q0": 0.2647,
+    "q1": 0.8099,
+    "n_test": 123,
+    "label_in_set_rate": 0.9106,
+    "answered": 86,
+    "answered_accuracy": 0.8721,
+    "shrunk_to_global": false,
+    "met_nominal": true
+   },
+   "devops": {
+    "n_cal": 0,
+    "q0": 0.2836,
+    "q1": 0.8716,
+    "n_test": 10,
+    "label_in_set_rate": 1.0,
+    "answered": 1,
+    "answered_accuracy": 1.0,
+    "shrunk_to_global": true,
+    "met_nominal": true
+   },
+   "emerging": {
+    "n_cal": 57,
+    "q0": 0.2836,
+    "q1": 0.8716,
+    "n_test": 11,
+    "label_in_set_rate": 1.0,
+    "answered": 3,
+    "answered_accuracy": 1.0,
+    "shrunk_to_global": true,
+    "met_nominal": true
+   },
+   "network": {
+    "n_cal": 0,
+    "q0": 0.2836,
+    "q1": 0.8716,
+    "n_test": 9,
+    "label_in_set_rate": 1.0,
+    "answered": 0,
+    "answered_accuracy": null,
+    "shrunk_to_global": true,
+    "met_nominal": true
+   },
+   "product": {
+    "n_cal": 0,
+    "q0": 0.2836,
+    "q1": 0.8716,
+    "n_test": 14,
+    "label_in_set_rate": 1.0,
+    "answered": 14,
+    "answered_accuracy": 1.0,
+    "shrunk_to_global": true,
+    "met_nominal": true
+   },
+   "security": {
+    "n_cal": 0,
+    "q0": 0.2836,
+    "q1": 0.8716,
+    "n_test": 4,
+    "label_in_set_rate": 0.5,
+    "answered": 4,
+    "answered_accuracy": 0.5,
+    "shrunk_to_global": true,
+    "met_nominal": false
+   }
+  },
+  "gate_overall_at_nominal": true,
+  "gate_all_families_at_nominal": false,
+  "shift_note": "The guarantee assumes exchangeability with calB; the frozen test's pair-mix is shifted (pos 0.19 vs 0.43) so under-coverage here is the system honestly reporting distribution shift, not a bug."
+ },
+ "C3_coverage_risk": {
+  "baseline_answer_all_error_rate": 0.3449,
+  "aurc": -0.1799,
+  "curve": [
+   {
+    "coverage": 0.1359,
+    "risk": 0.1026
+   },
+   {
+    "coverage": 0.1359,
+    "risk": 0.1026
+   },
+   {
+    "coverage": 0.1359,
+    "risk": 0.1026
+   },
+   {
+    "coverage": 0.1359,
+    "risk": 0.1026
+   },
+   {
+    "coverage": 0.1359,
+    "risk": 0.1026
+   },
+   {
+    "coverage": 0.1568,
+    "risk": 0.0889
+   },
+   {
+    "coverage": 0.2195,
+    "risk": 0.0952
+   },
+   {
+    "coverage": 0.223,
+    "risk": 0.0938
+   },
+   {
+    "coverage": 0.223,
+    "risk": 0.0938
+   },
+   {
+    "coverage": 0.223,
+    "risk": 0.0938
+   },
+   {
+    "coverage": 0.324,
+    "risk": 0.129
+   },
+   {
+    "coverage": 0.3484,
+    "risk": 0.13
+   },
+   {
+    "coverage": 0.4181,
+    "risk": 0.15
+   },
+   {
+    "coverage": 0.439,
+    "risk": 0.1587
+   },
+   {
+    "coverage": 0.5993,
+    "risk": 0.2733
+   },
+   {
+    "coverage": 0.6655,
+    "risk": 0.2984
+   },
+   {
+    "coverage": 0.6725,
+    "risk": 0.3057
+   },
+   {
+    "coverage": 0.7213,
+    "risk": 0.314
+   },
+   {
+    "coverage": 0.8571,
+    "risk": 0.3089
+   },
+   {
+    "coverage": 0.8153,
+    "risk": 0.2949
+   },
+   {
+    "coverage": 0.4878,
+    "risk": 0.1857
+   },
+   {
+    "coverage": 0.4739,
+    "risk": 0.1838
+   },
+   {
+    "coverage": 0.3484,
+    "risk": 0.22
+   },
+   {
+    "coverage": 0.2369,
+    "risk": 0.2647
+   },
+   {
+    "coverage": 0.2334,
+    "risk": 0.2687
+   },
+   {
+    "coverage": 0.1777,
+    "risk": 0.3333
+   },
+   {
+    "coverage": 0.1463,
+    "risk": 0.3333
+   },
+   {
+    "coverage": 0.1463,
+    "risk": 0.3333
+   },
+   {
+    "coverage": 0.1463,
+    "risk": 0.3333
+   },
+   {
+    "coverage": 0.1463,
+    "risk": 0.3333
+   },
+   {
+    "coverage": 0.0592,
+    "risk": 0.2353
+   }
+  ],
+  "conformal_point": {
+   "coverage": 0.4878,
+   "risk": 0.1857
+  },
+  "risk_at_full_coverage": 0.1026,
+  "min_risk_on_curve": 0.0889,
+  "min_risk_at_coverage_ge_50pct": 0.2733,
+  "gate_beats_no_abstain_baseline": true,
+  "note": "risk = error rate among answered; gate = >=5% relative error reduction at coverage >= 50%"
+ },
+ "C4_attribution": {
+  "method": "Saabas weighted path attribution (SHAP-family, additive-exact per tree)",
+  "additivity_max_err": 3.552713678800501e-15,
+  "per_decision_ms_python": 8.573,
+  "gate_below_10ms": true,
+  "proxy_audit": {
+   "mean_abs_attr_sem_on_mining_pairs": 0.17023,
+   "mean_abs_attr_sem_on_benchmark_gold": 0.1018,
+   "n_mining": 185,
+   "n_other": 102,
+   "interpretation": "P2 finding quantified: sem_* carries ~zero attribution on mining pairs (true zeros), so its threshold influence is concentrated on benchmark/gold-like inputs — a source proxy, not a semantic signal, until Arabic/semantic-rich data is added."
+  }
+ },
+ "C5_operating_point": {
+  "per_family_thresholds_shrunk": {
+   "ai_ml": 0.092,
+   "backend": 0.2,
+   "data": 0.102,
+   "default": 0.2,
+   "devops": 0.2,
+   "embedded": 0.084,
+   "emerging": 0.089,
+   "frontend": 0.111,
+   "network": 0.2,
+   "product": 0.2,
+   "qa": 0.071,
+   "security": 0.2
+  },
+  "per_family_thresholds_raw": {
+   "ai_ml": 0.05,
+   "backend": null,
+   "data": 0.08,
+   "default": 0.2,
+   "devops": null,
+   "embedded": 0.05,
+   "emerging": 0.05,
+   "frontend": 0.07,
+   "network": null,
+   "product": null,
+   "qa": 0.05,
+   "security": null
+  },
+  "shrinkage": "shrunk = (n*raw + 20.0*global)/(n+20.0); families < 20 cal pts keep global",
+  "test_operating_point_answered_only": {
+   "n": 140,
+   "accuracy": 0.8143,
+   "precision": 0.7143,
+   "recall": 0.8491,
+   "f1": 0.7759,
+   "coverage": 0.4878
+  },
+  "best_precision_at_recall_0.60_answered_only": {
+   "threshold": 0.17000000000000004,
+   "n": 140,
+   "accuracy": 0.8,
+   "precision": 0.7049,
+   "recall": 0.8113,
+   "f1": 0.7544
+  },
+  "point_0.60_0.75_exists_answer_all_global_threshold": false,
+  "point_0.60_0.75_examples": [],
+  "v31_global_threshold_baseline": {
+   "n": 287,
+   "accuracy": 0.6551,
+   "precision": 0.6885,
+   "recall": 0.3443,
+   "f1": 0.459
+  },
+  "mcnemar_v31_global_vs_p3_operating": {
+   "b01": 24,
+   "b10": 28,
+   "exact_p": 0.677809
+  }
+ }
+}

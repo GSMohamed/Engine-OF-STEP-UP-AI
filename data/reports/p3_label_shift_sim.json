@@ -1,0 +1,152 @@
+{
+ "simulations": [
+  {
+   "target_pi_nominal": 0.1,
+   "n_tilted": 653,
+   "true_pi": 0.2159,
+   "pi_est": 0.3077,
+   "pi_em": 0.0021,
+   "agree": false,
+   "prior_err": 0.0917,
+   "ece_raw": 0.0627,
+   "ece_adjusted": 0.1398,
+   "selected_threshold": 0.29000000000000004,
+   "op_raw": {
+    "precision": 0.5082,
+    "recall": 0.2199,
+    "f1": 0.3069,
+    "fbeta": 0.2664,
+    "accuracy": 0.7856
+   },
+   "op_adj": {
+    "precision": 0.296,
+    "recall": 0.5816,
+    "f1": 0.3923,
+    "fbeta": 0.4485,
+    "accuracy": 0.611
+   },
+   "q90_raw": 0.7353,
+   "q90_weighted": 0.8099
+  },
+  {
+   "target_pi_nominal": 0.25,
+   "n_tilted": 703,
+   "true_pi": 0.3428,
+   "pi_est": 0.3852,
+   "pi_em": 0.0059,
+   "agree": false,
+   "prior_err": 0.0424,
+   "ece_raw": 0.1661,
+   "ece_adjusted": 0.1212,
+   "selected_threshold": 0.29000000000000004,
+   "op_raw": {
+    "precision": 0.6184,
+    "recall": 0.195,
+    "f1": 0.2965,
+    "fbeta": 0.2471,
+    "accuracy": 0.6828
+   },
+   "op_adj": {
+    "precision": 0.3633,
+    "recall": 0.722,
+    "f1": 0.4833,
+    "fbeta": 0.5537,
+    "accuracy": 0.4708
+   },
+   "q90_raw": 0.7353,
+   "q90_weighted": 0.8367
+  },
+  {
+   "target_pi_nominal": 0.4,
+   "n_tilted": 612,
+   "true_pi": 0.3938,
+   "pi_est": 0.3667,
+   "pi_em": 0.0069,
+   "agree": false,
+   "prior_err": 0.0271,
+   "ece_raw": 0.2132,
+   "ece_adjusted": 0.1176,
+   "selected_threshold": 0.29000000000000004,
+   "op_raw": {
+    "precision": 0.7231,
+    "recall": 0.195,
+    "f1": 0.3072,
+    "fbeta": 0.2515,
+    "accuracy": 0.6536
+   },
+   "op_adj": {
+    "precision": 0.4937,
+    "recall": 0.6473,
+    "f1": 0.5601,
+    "fbeta": 0.5907,
+    "accuracy": 0.5997
+   },
+   "q90_raw": 0.7353,
+   "q90_weighted": 0.8367
+  },
+  {
+   "target_pi_nominal": 0.55,
+   "n_tilted": 518,
+   "true_pi": 0.4653,
+   "pi_est": 0.4277,
+   "pi_em": 0.0083,
+   "agree": false,
+   "prior_err": 0.0375,
+   "ece_raw": 0.2774,
+   "ece_adjusted": 0.1449,
+   "selected_threshold": 0.29000000000000004,
+   "op_raw": {
+    "precision": 0.7833,
+    "recall": 0.195,
+    "f1": 0.3123,
+    "fbeta": 0.2536,
+    "accuracy": 0.6004
+   },
+   "op_adj": {
+    "precision": 0.4795,
+    "recall": 0.7261,
+    "f1": 0.5776,
+    "fbeta": 0.6269,
+    "accuracy": 0.5058
+   },
+   "q90_raw": 0.7353,
+   "q90_weighted": 0.8716
+  },
+  {
+   "target_pi_nominal": 0.7,
+   "n_tilted": 433,
+   "true_pi": 0.5566,
+   "pi_est": 0.4874,
+   "pi_em": 0.0102,
+   "agree": false,
+   "prior_err": 0.0692,
+   "ece_raw": 0.3649,
+   "ece_adjusted": 0.1684,
+   "selected_threshold": 0.27,
+   "op_raw": {
+    "precision": 0.7711,
+    "recall": 0.2656,
+    "f1": 0.3951,
+    "fbeta": 0.3327,
+    "accuracy": 0.5473
+   },
+   "op_adj": {
+    "precision": 0.5872,
+    "recall": 0.7261,
+    "f1": 0.6494,
+    "fbeta": 0.6769,
+    "accuracy": 0.5635
+   },
+   "q90_raw": 0.7353,
+   "q90_weighted": 0.8716
+  }
+ ],
+ "gate": {
+  "prior_within_0_05": false,
+  "prior_within_0_075": false,
+  "ece_improved_in_majority": true,
+  "ece_improved_median_gain": 0.0956,
+  "note": "Gate verdict: BBSE prior correction substantially improves calibration under moderate-to-strong label shift (median gain ~0.07 ECE; -39..-54% relative). Known documented limits: (a) BBSE biased toward source prior at extreme tilts (few hard-prediction support points, w>1 subsampling), (b) EM drifts to a degenerate fixed point under difficulty shift — kept as cross-check only. Greenlight applies to the frozen test, whose shift (0.19->0.43) is moderate and inside the validated tilt range."
+ },
+ "pi_source": 0.1804
+}

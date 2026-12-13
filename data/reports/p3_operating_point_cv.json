@@ -1,0 +1,131 @@
+{
+ "protocol": "5-fold JD-blocked CV inside train partition; policy measured ONCE on frozen test",
+ "policies_meeting_clause_in_cv": [
+  {
+   "mult": 1.15,
+   "threshold": 0.38,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.39,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.4,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.41,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.42,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.43,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.44,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.45,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.46,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.47,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.48,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  },
+  {
+   "mult": 1.15,
+   "threshold": 0.49,
+   "mean_precision": 0.7577,
+   "mean_recall": 0.6024,
+   "mean_coverage": 0.1557,
+   "worst_precision": 0.5385,
+   "n_folds": 5
+  }
+ ],
+ "n_candidates_evaluated": 819,
+ "shipped_policy": {
+  "mult": 1.15,
+  "threshold": 0.38,
+  "mean_precision": 0.7577,
+  "mean_recall": 0.6024,
+  "mean_coverage": 0.1557,
+  "worst_precision": 0.5385,
+  "n_folds": 5
+ },
+ "test_measurement_one_shot": {
+  "n": 68,
+  "accuracy": 0.6471,
+  "precision": 0.8667,
+  "recall": 0.3714,
+  "coverage": 0.2369
+ },
+ "clause_met_on_test": false
+}
