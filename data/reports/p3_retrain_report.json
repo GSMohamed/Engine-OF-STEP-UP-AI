@@ -38,6 +38,6 @@
  "distribution_shift_documented": {
   "pos_rate_calB": 0.1904,
   "pos_rate_test": 0.4251,
-  "note": "The frozen double-disjoint test has a different positive rate than the train partition (its pair-mix differs by construction). The isotonic step is selected on calB-val (in-distribution) but the test shift can flip the ranking — this is exactly the regime conformal abstention (C2/C3) is for; final operating numbers are reported under the P3 gate with honest per-family coverage."
+  "note": "The frozen double-disjoint test has a different positive rate than the train partition (its pair-mix differs by construction). The isotonic step is selected on calB-val (in-distribution) but the test shift can flip the ranking \u2014 this is exactly the regime conformal abstention (C2/C3) is for; final operating numbers are reported under the P3 gate with honest per-family coverage."
  }
 }
