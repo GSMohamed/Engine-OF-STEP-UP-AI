@@ -175,7 +175,7 @@ def main():
         for bn in range(nb):
             m = bins == bn
             if m.any():
-                e += m.mean() * abs(yy].mean() - pp_].mean())
+                e += m.mean() * abs(yy[m].mean() - pp_[m].mean())
         return float(e)
 
     from scipy.interpolate import interp1d
