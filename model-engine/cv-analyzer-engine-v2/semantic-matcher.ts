@@ -1,10 +1,10 @@
 // =====================================================================
 // semantic-matcher.ts — local bi-encoder, no API key.
 //
-// Setup (once, with internet):  npm i @huggingface/transformers
-// Then the model is cached locally; for strict offline production run:
-//   TransformersEmbedder.create({ allowRemote: false, localModelPath: './models' })
-// after copying the downloaded model folder into ./models/<model-id>.
+// P2 posture: STRICTLY LOCAL. The quantized e5-small (q8, ~118MB) is shipped
+// under ./models/Xenova/multilingual-e5-small (see scripts/download_e5_model.sh);
+// create() defaults to allowRemote=false, so inference never touches the
+// network. Package: @xenova/transformers 2.17.2 (the one installed here).
 //
 // Role of this layer: RECALL HELPER. It finds evidence for job skills the
 // text matcher missed. It never overrides the ontology; XGBoost decides how
@@ -35,10 +35,12 @@ export class TransformersEmbedder implements Embedder {
   static async create(opts: { model?: string; localModelPath?: string; allowRemote?: boolean; dtype?: 'q8' | 'fp32' } = {}) {
     const model = opts.model ?? 'Xenova/multilingual-e5-small';
     // dynamic import: this file still loads in tests where the package is not installed
-    const { pipeline, env } = await import('@huggingface/transformers' as string);
-    if (opts.localModelPath) env.localModelPath = opts.localModelPath;
-    if (opts.allowRemote === false) env.allowRemoteModels = false;
-    const extractor = await pipeline('feature-extraction', model, { dtype: opts.dtype ?? 'q8' });
+    const { pipeline, env } = await import('@xenova/transformers');
+    const dir = typeof __dirname !== 'undefined' ? __dirname : process.cwd();
+    env.localModelPath = opts.localModelPath ?? `${dir}/models`;
+    env.allowRemoteModels = opts.allowRemote ?? false;   // strict-local by default (P2)
+    // @xenova/transformers 2.17.2: `quantized` picks model_quantized.onnx.
+    const extractor = await pipeline('feature-extraction', model, { quantized: (opts.dtype ?? 'q8') !== 'fp32' });
     return new TransformersEmbedder(extractor, model, MODEL_PRESETS[model] ?? { queryPrefix: '', passagePrefix: '', simThreshold: 0.6 });
   }
 
@@ -116,19 +118,21 @@ export class SemanticMatcher {
   readonly simThreshold: number;
 
   private embedder: Embedder;
-  constructor(embedder: Embedder, opts: { simThreshold?: number; maxSegments?: number } = {}) {
+  constructor(embedder: Embedder, opts: { simThreshold?: number; maxSegments?: number; maxCacheEntries?: number } = {}) {
     this.embedder = embedder;
     this.simThreshold = opts.simThreshold ?? (embedder instanceof TransformersEmbedder ? embedder.simThreshold : 0.6);
     this.maxSegments = opts.maxSegments ?? 300;
+    this.maxCacheEntries = opts.maxCacheEntries ?? 200_000;   // v3 runs embed ~29k unique texts; clearing mid-run would re-embed everything
   }
   private maxSegments: number;
+  private maxCacheEntries: number;
 
   private async embedCached(texts: string[], kind: 'query' | 'passage'): Promise<Float32Array[]> {
     const todo = texts.filter(t => !this.cache.has(`${kind}|${t}`));
     if (todo.length) {
       const vecs = await this.embedder.embed(todo, kind);
       todo.forEach((t, i) => this.cache.set(`${kind}|${t}`, vecs[i]));
-      if (this.cache.size > 20000) this.cache.clear();                  // crude bound
+      if (this.cache.size > this.maxCacheEntries) this.cache.clear();   // crude bound (raised in P2; default now 200k)
     }
     return texts.map(t => this.cache.get(`${kind}|${t}`)!);
   }

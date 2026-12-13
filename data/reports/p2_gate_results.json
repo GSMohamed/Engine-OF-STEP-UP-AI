@@ -1,0 +1,282 @@
+{
+ "protocol": "double-disjoint seed 42, frozen partitions from P1",
+ "test_partition_n": 287,
+ "G1_overall_and_provenance": {
+  "overall": {
+   "v2": {
+    "accuracy": 0.6655,
+    "precision": 0.6912,
+    "recall": 0.3852,
+    "f1": 0.4947,
+    "auc": 0.7465,
+    "n": 287
+   },
+   "v3": {
+    "accuracy": 0.6829,
+    "precision": 0.7246,
+    "recall": 0.4098,
+    "f1": 0.5236,
+    "auc": 0.7478,
+    "n": 287
+   },
+   "mcnemar_v2_vs_v3": {
+    "b01": 2,
+    "b10": 7,
+    "exact_p_value": 0.179688,
+    "significant_at_0_05": false
+   }
+  },
+  "by_provenance": {
+   "HN-A_same_family": {
+    "n": 46,
+    "v2": {
+     "accuracy": 0.8913,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "auc": null,
+     "n": 46
+    },
+    "v3": {
+     "accuracy": 0.9348,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "auc": null,
+     "n": 46
+    }
+   },
+   "HN-B_adjacent_family": {
+    "n": 45,
+    "v2": {
+     "accuracy": 1.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "auc": null,
+     "n": 45
+    },
+    "v3": {
+     "accuracy": 1.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "auc": null,
+     "n": 45
+    }
+   },
+   "HN-C_max_overlap": {
+    "n": 25,
+    "v2": {
+     "accuracy": 1.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "auc": null,
+     "n": 25
+    },
+    "v3": {
+     "accuracy": 1.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "auc": null,
+     "n": 25
+    }
+   },
+   "POS_own_track": {
+    "n": 69,
+    "v2": {
+     "accuracy": 0.1014,
+     "precision": 1.0,
+     "recall": 0.1014,
+     "f1": 0.1842,
+     "auc": null,
+     "n": 69
+    },
+    "v3": {
+     "accuracy": 0.087,
+     "precision": 1.0,
+     "recall": 0.087,
+     "f1": 0.16,
+     "auc": null,
+     "n": 69
+    }
+   },
+   "benchmark_tech": {
+    "n": 93,
+    "v2": {
+     "accuracy": 0.7097,
+     "precision": 0.7059,
+     "recall": 0.75,
+     "f1": 0.7273,
+     "auc": 0.8153,
+     "n": 93
+    },
+    "v3": {
+     "accuracy": 0.7419,
+     "precision": 0.7222,
+     "recall": 0.8125,
+     "f1": 0.7647,
+     "auc": 0.7991,
+     "n": 93
+    },
+    "mcnemar": {
+     "b01": 1,
+     "b10": 4,
+     "exact_p_value": 0.375,
+     "significant_at_0_05": false
+    }
+   },
+   "gold274": {
+    "n": 9,
+    "v2": {
+     "accuracy": 0.7778,
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8,
+     "auc": 0.8,
+     "n": 9
+    },
+    "v3": {
+     "accuracy": 0.8889,
+     "precision": 0.8333,
+     "recall": 1.0,
+     "f1": 0.9091,
+     "auc": 0.95,
+     "n": 9
+    },
+    "mcnemar": {
+     "b01": 0,
+     "b10": 1,
+     "exact_p_value": 1.0,
+     "significant_at_0_05": false
+    }
+   }
+  }
+ },
+ "G2_missing_requirement_gain": {
+  "any_missing (req_missing_count>=1)": {
+   "n_pairs": 285,
+   "n_pos": 121,
+   "v2_recall_pos": 0.3802,
+   "v3_recall_pos": 0.405,
+   "v2_f1": 0.4894,
+   "v3_f1": 0.5185,
+   "v2_auc": 0.7448,
+   "v3_auc": 0.746,
+   "auc_gain_bootstrap_mean": 0.0014,
+   "auc_gain_ci95": [
+    -0.0101,
+    0.0122
+   ]
+  },
+  "text_blind (req_cov==0 & req_count>0)": {
+   "n_pairs": 10,
+   "n_pos": 5,
+   "v2_recall_pos": 0.8,
+   "v3_recall_pos": 0.8,
+   "v2_f1": 0.7273,
+   "v3_f1": 0.7273,
+   "v2_auc": 0.88,
+   "v3_auc": 0.92,
+   "auc_gain_bootstrap_mean": 0.0383,
+   "auc_gain_ci95": [
+    0.0,
+    0.2091
+   ]
+  }
+ },
+ "G3_operating_point_0.60_0.75": {
+  "point_0.60_0.75_exists": false,
+  "best_precision_at_recall>=0.60": {
+   "threshold": 0.25000000000000006,
+   "accuracy": 0.7143,
+   "precision": 0.6818,
+   "recall": 0.6148,
+   "f1": 0.6466,
+   "auc": 0.7478,
+   "n": 287
+  },
+  "best_recall_at_precision>=0.75": {
+   "threshold": 0.6300000000000001,
+   "accuracy": 0.6585,
+   "precision": 0.75,
+   "recall": 0.2951,
+   "f1": 0.4235,
+   "auc": 0.7478,
+   "n": 287
+  }
+ },
+ "G4_arabic_gold": {
+  "n_pairs": 210,
+  "v3_at_global_threshold": {
+   "accuracy": 0.6143,
+   "precision": 0.6387,
+   "recall": 0.6667,
+   "f1": 0.6524,
+   "auc": 0.6443,
+   "n": 210,
+   "threshold": 0.5000000000000001
+  },
+  "per_provenance_at_global_threshold": {
+   "AR-NEG_confusable": {
+    "accuracy": 0.5521,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "auc": null,
+    "n": 96
+   },
+   "AR-POS_own_track": {
+    "accuracy": 0.6667,
+    "precision": 1.0,
+    "recall": 0.6667,
+    "f1": 0.8,
+    "auc": null,
+    "n": 114
+   }
+  },
+  "arabic_threshold_calibrated_on_70pct_split": {
+   "threshold": 0.29000000000000004,
+   "in_sample_on_cal_split": {
+    "accuracy": 0.6233,
+    "precision": 0.5984,
+    "recall": 0.95,
+    "f1": 0.7343,
+    "auc": 0.6691,
+    "n": 146
+   },
+   "holdout_30pct": {
+    "accuracy": 0.5625,
+    "precision": 0.5577,
+    "recall": 0.8529,
+    "f1": 0.6744,
+    "auc": 0.5833,
+    "n": 64
+   },
+   "in_sample_full_210": {
+    "accuracy": 0.6048,
+    "precision": 0.5866,
+    "recall": 0.9211,
+    "f1": 0.7167,
+    "auc": 0.6443,
+    "n": 210
+   }
+  },
+  "max_arabic_ratio_observed": 0.91,
+  "gate_0.80_accuracy_at_calibrated_threshold": false
+ },
+ "G5_latency": {
+  "cold_load_ms": 1158,
+  "production_pattern": "1 candidate (CV segments embedded once) x N job descriptions (skills-only per pair)",
+  "pairs_measured": 480,
+  "per_pair_embed_ms_avg": 20,
+  "per_pair_embed_ms_p95": 44,
+  "per_pair_walk_ms_avg": 0,
+  "per_pair_total_ms_avg": 20,
+  "per_pair_total_ms_p95": 44,
+  "one_time_cv_embed_ms_note": "CV segments embedded once per candidate (~0.5s), amortized over all its JD pairs",
+  "budget_50ms_per_pair": true
+ }
+}
