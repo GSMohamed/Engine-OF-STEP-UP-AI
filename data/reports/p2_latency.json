@@ -1,0 +1,12 @@
+{
+ "cold_load_ms": 1158,
+ "production_pattern": "1 candidate (CV segments embedded once) x N job descriptions (skills-only per pair)",
+ "pairs_measured": 480,
+ "per_pair_embed_ms_avg": 20,
+ "per_pair_embed_ms_p95": 44,
+ "per_pair_walk_ms_avg": 0,
+ "per_pair_total_ms_avg": 20,
+ "per_pair_total_ms_p95": 44,
+ "one_time_cv_embed_ms_note": "CV segments embedded once per candidate (~0.5s), amortized over all its JD pairs",
+ "budget_50ms_per_pair": true
+}

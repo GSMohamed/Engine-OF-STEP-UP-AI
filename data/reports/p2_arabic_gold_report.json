@@ -1,0 +1,9 @@
+{
+ "n_pairs": 210,
+ "n_pos": 114,
+ "n_neg": 96,
+ "tracks_used": 57,
+ "cv_arabic_ratio_mean": 0.817,
+ "source": "platform-authored Arabic roadmaps (19 tracks), label-by-design",
+ "caveat": "calibration set for the Arabic gate, not external human-labeled data"
+}
