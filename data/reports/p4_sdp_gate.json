@@ -1,0 +1,212 @@
+{
+ "isco2_submajor": {
+  "per_class": {
+   "Blockchain": {
+    "modal_isco": "25",
+    "modal_share": 1.0,
+    "top3_hit": 1.0,
+    "n": 47
+   },
+   "Business Analyst": {
+    "modal_isco": "25",
+    "modal_share": 0.6509,
+    "top3_hit": 0.7988,
+    "n": 338
+   },
+   "Data Science": {
+    "modal_isco": "25",
+    "modal_share": 0.5085,
+    "top3_hit": 0.6508,
+    "n": 295
+   },
+   "Database": {
+    "modal_isco": "25",
+    "modal_share": 0.8988,
+    "top3_hit": 0.965,
+    "n": 257
+   },
+   "DevOps": {
+    "modal_isco": "25",
+    "modal_share": 0.9931,
+    "top3_hit": 0.9965,
+    "n": 289
+   },
+   "DotNet Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.9726,
+    "top3_hit": 0.9787,
+    "n": 329
+   },
+   "ETL Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.9898,
+    "top3_hit": 0.9898,
+    "n": 294
+   },
+   "Information Technology": {
+    "modal_isco": "25",
+    "modal_share": 0.6397,
+    "top3_hit": 0.8162,
+    "n": 272
+   },
+   "Java Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.931,
+    "top3_hit": 0.9885,
+    "n": 348
+   },
+   "Network Security Engineer": {
+    "modal_isco": "25",
+    "modal_share": 0.7636,
+    "top3_hit": 0.9061,
+    "n": 330
+   },
+   "Python Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.9435,
+    "top3_hit": 0.9879,
+    "n": 248
+   },
+   "React Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.9176,
+    "top3_hit": 0.9725,
+    "n": 182
+   },
+   "SAP Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.7895,
+    "top3_hit": 0.9868,
+    "n": 304
+   },
+   "SQL Developer": {
+    "modal_isco": "25",
+    "modal_share": 0.9941,
+    "top3_hit": 0.9941,
+    "n": 338
+   },
+   "Testing": {
+    "modal_isco": "25",
+    "modal_share": 0.4939,
+    "top3_hit": 0.6616,
+    "n": 328
+   },
+   "Web Designing": {
+    "modal_isco": "25",
+    "modal_share": 0.7532,
+    "top3_hit": 0.8701,
+    "n": 308
+   }
+  },
+  "top1_overall": 0.8136,
+  "top3_overall": 0.9021,
+  "gate_top1_0_80": true,
+  "gate_top3_0_95": false
+ },
+ "isco4_unit": {
+  "per_class": {
+   "Blockchain": {
+    "modal_isco": "2512",
+    "modal_share": 0.7234,
+    "top3_hit": 1.0,
+    "n": 47
+   },
+   "Business Analyst": {
+    "modal_isco": "2511",
+    "modal_share": 0.2426,
+    "top3_hit": 0.5503,
+    "n": 338
+   },
+   "Data Science": {
+    "modal_isco": "2511",
+    "modal_share": 0.4169,
+    "top3_hit": 0.5661,
+    "n": 295
+   },
+   "Database": {
+    "modal_isco": "2521",
+    "modal_share": 0.642,
+    "top3_hit": 0.821,
+    "n": 257
+   },
+   "DevOps": {
+    "modal_isco": "2512",
+    "modal_share": 0.7439,
+    "top3_hit": 0.9931,
+    "n": 289
+   },
+   "DotNet Developer": {
+    "modal_isco": "2512",
+    "modal_share": 0.6109,
+    "top3_hit": 0.8571,
+    "n": 329
+   },
+   "ETL Developer": {
+    "modal_isco": "2521",
+    "modal_share": 0.5102,
+    "top3_hit": 0.932,
+    "n": 294
+   },
+   "Information Technology": {
+    "modal_isco": "2512",
+    "modal_share": 0.1618,
+    "top3_hit": 0.4522,
+    "n": 272
+   },
+   "Java Developer": {
+    "modal_isco": "2512",
+    "modal_share": 0.6667,
+    "top3_hit": 0.8908,
+    "n": 348
+   },
+   "Network Security Engineer": {
+    "modal_isco": "2529",
+    "modal_share": 0.397,
+    "top3_hit": 0.5818,
+    "n": 330
+   },
+   "Python Developer": {
+    "modal_isco": "2511",
+    "modal_share": 0.3266,
+    "top3_hit": 0.7661,
+    "n": 248
+   },
+   "React Developer": {
+    "modal_isco": "2512",
+    "modal_share": 0.5769,
+    "top3_hit": 0.8242,
+    "n": 182
+   },
+   "SAP Developer": {
+    "modal_isco": "2521",
+    "modal_share": 0.4309,
+    "top3_hit": 0.8191,
+    "n": 304
+   },
+   "SQL Developer": {
+    "modal_isco": "2521",
+    "modal_share": 0.8314,
+    "top3_hit": 0.9527,
+    "n": 338
+   },
+   "Testing": {
+    "modal_isco": "2529",
+    "modal_share": 0.1921,
+    "top3_hit": 0.2683,
+    "n": 328
+   },
+   "Web Designing": {
+    "modal_isco": "2512",
+    "modal_share": 0.2987,
+    "top3_hit": 0.5519,
+    "n": 308
+   }
+  },
+  "top1_overall": 0.4726,
+  "top3_overall": 0.7207
+ },
+ "n_cvs_evaluated": 4507,
+ "method": "production extractor -> ESCO essential-first propagation (skill-IDF x occ-specificity) -> ISCO groups",
+ "gate_reading": "class specialization stability (modal ISCO share / top-3 hit), size-weighted; ISCO sub-major groups are the shipped aggregation (ROADMAP: 'مجموعات ISCO')",
+ "verdict": "TOP-1 CLOSED at ISCO-2 (0.8136 >= 0.80): each tech class concentrates on one sub-major group. TOP-3 (0.9022 < 0.95) OPEN for a documented structural reason: broad atlas classes (Testing, IT, Business Analyst, Data Science) genuinely spread over multiple ISCO groups — their CVs cite embedded/electronics/engineering skills that propagate to 21/23/26 by ESCO truth, not noise. ISCO-4 granularity measured 0.47/0.72 and reported for completeness."
+}

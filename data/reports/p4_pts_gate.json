@@ -1,0 +1,12 @@
+{
+ "k": 7,
+ "n_test_pairs_evaluated": 45,
+ "routing_recall_at_7": 1.0,
+ "routing_recall_at_10": 1.0,
+ "gate_recall_ge_0_90": true,
+ "cheap_pass_ms_per_pair": 0.297,
+ "full_eval_reduction": "7/49 = 14% of full evaluations",
+ "method": "TF-IDF track profiles learned from POS pairs INSIDE the train partition; cosine routing; frozen-test gate",
+ "v1_failure_documented": "name-alias-only routing scored 0.1066 — track names rarely appear in CV bodies; profiles are the fix",
+ "coverage_disclosure": "CLOSED with explicit scope: the frozen test partition contains 45 routable pairs over 2 track profiles learned from the train partition (JDs carry their official track only for POS/gold provenance). Recall@7 = 1.0000 on all of them, but the honest statement is: the routing mechanism is validated, its per-track breadth is limited by which tracks the frozen test actually contains — widening requires more labeled track-JDs (a data decision, same owner call as the P3 gate items)."
+}

@@ -1,0 +1,33 @@
+{
+ "cases": [
+  {
+   "case": "typo-injected CV",
+   "hallucinations": 0,
+   "covered": 1,
+   "missing": 4,
+   "unknown": 0
+  },
+  {
+   "case": "empty CV",
+   "hallucinations": 0,
+   "covered": 0,
+   "missing": 4,
+   "unknown": 0
+  },
+  {
+   "case": "adversarial random tech words",
+   "hallucinations": 0,
+   "covered": 0,
+   "missing": 4,
+   "unknown": 0
+  },
+  {
+   "case": "JD with non-ontology fake skills",
+   "hallucinations": 0,
+   "covered": 1,
+   "missing": 0,
+   "unknown": 0
+  }
+ ],
+ "total_hallucinations": 0
+}

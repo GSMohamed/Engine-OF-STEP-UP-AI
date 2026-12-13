@@ -1,0 +1,29 @@
+{
+ "protocol": "frozen P3 pipeline + 4 freshness features (half-life 5y); v3.2 vs v3.1 on the same frozen test",
+ "v31": {
+  "auc": 0.7627,
+  "accuracy": 0.6551,
+  "precision": 0.6885,
+  "recall": 0.3443,
+  "f1": 0.459,
+  "n_features": 19
+ },
+ "v32": {
+  "auc": 0.7767,
+  "accuracy": 0.7352,
+  "precision": 0.6797,
+  "recall": 0.7131,
+  "f1": 0.696,
+  "n_features": 23
+ },
+ "delta_auc": 0.0139,
+ "delta_f1": 0.237,
+ "freshness_importance_gain": {
+  "fresh_cov": 3.623,
+  "stale_cov": 3.793,
+  "fresh_missing": 4.553,
+  "has_dates": 4.458
+ },
+ "calibrator_selected": "platt+isotonic",
+ "gate_improved_discrimination": true
+}
