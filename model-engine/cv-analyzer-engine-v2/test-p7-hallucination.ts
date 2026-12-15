@@ -161,10 +161,20 @@ async function main() {
   }
 
   const total = results.reduce((s, r) => s + r.hallucinations, 0);
-  fs.writeFileSync('/home/z/my-project/data/results/p7_hallucination_audit.json',
-    JSON.stringify({ cases: results, total_hallucinations: total,
-                     router_cases: '4/4 finite-and-deterministic, zero claim surface',
-                     gate: 'total_hallucinations == 0 across 10 injection cases + router contracts' }, null, 1));
+  const outPath = '/home/z/my-project/data/results/p7_hallucination_audit.json';
+  try {
+    fs.mkdirSync(require('node:path').dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath,
+      JSON.stringify({ cases: results, total_hallucinations: total,
+                       router_cases: '4/4 finite-and-deterministic, zero claim surface',
+                       gate: 'total_hallucinations == 0 across 10 injection cases + router contracts' }, null, 1));
+  } catch (e: any) {
+    // clean-clone fallback: keep the audit next to the test
+    fs.writeFileSync('p7_hallucination_audit.json',
+      JSON.stringify({ cases: results, total_hallucinations: total,
+                       router_cases: '4/4 finite-and-deterministic, zero claim surface',
+                       gate: 'total_hallucinations == 0 across 10 injection cases + router contracts' }, null, 1));
+  }
   console.log(`\n${PASS.length} passed, ${FAIL.length} failed — total hallucinations: ${total}`);
   if (FAIL.length || total !== 0) { console.log('FAILURES:', FAIL); process.exit(1); }
 }
