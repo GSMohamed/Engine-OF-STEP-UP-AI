@@ -1,0 +1,78 @@
+{
+ "protocol": "frozen v3.2 pipeline unchanged; pool = 7,063 original (minus its frozen 287) + 8,888 expansion (49 official tracks); frozen test v2 = 1,776 pairs, CV-disjoint + JD-text-disjoint (variant 2) by construction",
+ "pool": {
+  "n_total": 15951,
+  "n_original": 7063,
+  "n_expansion": 8888,
+  "frozen_test_v2": 1776,
+  "frozen_test_original": 287,
+  "fit": 11313,
+  "calA": 1060,
+  "calB": 1077
+ },
+ "M1_v4_vs_v32_on_frozen_test_v2": {
+  "v4": {
+   "auc": 0.7042992342469764,
+   "n": 1776,
+   "accuracy": 0.7016,
+   "precision": 0.4308,
+   "recall": 0.4815,
+   "f1": 0.4547
+  },
+  "v3.2": {
+   "auc": 0.6129134181302657,
+   "n": 1776,
+   "accuracy": 0.7517,
+   "precision": 0.56,
+   "recall": 0.183,
+   "f1": 0.2759
+  }
+ },
+ "M2_continuity_on_original_frozen_test_287": {
+  "v4": {
+   "auc": 0.8625931445603577,
+   "n": 287,
+   "accuracy": 0.7979,
+   "precision": 0.7222,
+   "recall": 0.8525,
+   "f1": 0.782
+  },
+  "v3.2": {
+   "auc": 0.7766517635370095,
+   "n": 287,
+   "accuracy": 0.7352,
+   "precision": 0.6797,
+   "recall": 0.7131,
+   "f1": 0.696
+  }
+ },
+ "M3_ablation_without_freshness_on_test_v2": {
+  "auc": 0.6984448381563035,
+  "n": 1776,
+  "accuracy": 0.7314,
+  "precision": 0.4747,
+  "recall": 0.3682,
+  "f1": 0.4147
+ },
+ "M4_overfit_gap": {
+  "auc_fit": 0.8699458815668294,
+  "auc_test_v2": 0.7042992342469764,
+  "auc_test_orig": 0.8625931445603577,
+  "gap_v2": 0.1656,
+  "gap_orig": 0.0074
+ },
+ "threshold_v4": 0.24000000000000005,
+ "calibrator_selected": "platt+isotonic",
+ "top_features": {
+  "listed_count": 38.371,
+  "pref_cov": 30.302,
+  "req_count": 26.977,
+  "years_req": 25.087,
+  "unverified_ratio": 18.745,
+  "req_cov": 18.488,
+  "req_direct_cov": 17.973,
+  "cv_skill_count": 17.685,
+  "pref_count": 17.205,
+  "sem_missing_max": 16.114
+ }
+}
