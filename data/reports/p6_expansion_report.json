@@ -1,0 +1,21 @@
+{
+ "n_pairs": 8888,
+ "n_train": 7112,
+ "n_test_frozen_v2": 1776,
+ "rules": {
+  "POS_own_track": 2297,
+  "HN-B_adjacent_family": 2297,
+  "HN-C_max_overlap": 2297,
+  "HN-A_same_family": 1997
+ },
+ "labels": {
+  "1": 2297,
+  "0": 6591
+ },
+ "cv_disjoint": true,
+ "jd_text_disjoint": "test uses variant 2 only; train uses variants 0/1",
+ "train_official_tracks": 49,
+ "test_official_tracks": 49,
+ "seed": 2027,
+ "provenance": "label-by-design (atlas_tech ground-truth CVs x official track JDs, P1 rule family)"
+}

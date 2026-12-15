@@ -1,0 +1,43 @@
+{
+ "frozen_arabic_test_n": 152,
+ "calibration_side_n": 304,
+ "v4": {
+  "auc": 0.8026,
+  "n": 152,
+  "accuracy": 0.6776,
+  "precision": 0.6216,
+  "recall": 0.9079,
+  "f1": 0.738,
+  "threshold_calibrated_on_arabic_side": 0.34
+ },
+ "v3_2": {
+  "auc": 0.7653,
+  "n": 152,
+  "accuracy": 0.5789,
+  "precision": 0.5455,
+  "recall": 0.9474,
+  "f1": 0.6923,
+  "threshold_calibrated_on_arabic_side": 0.14
+ },
+ "v4_at_global_threshold": {
+  "n": 152,
+  "accuracy": 0.5987,
+  "precision": 0.5564,
+  "recall": 0.9737,
+  "f1": 0.7081
+ },
+ "v3_2_at_global_threshold": {
+  "n": 152,
+  "accuracy": 0.5987,
+  "precision": 0.562,
+  "recall": 0.8947,
+  "f1": 0.6904
+ },
+ "mean_probability_by_rule": {
+  "v4_POS": 0.7532,
+  "v4_NEG": 0.4944,
+  "v32_POS": 0.31,
+  "v32_NEG": 0.2058
+ },
+ "provenance": "label-by-design Arabic roadmaps; frozen CV-disjoint test section (variants 4-5)"
+}

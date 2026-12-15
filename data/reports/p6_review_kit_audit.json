@@ -1,0 +1,10 @@
+{
+ "n": 200,
+ "v4_decisions": {
+  "match": 91,
+  "abstain": 52,
+  "no_match": 57
+ },
+ "abstain_share": 0.26,
+ "note": "abstain rows are the weakest-confidence band — reviewers prioritize them; the abstain is BY DESIGN (calibrated selective prediction), not an error."
+}

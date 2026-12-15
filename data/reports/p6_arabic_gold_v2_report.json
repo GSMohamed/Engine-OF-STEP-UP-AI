@@ -1,0 +1,12 @@
+{
+ "n_pairs": 456,
+ "n_pos": 228,
+ "n_neg": 228,
+ "n_frozen_test": 152,
+ "n_calibration_side": 304,
+ "tracks_used": 19,
+ "cv_arabic_ratio_mean": 0.799,
+ "source": "platform-authored Arabic roadmaps (19 tracks), label-by-design, P6 official-JD format",
+ "caveat": "gold/calibration set with a frozen CV-disjoint test section — not external human-labeled data",
+ "split_rule": "CV variants 0-3 calibration side / 4-5 frozen test (per track); seed 2027"
+}
