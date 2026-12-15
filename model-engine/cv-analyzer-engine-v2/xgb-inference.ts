@@ -59,5 +59,9 @@ export class XgbModel {
   assertFeatures(f: Record<string, number>): void {
     const missing = this.meta.feature_names.filter(n => !(n in f));
     if (missing.length) throw new Error(`model expects features not provided: ${missing.join(', ')}`);
+    // P6 hardening: extra unknown keys are also fail-closed (the documented
+    // contract "any unknown feature name -> no decision ever")
+    const extra = Object.keys(f).filter(n => !this.meta.feature_names.includes(n));
+    if (extra.length) throw new Error(`unknown features provided: ${extra.join(', ')}`);
   }
 }

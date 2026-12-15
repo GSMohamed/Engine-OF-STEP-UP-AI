@@ -21,6 +21,12 @@ import re
 
 TRACKS = "/home/z/my-project/data/processed/tracks_data.json"
 OUT = "/home/z/my-project/data/processed/p6_roadmap_cvs.json"
+ATLAS_MAP = {
+    "Java Developer", "Python Developer", "DotNet Developer", "React Developer",
+    "Web Designing", "Blockchain", "Data Science", "ETL Developer",
+    "SQL Developer", "Database", "DevOps", "Network Security Engineer",
+    "SAP Developer", "Testing", "Information Technology", "Business Analyst",
+}
 # own tracks covered by the atlas categories (CAT_TO_TRACKS of the P1 miner)
 COVERED = {
     "Backend Developer", "Full Stack Developer", "Machine Learning Engineer",
