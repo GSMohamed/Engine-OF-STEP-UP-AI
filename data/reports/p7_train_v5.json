@@ -1,0 +1,89 @@
+{
+ "protocol": "frozen v3.2/v4 pipeline unchanged; pool = 15,951 pairs; feature matrix = 23 frozen features + 4 deterministic routing features (build_features_v5.py); one-shot measurement, no test-driven iteration",
+ "pool": {
+  "n_total": 15951,
+  "n_original": 7063,
+  "n_expansion": 8888,
+  "frozen_test_v2": 1776,
+  "frozen_test_original": 287,
+  "fit": 11313,
+  "calA": 1060,
+  "calB": 1077
+ },
+ "M1_on_frozen_test_v2": {
+  "v5": {
+   "auc": 0.9763574374320723,
+   "n": 1776,
+   "accuracy": 0.9229,
+   "precision": 0.8966,
+   "recall": 0.793,
+   "f1": 0.8416
+  },
+  "v4": {
+   "auc": 0.7042992342469764,
+   "n": 1776,
+   "accuracy": 0.7016,
+   "precision": 0.4308,
+   "recall": 0.4815,
+   "f1": 0.4547
+  },
+  "v3.2": {
+   "auc": 0.6129134181302657,
+   "n": 1776,
+   "accuracy": 0.7517,
+   "precision": 0.56,
+   "recall": 0.183,
+   "f1": 0.2759
+  }
+ },
+ "M2_on_original_frozen_test_287": {
+  "v5": {
+   "auc": 0.9338052657724788,
+   "n": 287,
+   "accuracy": 0.8641,
+   "precision": 0.8807,
+   "recall": 0.7869,
+   "f1": 0.8312
+  },
+  "v4": {
+   "auc": 0.8625931445603577,
+   "n": 287,
+   "accuracy": 0.7979,
+   "precision": 0.7222,
+   "recall": 0.8525,
+   "f1": 0.782
+  },
+  "v3.2": {
+   "auc": 0.7766517635370095,
+   "n": 287,
+   "accuracy": 0.7352,
+   "precision": 0.6797,
+   "recall": 0.7131,
+   "f1": 0.696
+  }
+ },
+ "M3_ablation": "v5 minus route_norm/route_rank/route_cos/route_jdconf == the v4 protocol on identical slices (same XGBoost params/seed) -> the ablation numbers ARE v4's M1/M2 above (test v2 F1 0.4547, original F1 0.782)",
+ "M4_overfit_gap": {
+  "auc_fit": 0.9823652226395669,
+  "auc_test_v2": 0.9763574374320723,
+  "auc_test_orig": 0.9338052657724788,
+  "gap_v2": 0.006,
+  "gap_orig": 0.0486
+ },
+ "threshold_v5": 0.34,
+ "calibrator_selected": "platt+isotonic",
+ "top_features": {
+  "route_norm": 221.87,
+  "route_rank": 116.512,
+  "listed_count": 72.898,
+  "unverified_ratio": 44.496,
+  "years_req": 24.863,
+  "route_cos": 20.62,
+  "sem_missing_mean": 19.984,
+  "req_count": 16.557,
+  "route_jdconf": 13.624,
+  "cv_tech_ratio": 13.311,
+  "req_missing_count": 12.617,
+  "sem_missing_max": 12.439
+ }
+}

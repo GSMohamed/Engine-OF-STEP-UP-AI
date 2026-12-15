@@ -1,0 +1,22 @@
+{
+ "route_norm": {
+  "mean_y1": 0.9662117647058823,
+  "mean_y0": 0.3787230827638573,
+  "single_signal_auc_on_frozen_test_v2": 0.9765
+ },
+ "route_rank": {
+  "mean_y1": 2.1742919389978215,
+  "mean_y0": 24.91875474563402,
+  "single_signal_auc_on_frozen_test_v2": 0.0263
+ },
+ "route_cos": {
+  "mean_y1": 0.904075816993464,
+  "mean_y0": 0.8693588458618071,
+  "single_signal_auc_on_frozen_test_v2": 0.7348
+ },
+ "route_jdconf": {
+  "mean_y1": 1.0893949891067538,
+  "mean_y0": 1.5077612756264238,
+  "single_signal_auc_on_frozen_test_v2": 0.2292
+ }
+}

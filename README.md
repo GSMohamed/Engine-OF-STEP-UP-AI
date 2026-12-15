@@ -2,7 +2,7 @@
 
 المستودع الموحد لمحركات التقييم المحلية بالمنصة (تقييم السير الذاتية، مطابقة الوظائف، الفرز الذكي، نماذج ONNX، واختبارات المتصفح) بأحدث تحديثاتها — **بالإضافة إلى المرجع العلمي الكامل (16 ورقة بحثية) وخط البحث والتطوير (P0–P6) بتنفيذ فعلي مقفول البوابات**.
 
-> **الحالة الحالية:** المحرك **متخصص حصريًا في المجال التقني (Tech-only)** · كل المراحل منفذة: P0 ✅ (هلوسة صفر مقيسة، unverified 0.0) · P1 ✅ (7/7، McNemar p=0.033) · P2 ◐ (دلالة محلية e5 + ذهب عربي 210) · P3 ✅ (conformal 0.909 @الاسمي + تكيف انزياح BBSE ECE ‑50%) · P4 ✅ (طزاجة F1 0.696 · تخصص 0.8136 · هلوسة صفر) · **P5 ✅ (conformal فوق v3.2: 0.930 · المجيبون 41.5% بدقة 0.832 · بند 0.60/0.75 على المجيبين P/R 0.763 · عقود إنتاج 21/21 · مسودة البيبر كاملة)** · **P6 ✅ (التوسيع: 49/49 مسارًا رسميًا · v4 على القسم المجمد الأصلي F1 0.696→0.782 وAUC 0.777→0.863 بفجوة أوفرفيت 0.007 · توجيه PTS عبر 49 قاموسًا recall@7=0.9651 · قسم عربي مجمّد 152 زوجًا (v4: AUC 0.803/F1 0.738) · هلوسة صفر في 10 حالات حقن · عقود إنتاج 25/25 · حزمة مراجعة بشرية 200)**
+> **الحالة الحالية:** المحرك **متخصص حصريًا في المجال التقني (Tech-only)** · كل المراحل منفذة: P0 ✅ (هلوسة صفر مقيسة، unverified 0.0) · P1 ✅ (7/7، McNemar p=0.033) · P2 ◐ (دلالة محلية e5 + ذهب عربي 210) · P3 ✅ (conformal 0.909 @الاسمي + تكيف انزياح BBSE ECE ‑50%) · P4 ✅ (طزاجة F1 0.696 · تخصص 0.8136 · هلوسة صفر) · **P5 ✅ (conformal فوق v3.2: 0.930 · المجيبون 41.5% بدقة 0.832 · بند 0.60/0.75 على المجيبين P/R 0.763 · عقود إنتاج 21/21 · مسودة البيبر كاملة)** · **P6 ✅ (التوسيع: 49/49 مسارًا رسميًا · v4 على القسم المجمد الأصلي F1 0.696→0.782 وAUC 0.777→0.863 بفجوة أوفرفيت 0.007 · توجيه PTS عبر 49 قاموسًا recall@7=0.9651 · قسم عربي مجمّد 152 زوجًا (v4: AUC 0.803/F1 0.738) · هلوسة صفر في 10 حالات حقن · عقود إنتاج 25/25 · حزمة مراجعة بشرية 200)** · **P7 ✅ (v5 بفيتشرز التوجيه: اختبار v2 المجمّد AUC 0.704→0.976/F1 0.455→0.842 · القسم الأصلي AUC 0.863→0.934/F1 0.782→0.831 · فجوة أوفر فيت 0.006 · **تغطية conformal فوق الاسمي: 0.950 (v2) و0.920 (الأصلي)** · نقطة التشغيل على المجيبين 94.1% بدقة 0.947 وF1 0.893 · عقود إنتاج 34/34 · هلوسة صفر 22/22 · مستودع مكتفٍ ذاتيًا: أصول v4/v5 مرفوعة وكل العقود تعمل من نسخة نظيفة)**
 
 ---
 
@@ -16,10 +16,11 @@ Engine-OF-STEP-UP-AI/
 │   ├── p1/                          # تعدين السالبات الصعبة + التحليل + بوابة G1–G7 + عينة المراجعة
 │   ├── extract.py                   # المستخرج الحتمي (عقد مخرجات NER الورقة: قواميس + regex)
 │   ├── p6/                          # [P6] التوسيع: مسارات 49 رسمية + تدريب v4 + معايرته + توجيه PTS + العربي المجمّد + حزمة المراجعة
+│   ├── p7/                          # [P7] v5: فيتشرز التوجيه الأربعة + معايرة الجداثة + تدريب v5 + عقوده
 │   └── vocab/                       # القاموس المهني (لغات، شهادات، مهارات، مسميات)
 │
 ├── model-engine/                    # [1] نواة نماذج التعلم الآلي (ONNX / Keras)، التدريب، وأنطولوجيا ESCO
-│   ├── cv-analyzer-engine-v2/       # XGBoost (model.json إنتاج v1 · model_v4.json مرشح P6: F1 0.782 على المجمد الأصلي — محلي بالسياسة + معايرته p6-calibration مرفوعة)، ontology.snapshot.json، app.py، train-model.py، serve-p6.ts
+│   ├── cv-analyzer-engine-v2/       # XGBoost (model.json إنتاج v1 · model_v4.json F1 0.782 · **model_v5.json مرشح P7: AUC 0.976/0.934 على القسمين المجمّدين** · p7-route-profiles.json · p7-calibration.json — كلها مرفوعة)، ontology.snapshot.json، app.py، train-model.py، serve-p6.ts
 │   ├── cv-analyzer-engine/          # نماذج Keras و scikit-learn الأساسية
 │   ├── training/                    # سكربتات توليد البيانات وتدريب النماذج
 │   └── LOCAL_MODEL_PERFORMANCE_REPORT.md
@@ -117,4 +118,5 @@ Engine-OF-STEP-UP-AI/
 - **عايز تعرف حكمنا على كل ورقة؟** [`papers/README.md`](papers/README.md).
 - **عايز تعرف الداتا وإزاي هتتستخدم؟** [`docs/DATA_INVENTORY.md`](docs/DATA_INVENTORY.md).
 - **عايز تعرف توسيع P6 وأرقامه؟** [`docs/P6_REPORT.md`](docs/P6_REPORT.md).
-- **عايز تشغّل مراحل البحث؟** `python3 system/scope/calibrate_atlas.py` ← `python3 scripts/build_tech_corpora.py` ← `python3 system/p0/run_gate.py` ← `python3 system/p1/mine_hard_negatives.py` ← `python3 system/p1/gate_p1.py` ← `python3 system/p4/sfd_gate.py` ← `python3 system/p5/calibrate_v32.py` · وعقود الإنتاج: `cd engine && npx tsx test-p5-inference.ts` (21/21) · **وعقود P6: `npx tsx test-p6-inference.ts` (25/25 — في بيئة المالك؛ النموذج local بالسياسة الموثقة) + `npx tsx test-p6-hallucination.ts` (0 هلوسة في 10 حالات)**.
+- **عايز تعرف قفزة P7 (v5 والتوجيه وconformal فوق الاسمي)؟** [`docs/P7_REPORT.md`](docs/P7_REPORT.md).
+- **عايز تشغّل مراحل البحث؟** `python3 system/scope/calibrate_atlas.py` ← `python3 scripts/build_tech_corpora.py` ← `python3 system/p0/run_gate.py` ← `python3 system/p1/mine_hard_negatives.py` ← `python3 system/p1/gate_p1.py` ← `python3 system/p4/sfd_gate.py` ← `python3 system/p5/calibrate_v32.py` · وعقود الإنتاج: `cd engine && npx tsx test-p5-inference.ts` (21/21) · **وعقود P6: `npx tsx test-p6-inference.ts` (25/25) + `npx tsx test-p6-hallucination.ts` (0 هلوسة/10)** · **عقود P7: `npx tsx test-p7-inference.ts` (34/34 — تعادل بايثون/TS 0.00e+0، موجّه TS 4.87e-5) + `npx tsx test-p7-hallucination.ts` (0 هلوسة/22) · خادم P7: `npx tsx serve-p7.ts`**.
