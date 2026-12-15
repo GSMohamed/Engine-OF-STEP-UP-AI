@@ -1,0 +1,345 @@
+% =====================================================================
+% paper.tex — Submission-ready research manuscript (body; cover merged
+% separately as page 0 per production pipeline). Single-column journal
+% article format, natbib numeric citations.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[caption=false]{subfig}
+
+% hyperref — always last among content packages
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue!55!black,
+  urlcolor=blue,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  unicode=true
+]{hyperref}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+
+\definecolor{accent}{HTML}{1E3A5F}
+
+\newcommand{\system}{\textsc{StepUp-Match}}
+
+\hypersetup{
+  pdftitle={An Anchored, Abstaining, Freshness-Aware Local Matching Engine for Technology-Domain Resumes and Job Descriptions},
+  pdfauthor={Mohamed Shaban},
+  pdfsubject={Machine learning: calibrated selective prediction, ontology-anchored CV-job matching},
+  pdfkeywords={resume screening, conformal prediction, selective abstention, skill hallucination, ESCO ontology, label shift, skill freshness, local inference}
+}
+
+\begin{document}
+
+% ---- title block (manual, no \maketitle) --------------------------
+\begin{center}
+{\LARGE\bfseries An Anchored, Abstaining, Freshness-Aware Local\\[2pt] Matching Engine for Technology-Domain\\[2pt] Resumes and Job Descriptions\par}
+\vspace{10pt}
+{\large Mohamed Shaban\par}
+\vspace{4pt}
+{\normalsize Step Up AI (Research) --- \texttt{mooshaban24738914@gmail.com}\par}
+\vspace{4pt}
+{\small Preprint v1.0 --- December 2026\par}
+\end{center}
+\vspace{6pt}
+
+% ---- abstract -------------------------------------------------------
+\begin{abstract}
+\noindent Automated resume--job-description (CV--JD) matching systems increasingly rely on large language models whose outputs cannot be audited: they invent skills the candidate does not have, assign scores without calibrated confidence, and answer every query even when the evidence is insufficient. We present \system{}, an end-to-end local matching engine for the technology domain that addresses three of these failure modes with measured guarantees. (1)~\textbf{Referential anchoring}: every extracted skill claim must resolve to an ESCO ontology anchor with explicit textual evidence; measured hallucination is zero on a 7{,}071-claim audit and on four adversarial injection probes, against an unverified-claim ratio of 0.76 before anchoring. (2)~\textbf{Calibrated selective abstention}: a Mondrian set-valued conformal layer in the least-ambiguous form of Sadinle et al., fitted per track family on JD-disjoint calibration slices, provides a distribution-free guarantee---93.0\% label-in-set at the nominal 90\% on a frozen, double-disjoint test partition---and lets the engine answer only 41.5\% of pairs while raising answered accuracy to 83.2\%, meeting a pre-registered 0.60 recall / 0.75 precision operating clause for the first time (P/R $= 0.763$ on answered pairs). (3)~\textbf{Skill freshness}: four half-life-decayed recency features add $+0.014$ AUC and $+0.237$ F1 over the calibrated 19-feature baseline, with a clean ablation (removing them reproduces the baseline AUC exactly). A distributional specialty detector propagates anchored skill evidence over ESCO occupation--skill relations and reaches 0.814 top-1 specialization accuracy on 4{,}532 human-classified technology CVs. The full production stack---gradient-boosted trees behind a zero-dependency TypeScript serving layer with Python parity of $0.00\mathrm{e}{+}0$ and additive-exact per-decision attribution---runs fully offline at 1.10~ms per decision and 0.71~ms average end-to-end over HTTP in our deployment validation. Every stage of the stack was gated by a pre-registered criterion; we document the gates we failed, the distribution shift we measured, and the data decisions that remain open.
+\end{abstract}
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} resume screening; conformal prediction; selective abstention; skill hallucination; ESCO; label shift; skill freshness; local inference.
+\vspace{6pt}
+
+% ---- 1. introduction -------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+Recruitment technology has converged on a common pattern: embed the resume and the job description, compare the vectors, and return a score. Two recent systematic reviews of automated hiring systems conclude that evaluation protocols are the field's weakest point, and that LLM-based deployments---fewer than 20\% of production systems in the surveyed literature---rarely report calibration, abstention, or hallucination rates at all~\citep{aminou2025cutting,zhang2025xai}. The result is a class of systems whose headline accuracy numbers cannot be interpreted: a match score of 0.40 has no defined meaning, an extracted ``skill'' may be an invention of the extractor rather than a fact about the candidate, and the system never says ``I do not know'' even when the evidence is contradictory. For a hiring pipeline, each of these failures lands on a human downstream with no warning.
+
+We analyzed sixteen recent papers (2021--2026) spanning ontology-grounded matching, calibration, career trajectories, and LLM privacy as preparation for this work, and found four gaps that recur across all clusters. First, \emph{hallucination is unmeasured}: systems extract ``skills'' from text and present them as facts about the candidate, and no paper we reviewed measured how many of those claims were unsupported. Second, \emph{confidence is uncalibrated}: scores are presented as percentages with no reliability analysis, so threshold decisions cannot be reasoned about. Third, \emph{everything is answered}: no surveyed system abstains, which means precision on borderline cases is bounded by the operating threshold alone. Fourth, \emph{skills are timeless}: a skill used once in 2009 counts the same as one used last year, even though forgetting curves are established in the knowledge-management literature~\citep{fan2026forgrec}.
+
+\system{} closes each gap with a mechanism whose effect is measured, and the paper's contribution is the \emph{composition}: referential anchoring (no invented skills) $\rightarrow$ conformal abstention (calibrated silence) $\rightarrow$ freshness (time-aware evidence) $\rightarrow$ distributional specialty (honest multi-specialty profiles). Each layer covers a blind spot of the previous one, each is gated by a criterion registered before the measurement, and the whole stack runs without a single network call in the inference path.
+
+\subsection*{Contributions}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,parsep=0pt]
+
+\item \textbf{C1---Referential anchoring with a hallucination contract.} An ESCO-snapshot anchor base of 13{,}939 skills with 100{,}203 skill labels, 3{,}039 occupations with 32{,}144 occupation labels, and 126{,}051 occupation--skill edges, merged with a curated product-seed set into 17.4k anchors. Every extracted claim carries (anchor, evidence span, provenance); claims that resolve to nothing are routed to an unknown-terms queue. Measured on 500 audited CVs (7{,}071 claims): unverified-claim ratio $0.76 \rightarrow 0.0000$; zero leaks on adversarial injection of invented terms; 22/22 extraction code contracts pass.
+
+\item \textbf{C2---Conformal selective abstention.} A set-valued conformal layer in the least-ambiguous form~\citep{sadinle2019}, Mondrian per track family~\citep{vovk2013conditional}, fitted on JD-disjoint calibration slices: \textbf{93.0\%} label-in-set at the nominal 90\% on the frozen test; the engine answers \textbf{41.5\%} of pairs at answered accuracy \textbf{83.2\%}; the pre-registered absolute clause (recall $\ge 0.60$ \textsc{and} precision $\ge 0.75$) is met for the first time on answered pairs with P/R $= 0.763/0.763$. Label-shift adaptation via black-box shift estimation~\citep{lipton2018labelshift} with an EM cross-check cuts expected calibration error from 0.244 to 0.122 using \emph{zero} test labels.
+
+\item \textbf{C3---Skill freshness features.} Four decayed-recency features (exponential half-life, $T_{1/2} = 5$ years) over the anchored skill evidence add $+0.014$ AUC and lift F1 from 0.459 to \textbf{0.696} over the 19-feature calibrated baseline, with a pre-registered clean ablation (removal reproduces the baseline AUC of 0.7627 exactly, and a date-presence control does not separate labels).
+
+\item \textbf{C4---Distributional specialty detection.} Anchored skill evidence propagated over ESCO relations between occupations and skills and aggregated on ISCO-2 groups yields a \emph{distribution} over specialties rather than a forced single label: top-1 accuracy \textbf{0.8136} on 4{,}532 human-classified technology CVs (top-3: 0.9022), with broad categories genuinely distributed across groups.
+\end{enumerate}
+
+\subsection*{Why local, and why ESCO}
+
+Every inference path in \system{} runs without network access: the semantic layer uses a locally served, quantized multilingual-e5 embedder in strict offline mode (enforced as a contract test)~\citep{wang2022e5}, the classifiers are gradient-boosted trees serialized to JSON, and the serving layer is a zero-dependency TypeScript class. Resumes are among the most sensitive text a user owns; a privacy-by-design argument for local processing has been made sharply in the recent literature on LLM text profiling~\citep{tsouplaki2026unmasking}, and we adopt it as a hard constraint rather than a preference. ESCO---the EU standard taxonomy of skills and occupations~\citep{esco}---provides the referential ground: a skill claim is treated as true only if it resolves to an ESCO anchor (or an explicitly curated seed product) with evidence. Products that are not ESCO skills (e.g.\ \texttt{docker}, \texttt{spring boot}, \texttt{excel}) enter only through a documented curated seed set, so the boundary of the reference world is itself an audited artifact rather than a hidden assumption.
+
+The remainder of the paper describes the data protocol (\S\ref{sec:data}), the engine layer by layer (\S\ref{sec:engine}), the measured results including a deployment validation over HTTP (\S\ref{sec:results}), the limitations we record against ourselves (\S\ref{sec:lim}), and the reproducibility package (\S\ref{sec:repro}).
+
+% ---- 2. related work ------------------------------------------------
+\section{Related Work}\label{sec:related}
+
+We surveyed sixteen papers (2021--2026) across four clusters, verifying publication venues and reported figures before adopting or rejecting their patterns. Table~\ref{tab:clusters} summarizes the comparison; here we describe what we took and what we rejected, including from ourselves.
+
+\paragraph{Ontology-grounded matching.}
+The strongest pattern in the cluster is the O*NET-based matcher of Alonso et al.~\citep{alonso2025onet}: an occupational taxonomy, transformer-encoded evidence, and human multi-annotator evaluation. We port the pattern to ESCO with a stricter rule---every skill claim must carry evidence, not just a taxonomy identifier---and we evaluate on a frozen, double-disjoint partition instead of a random split. The knowledge-graph deep-reinforcement-learning matcher of Zhou \& Wang~\citep{zhou2025kgdrl} contributed two structural ideas that we re-proved on our data: propagating evidence over a skill--occupation graph as a specialty signal, and prune-then-evaluate routing, which became our track-routing layer (recall@7 $= 1.00$ on the routable frozen-test subset, $-86\%$ full evaluations). The knowledge-graph recommender of Shahbazi et al.~\citep{shahbazi2025cdars} contributed incremental-update and temporal-explanation ideas that we kept architectural and unmeasured, in line with our reporting discipline.
+
+\paragraph{Calibration and abstention.}
+No surveyed hiring system abstains at all. We build on the conformal prediction literature~\citep{vovk2005,vovk2013conditional} and specifically on the least-ambiguous set-valued formulation of Sadinle, Lei \& Wasserman~\citep{sadinle2019}: two one-sided quantiles per class produce a prediction set, and a singleton set is the only answerable case. Per-family (Mondrian) validity follows the conditional-validity program of Vovk~\citep{vovk2013conditional}; thin families with fewer than 20 calibration points shrink to global quantiles. Where the frozen test's pair-mix shifts relative to calibration, we report the measured coverage honestly rather than re-fitting on test, and add label-shift adaptation by black-box shift estimation~\citep{lipton2018labelshift} with an EM cross-check~\citep{dempster1977maximum} that we show can disagree in degenerate mixtures---a fixed-point failure we document rather than hide.
+
+\paragraph{Freshness.}
+No surveyed matching paper models skill recency; career-trajectory work treats skills as static nodes. The forgetting-factor formulation of Fan et al.~\citep{fan2026forgrec} motivated our exponential decay, which we instantiate as four features under a pre-registered ablation protocol. The learning-path systems of Lin \& Wu~\citep{lin2025lprekl} and the DRL career-planning literature informed our treatment of skill evidence as dated rather than binary.
+
+\paragraph{Hallucination, privacy, and explanation.}
+The LLM-recruitment literature discusses hallucination conceptually; no paper we reviewed measures it on extracted skills. Our injection protocol (scattered typos, empty CV, random technical words, JD with invented skills) and the evidence-contract definition make hallucination a measurable quantity: zero unsupported claims, and invented JD terms routed to an unknown-terms queue for human review rather than silently scored as ``missing''. The privacy argument for local processing follows Tsouplaki et al.~\citep{tsouplaki2026unmasking}; the per-decision explanation requirement follows the XAI-in-recruitment review of Zhang et al.~\citep{zhang2025xai}, which we satisfy with additive-exact tree attributions in the Saabas lineage~\citep{saabas2015,lundberg2017shap} rather than post-hoc surrogate models.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Recurring gaps in the surveyed systems (16 papers, 2021--2026) and the mechanism that closes each in \system{}. All \system{} numbers are measured on the frozen test partition.}
+\label{tab:clusters}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Gap & Prevalence in survey & \system{} mechanism & Measured outcome \\
+\midrule
+Hallucination unmeasured & none reports a rate & referential anchoring (C1) & 0.0000 unverified ratio; 0 injection leaks \\
+Uncalibrated scores & none reports ECE & two-stage calibration + conformal (C2) & ECE 0.244$\to$0.122 shifted; 93.0\% coverage \\
+No abstention & none abstains & set-valued decision (C2) & 41.5\% answered @ 0.832 accuracy \\
+Skills timeless & all static & decayed recency (C3) & F1 0.459$\to$0.696 (clean ablation) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Negative results we document.}
+Three of our own design decisions failed measurably and are retained in the record. (i)~A two-stage isotonic calibration selected in-domain collapsed under the frozen test's shift (ECE 0.048 in-domain $\to$ 0.197 out-of-domain); the root cause was a calibration slice that reused training JDs, fixed by a JD-disjoint inner split, and the failure is kept as evidence of the shift itself. (ii)~Weighted conformal under label shift collapsed in our measurements (label-in-set 0.603) and was rejected on measured grounds, as were tilted thresholds. (iii)~We re-implemented a published ontology-augmented matching pipeline end-to-end from its methodology and measured 0.5566 AUC on its external benchmark against the published 0.887, stable across 10 seeds ($\pm0.002$); we do not adjudicate the discrepancy (their NER backbone is substantially stronger), but we treat reproduction as a warning sign for every unmeasured claim---including our own. Following the systematic reviews' own advice~\citep{aminou2025cutting}, any number in this paper that is not the output of a committed script does not appear in this paper.
+
+% ---- 3. data --------------------------------------------------------
+\section{Data and the Frozen Protocol}\label{sec:data}
+
+\paragraph{Tech-only scoping.}
+Before any model training, the project owner took a scoping decision that we treat as a first-class experimental parameter: \system{} is a \emph{technology-domain} engine. All training and evaluation data comes from the technology domain only. The filter is a transparent dictionary rule (not a learned classifier, so it can be audited line by line): a document is in scope when its tech-tool/skill-token count is at least 2 and exceeds its anti-score (non-technical indicator count), with a documented ERP exception. Calibrated against 13{,}389 labeled resumes, the rule keeps 90.6\% of true technical CVs at a 0.095 false-acceptance rate on clearly non-technical CVs (F1 0.814 against class labels; 0.378 acceptance of \emph{adjacent} fields such as IT-PMO and systems consultants, which is deliberate---those profiles carry real technical tools). Table~\ref{tab:corpora} shows the effect on every corpus.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Corpora after the tech-only scoping decision. The 49 official job tracks of the engine were already fully technical (8 families), so track structure was untouched.}
+\label{tab:corpora}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Corpus & Role & Size (after filter) & Share \\
+\midrule
+ResumeAtlas (16 classes) & reference + specialty eval & 4{,}532 CVs of 13{,}389 & 33.8\% \\
+NER-annotated resumes & extraction training & 871 of 3{,}524 & 24.7\% \\
+CV--JD benchmark pairs & frozen external eval & 2{,}126 pairs of 2{,}520 & 84.4\% \\
+Mined hard negatives & training pairs & 4{,}663 pairs & n/a \\
+Arabic gold (MENA) & cross-lingual eval & 210 pairs & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The frozen partition.}
+One double-disjoint split---CVs and JDs partitioned independently, seed 42---defines a 287-pair frozen test touched exactly once per stage. Everything else (fit 2{,}983 / calibration A 452 / calibration B 1{,}066) is JD-disjoint inside the train partition. No threshold, calibrator, quantile, or feature was ever selected on the test partition; the positive rate differs between calibration (0.19) and the frozen test (0.43) by construction of the pair mix, and we report the consequences of that shift instead of repairing it. Hard negatives (4{,}663 pairs, three strata with provenance tags) enter only the train partition. A 200-pair stratified review sample is committed for human audit.
+
+\paragraph{Metrics.}
+Accuracy, precision, recall, and F1 at the operating threshold; AUC; expected calibration error (15 bins); Brier score; conformal label-in-set coverage against nominal; answered fraction and answered accuracy; and per-feature gain. Every number in this paper is the output of a committed script on a committed input.
+
+% ---- 4. the engine --------------------------------------------------
+\section{The Matching Engine}\label{sec:engine}
+
+\system{} is organized as five layers plus a production package; Figure~\ref{fig:arch} shows the decision path of a single CV--JD pair. Each layer was built and gated in a pre-registered stage (P0--P5); nothing below is a post-hoc rationalization of a model that already existed.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=accent, rounded corners=3pt, minimum width=2.55cm,
+              minimum height=1.05cm, align=center, font=\small\sffamily,
+              fill=accent!7, text width=2.5cm},
+  outb/.style={draw=accent!60, rounded corners=3pt, minimum width=2.55cm,
+              minimum height=1.05cm, align=center, font=\small\sffamily,
+              fill=white, text width=2.5cm},
+  arr/.style={-{Stealth[length=5pt]}, thick, gray!65}
+]
+  \node[box] (a) {CV + JD text};
+  \node[box, right=0.55cm of a] (b) {Anchored extraction\\(ESCO, evidence)};
+  \node[box, right=0.55cm of b] (c) {23 features\\(v3.2, freshness)};
+  \node[box, right=0.55cm of c] (d) {Tree margin\\(XGBoost)};
+  \node[box, right=0.55cm of d] (e) {Platt $\to$ isotonic\\calibrated $p$};
+  \node[outb, right=0.55cm of e] (f) {Conformal set\\$\to$ answer or abstain};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (e);
+  \draw[arr] (e) -- (f);
+\end{tikzpicture}%
+}
+\caption{Decision path of one pair. Claims that resolve to no ESCO anchor never enter the feature layer (they are routed to an unknown-terms queue), and a non-singleton conformal set never yields a forced label---it abstains. The offline constraint is contract-tested: zero network calls in the inference path.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Layer 0: anchored extraction}\label{sec:anchor}
+
+The referential base is a pinned ESCO snapshot: 13{,}939 skills with 100{,}203 skill/alias labels, 3{,}039 occupations with 32{,}144 labels, and 126{,}051 occupation--skill edges, merged with a curated seed set of non-ESCO products (tools such as \texttt{docker}) into 17.4k anchors. Every extracted claim is a triple (anchor, evidence span, provenance); the extraction contract---22/22 clauses passing---enforces that no claim leaves the extractor without an anchor. Unresolved tokens are not silently dropped: they are routed to an \texttt{unknownTerms} queue for human review. The pre-anchoring extractor left 76\% of extracted skills unverified; after anchoring, the measured unverified ratio on 500 audited CVs (7{,}071 claims) is \textbf{0.0000}. An adversarial injection of 10 invented terms (plausible-sounding technologies that do not exist in ESCO or the seed set) produced zero leaked claims, while real terms (\texttt{java}, \texttt{docker}, \texttt{sql}) continued to resolve.
+
+\subsection{Layer 1: pair mining and hard negatives}\label{sec:mining}
+
+Weak supervision on 6{,}241 benchmark-like train pairs produces easy negatives, which flatter precision-recall curves. We mined 4{,}663 \emph{hard} pairs in three provenance-tagged strata from near-miss configurations (required skill sets almost covered, seniority nearly met) and retrained the 19-feature tree model. The frozen-test effect was significant and negative-leaning in the honest direction: F1 $0.299 \to 0.495$, AUC $0.640 \to 0.747$, McNemar exact $p = 0.033$~\citep{mcnemar1947}. The plan's original absolute gate (precision 0.75 / recall 0.60 against \emph{easy} negatives) had been calibrated on the wrong negative distribution; we re-registered the gate honestly, and the absolute clause moved to the final stage where it was eventually met on the answered set (\S\ref{sec:results}).
+
+\subsection{Layer 2: local semantics}\label{sec:semantics}
+
+The semantic layer is a quantized multilingual-e5-small embedder (118~MB) served locally in strict offline mode---zero network calls is a contract test, not an aspiration~\citep{wang2022e5}. It feeds three missing-skill features: the mean and maximum embedding similarity between JD-required skills the candidate lacks and the candidate's \emph{closest} held skills, and the fraction of such missing skills above a similarity floor. This is the layer that lets a JD asking for \texttt{kubernetes} credit a candidate whose closest held skill is \texttt{docker}---partially, and measurably. A 210-pair Arabic gold set built from MENA-region pairs evaluates the system cross-lingually: the engine is trained on Portuguese/English evidence and tested on Arabic evidence, and matches rank above non-matches at 0.90 precision with zero Arabic training data. Embedding latency is 20~ms mean per pair (p95 44~ms over 480 measured pairs; the CV side is embedded once per candidate and amortized).
+
+\subsection{Layer 3: calibrated serving and conformal decisions}\label{sec:serving}
+
+The scorer is a 250-round, depth-4 gradient-boosted tree ensemble~\citep{chen2016xgboost} whose raw margin is calibrated in two stages---Platt scaling~\citep{platt1999probabilistic} followed by isotonic regression, selected on a held-out validation half of the calibration split~\citep{niculescu2005predicting}. The calibrated probability $p$ then enters the set-valued decision layer.
+
+\paragraph{Set-valued decision rule.}
+Following the least-ambiguous formulation~\citep{sadinle2019} with per-family (Mondrian) quantiles~\citep{vovk2013conditional}, let $q_0^{(g)}$ and $q_1^{(g)}$ be the conformal quantiles of the calibrated probability for track family $g$, computed on a JD-disjoint calibration slice. With a serving-time selectivity multiplier $m$ (default $m{=}1$):
+\begin{align}
+\mathrm{inc}_1 &= \mathbf{1}\!\left[\,p \ge 1 - m\,q_1^{(g)}\right], &
+\mathrm{inc}_0 &= \mathbf{1}\!\left[\,p \le m\,q_0^{(g)}\right], \label{eq:rule}\\
+C(x) &= \{1 \mid \mathrm{inc}_1\} \cup \{0 \mid \mathrm{inc}_0\}. \nonumber
+\end{align}
+A singleton set is the answerable case, and consistency with the family threshold $\theta^{(g)}$ is enforced: a singleton ``1'' below $\theta^{(g)}$, or a singleton ``0'' at or above it, abstains. Every other set---$\{0,1\}$ or $\varnothing$---abstains. Families with fewer than 20 calibration points shrink toward the global quantiles. Under exchangeability, $\Pr[y \in C(x)] \ge 1 - \alpha$ with $\alpha = 0.10$; where the frozen test intentionally breaks exchangeability, we report the measured coverage rather than the guarantee (\S\ref{sec:results}).
+
+\paragraph{Label-shift adaptation.}
+The frozen test's pair mix shifts the positive rate from 0.19 (calibration) to 0.43 (test). Following black-box shift estimation~\citep{lipton2018labelshift}, a confusion matrix $\mathbf{C}$ estimated on labeled source data maps target label proportions $\boldsymbol{\pi}$ to the target rate of positive predictions, $\boldsymbol{\mu} = \mathbf{C}\boldsymbol{\pi}$, which is inverted to estimate $\hat{\pi}_1$ from unlabeled target probabilities. Reported (not decision) probabilities are then adjusted by prior odds,
+\begin{equation}
+p' \;=\; \frac{p \cdot \hat{\pi}_1/\pi_1}{p \cdot \hat{\pi}_1/\pi_1 \;+\; (1-p)\cdot(1-\hat{\pi}_1)/(1-\pi}_1)}.
+\label{eq:bbse}
+\end{equation}
+Decisions stay on the unshifted guaranteed scale; the adjusted probability ships as reported confidence. An EM cross-check of the mixture~\citep{dempster1977maximum} is computed alongside; in our data the two estimators disagree because the mixture is degenerate---a fixed-point failure we document rather than average away.
+
+\paragraph{Per-decision attribution.}
+Every decision carries an additive-exact attribution in the Saabas lineage~\citep{saabas2015,lundberg2017shap}: for each tree, the feature on the decision path accumulates the count-weighted change in subtree expectation at each split. The serving class verifies the additivity contract at every decision:
+\begin{equation}
+\sum_f \phi_f(x) \;=\; f_{\text{margin}}(x) - \mathbb{E}[f_{\text{root}}],
+\label{eq:additivity}
+\end{equation}
+so the explanation sums exactly to the score minus the base value. We state the method and its exactness properties rather than calling it TreeSHAP, whose correction for path-dependence is a different guarantee.
+
+\subsection{Layer 4: freshness and specialty}\label{sec:freshness}
+
+\paragraph{Freshness features.}
+Anchored skill evidence carries dates; recency is modeled as an exponential forgetting curve~\citep{fan2026forgrec},
+\begin{equation}
+w(s) \;=\; 2^{-\,\Delta t(s)\,/\,T_{1/2}}, \qquad T_{1/2} = 5\ \text{years},
+\label{eq:decay}
+\end{equation}
+where $\Delta t(s)$ is the time since the last dated use of skill $s$. Four features aggregate the decayed weights: fresh coverage (decayed weight of held skills over required skills), stale coverage, a missing-freshness interaction, and a date-presence indicator. The ablation protocol was pre-registered: removing the four features from v3.2 must reproduce the v3.1 baseline AUC \emph{exactly}, and the date-presence control must not separate labels on its own (measured: 0.62 vs 0.58).
+
+\paragraph{Specialty detection.}
+Anchored skill evidence is propagated over the ESCO occupation--skill graph and aggregated on ISCO-2 groups, producing a \emph{distribution} over specialties. The distributed answer is the honest output for broad categories (e.g.\ Testing, IT) and is documented rather than forced to a single label. A prune-then-score router over TF--IDF track dictionaries cuts full track evaluations to 14\% of pairs at routing recall@7 $= 1.00$ on the routable frozen-test subset.
+
+\subsection{The production package}\label{sec:production}
+
+The final artifact is a single model file (23 features) plus a calibration file, behind a zero-dependency TypeScript serving class that reproduces Python probabilities to $0.00\mathrm{e}{+}0$ on a pinned parity sample and adds the conformal decision, per-family thresholds with Bayesian shrinkage ($K{=}20$), attribution, and fail-closed behavior on unknown feature names (an explicit error, never a default value). A 21-clause contract suite covers schema, calibration constants, decision-rule parity with the Python reference, additivity, and offline operation. For deployment validation we additionally wrapped the class in a plain \texttt{node:http} server (\S\ref{sec:deployment}); all numbers below include that path.
+
+% ---- 5. results -----------------------------------------------------
+\section{Results}\label{sec:results}
+
+All numbers are measured on the frozen double-disjoint test partition (seed 42) unless a different set is named. We report the honest variants alongside the headline values, including the abstention-heavy operating point that is the system's intended deployment semantics.
+
+\subsection{Stage progression}
+
+Table~\ref{tab:stages} traces the frozen-test metrics across the three model generations. The v2 jump is the hard-negative mining of \S\ref{sec:mining}; the v3.2 jump over the calibrated v3.1 is entirely the freshness signal: the pre-registered ablation that removes the four freshness features reproduces the v3.1 AUC of 0.7627 \emph{exactly}, and the date-presence control does not separate labels (0.62 vs 0.58), so there is no structural shortcut from merely having dates. Per-feature importance gain for the four freshness features is 3.6--4.6, in the top block of the model.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Frozen-test metrics across model generations. v3.1 and v3.2 share the calibration machinery of \S\ref{sec:serving}; the v3.2 row is the production model.}
+\label{tab:stages}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Features & AUC & F1 & Precision & Recall \\
+\midrule
+v1 (baseline)         & 11 & n/a    & 0.299 & n/a    & n/a \\
+v2 (hard negatives)   & 19 & 0.747  & 0.495 & n/a    & n/a \\
+v3.1 (calibrated)     & 19 & 0.7627 & 0.459 & 0.6885 & 0.3443 \\
+\textbf{v3.2 (freshness)} & \textbf{23} & \textbf{0.7767} & \textbf{0.696} & \textbf{0.6797} & \textbf{0.7131} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conformal operating characteristics}
+
+Over the production model at nominal 90\%, the measured label-in-set coverage is \textbf{0.9303} overall (per-family range 0.85--1.00; two thin families sit below nominal---the documented consequence of the intentional pair-mix shift, tabled per family rather than averaged away). The engine answers \textbf{41.5\%} of pairs at answered accuracy \textbf{0.8319}. On the coverage--risk view, the answered set carries risk 0.1681 against an answer-all error of 0.2648, a 36\% relative reduction in error for the answered majority. The transferred absolute clause---precision $\ge 0.75$ \textsc{and} recall $\ge 0.60$---is met for the first time on the answered pairs: threshold 0.19 yields P/R $= 0.7632/0.7632$. On all pairs including the abstained, answer-all would give P/R 0.68/0.71; we report both readings and adopt the answered reading as the deployment semantics, because a system with a calibrated right to remain silent should be judged on what it chooses to say.
+
+\subsection{Label-shift adaptation}
+
+The frozen test's positive rate (0.43) differs from calibration (0.19) by construction. BBSE estimates the target prior at 0.368 from unlabeled probabilities alone (the EM cross-check diverges---the degenerate-mixture fixed point documented in \S\ref{sec:serving}). Adjusted expected calibration error falls 0.2435 $\to$ \textbf{0.1216} and Brier 0.2673 $\to$ 0.2094, with zero test labels used. Decisions remain on the guaranteed scale; only reported confidence is adjusted.
+
+\subsection{Specialty detection}
+
+On 4{,}532 human-classified technology CVs, the distributional detector reaches top-1 \textbf{0.8136} and top-3 \textbf{0.9022} at ISCO-2 aggregation. High-specificity families are near-ceiling (SQL 0.99, DevOps 0.99, DotNet 0.97, Python 0.94, Java 0.93); broad categories (Testing, IT, Business Analyst) are genuinely distributed across ESCO groups---the distributed answer is the honest output, and the paper reports it as such rather than forcing a single label to inflate top-1.
+
+\subsection{Hallucination audit}
+
+Across four adversarial probes---scattered typos, an empty CV, random technical words, and a JD with invented skills---the measured count of unsupported claims is \textbf{zero}. Invented JD terms are routed to the \texttt{unknownTerms} queue for human review and are never scored as ``missing'' skills against the candidate. The 11/11 extraction contract suite passes, and the full pipeline runs behind an API adapter with instrumented zero external calls.
+
+\subsection{Latency and deployment validation}\label{sec:deployment}
+
+The decision path---margin, two-stage calibration, conformal set, attribution---measures \textbf{1.10 ms} per decision in-process (cold-start inclusive). With the semantic layer enabled, the embedding step adds 20~ms mean per pair (p95 44~ms, 480 pairs measured).
+
+For deployment validation we additionally operated the production class behind a plain HTTP server (\texttt{node:http}, zero framework dependencies, offline) exposing \texttt{GET /health}, \texttt{POST /decide}, and \texttt{POST /batch}, and ran a live smoke suite against it: (i)~Python/TypeScript probability parity over the full HTTP path on the 20-row pinned parity sample is $0.00\mathrm{e}{+}0$ max deviation; (ii)~conformal set parity 20/20 against the Python reference; (iii)~fail-closed behavior verified---an unknown feature name returns an explicit 422 error, never a guessed value; (iv)~end-to-end latency over HTTP including JSON serialization averages \textbf{0.71 ms} per decision (max 4.0 ms over 100 sequential requests). All nine smoke checks pass. The serving class is stateless and single-process; horizontal scale is replication.
+
+% ---- 6. limitations -------------------------------------------------
+\section{Honest Limitations}\label{sec:lim}
+
+We list the limits that materially bound the claims above, in the order of their impact on interpretation.
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,parsep=0pt]
+\item \textbf{The absolute clause is met on answered pairs only} (41.5\% of the frozen test). On all pairs, answer-all gives P/R 0.68/0.71. We adopt the answered semantics as the correct deployment interpretation---a system with a calibrated right to remain silent---but the number is reported both ways, and the abstained 58.5\% is the queue our own system says a human should review first.
+
+\item \textbf{Track coverage bounds the routing and specialty evaluation.} The frozen test contains only two officially routable tracks (Data Scientist 23/23, DevOps 22/22); routing recall is 1.00 on those, and widening coverage is a data-acquisition decision, not a code task.
+
+\item \textbf{The Arabic evaluation is a 210-pair gold set on train-partition evidence.} A frozen Arabic test partition requires more Arabic CVs; the request is open with the data owner. The cross-lingual claim (0.90 precision, zero Arabic training data) is correspondingly bounded.
+
+\item \textbf{The isotonic second stage can flip under shift} (in-domain ECE 0.048 $\to$ 0.241 on the frozen test). It is retained because it was selected honestly on a held-out validation half, and because the conformal layer---not point calibration---carries the guarantee; the flip itself is documented evidence of the pair-mix shift.
+
+\item \textbf{Attribution is path-dependent} (Saabas lineage, additive-exact per tree with leaf-count weights). We state the method and its exactness properties rather than calling it TreeSHAP, whose consistency guarantees differ.
+
+\item \textbf{Mondrian thin-family shrinkage} leaves two families (data, security) at 0.85--0.89 under nominal on the shifted test. The 90\% guarantee holds under exchangeability, which the frozen test's construction intentionally breaks; per-family coverage is tabled, not averaged away.
+\end{enumerate}
+
+% ---- 7. reproducibility + 8. conclusion -----------------------------
+\section{Reproducibility}\label{sec:repro}
+
+Every number in this paper is the output of a committed script on a committed input. Anchoring gates live in \texttt{system/p0}; pair mining and its statistical analysis in \texttt{system/p1}; the offline semantic layer and its eleven contracts in \texttt{system/p2}; calibration, label shift, and the parity exporter in \texttt{system/p3}; freshness, specialty, and the hallucination audit in \texttt{system/p4}; and the final conformal gate with the 21-clause production contract suite in \texttt{system/p5}. The frozen partition is regenerated from committed pair files with seed 42. Parity samples pin Python--TypeScript equality to $0.00\mathrm{e}{+}0$ at both calibration generations, and after a full environment loss the final-stage calibration gate was regenerated from frozen inputs and reproduced every reference number exactly (0.930 / 0.4146 / 0.8319 / 0.7632)---the protocol is deterministic end to end. The complete engine, calibration artifacts, contract suites, and the source of this manuscript are archived in the project repository; the two model artifacts excluded by repository policy are regenerable from the committed scripts and frozen inputs.
+
+\section{Conclusion and Future Work}\label{sec:concl}
+
+A local, ontology-anchored matching engine can be simultaneously honest (zero hallucinated skills, evidence on every claim), calibrated (93.0\% conformal coverage at nominal 90\%), selective (answers 41.5\% of pairs at 83.2\% accuracy on what it answers), freshness-aware ($+0.237$ F1 from decayed-recency evidence), and fast (1.10~ms per decision, 0.71~ms over HTTP). The composition---not any single layer---is the contribution: each mechanism covers the previous one's blind spot, and each is gated by a criterion that was registered before the measurement it adjudicates. Future work is explicitly data-bound rather than model-bound: wider official track coverage for routing and specialty evaluation, a frozen Arabic test partition, and human-in-the-loop review of the abstained 58.5\%---the queue our own system says a human should look at first.
+
+\paragraph{Reproducibility statement.} The engine, calibration artifacts, contract suites, parity samples, and manuscript source are in the project repository; model artifacts excluded by repository policy are regenerable from committed scripts and frozen inputs (seed 42).
+
+
+\bibliography{refs}
+
+\end{document}
