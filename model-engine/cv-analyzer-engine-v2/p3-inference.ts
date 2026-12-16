@@ -139,14 +139,41 @@ export class P3Engine {
     const attribution = this.attributions(features);
     const margin = this.xgb.margin(features);
     const base = this.baseValue();
-    const phiSum = attribution.reduce((s, x) => s + x.value, 0);
-    return {
+    const phiSum = attribution.reduce((s, x) => x.value + s, 0);
+    const out: P3Decision = {
       probability: p, family, set, decision, thresholdUsed: thr,
       band: { q0, q1, mult },
       attribution,
       margin,
       baseValue: Number((margin - phiSum).toFixed(4)),   // == E[root]; additivity contract
     };
+    // ---- P8 Evidence Gate (advisory flag — measured, auditable, no model change)
+    // The live cross-track audit showed the routing features can carry a
+    // 'match' even when the objective evidence is thin (req_cov 0.2-0.5,
+    // junior vs senior gap, zero direct requirement hits). On the frozen
+    // in-distribution tests this pattern also fires on many TRUE matches
+    // (190/204 demotions would be correct hires), so the gate does NOT
+    // change the decision — it FLAGS the pair for prioritized human review:
+    //   decision 'match' + evidenceGate.flag === true
+    //   => auto-advance, but show "review recommended" in the site UI.
+    if (decision === 'match') {
+      const reasons: string[] = [];
+      const reqCov = features.req_cov ?? 0;
+      const reqDirect = features.req_direct_cov ?? 0;
+      const yearsGap = features.years_gap ?? 0;
+      const unverified = features.unverified_ratio ?? 0;
+      const reqCount = features.req_count ?? 0;
+      const routeNorm = features.route_norm ?? 0;
+      if (reqCount >= 1 && reqCov < 0.35) reasons.push(`req_cov=${reqCov.toFixed(2)}<0.35`);
+      if (reqCount >= 1 && reqDirect === 0 && reqCov <= 0.5) reasons.push('no-direct-requirement-hit');
+      if (yearsGap < -1) reasons.push(`years_gap=${yearsGap.toFixed(1)}<-1`);
+      if (reqCount >= 1 && reqCov < 0.5 && unverified > 0.9) reasons.push('thin-coverage-and-fully-unverified');
+      if (routeNorm >= 0.8 && reqCount === 0) reasons.push('routing-only-match');
+      if (reasons.length) {
+        (out as any).evidenceGate = { flag: true, severity: 'review-recommended', reasons };
+      }
+    }
+    return out;
   }
 
   /** Saabas weighted path attribution — sum(phi) === margin - E[root] (exact). */

@@ -1,0 +1,215 @@
+{
+ "model": "v6+p8cal+exact-routing+famfix+advisory-flag",
+ "cases": [
+  {
+   "case": 1,
+   "track": "Frontend Developer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 2,
+   "track": "Backend Developer",
+   "engine": "no_match",
+   "p": 0.02,
+   "human": "borderline",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 3,
+   "track": "DevOps Engineer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 4,
+   "track": "Data Scientist",
+   "engine": "abstain",
+   "p": 0.385,
+   "human": "borderline",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 5,
+   "track": "Data Engineer",
+   "engine": "abstain",
+   "p": 0.429,
+   "human": "reject",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 6,
+   "track": "Mobile Developer",
+   "engine": "match",
+   "p": 0.806,
+   "human": "hire",
+   "flagged": true,
+   "flag_reasons": [
+    "routing-only-match"
+   ],
+   "v": "AGREE"
+  },
+  {
+   "case": 7,
+   "track": "AI / Generative AI Engineer",
+   "engine": "abstain",
+   "p": 0.267,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 8,
+   "track": "QA Engineer",
+   "engine": "abstain",
+   "p": 0.385,
+   "human": "borderline",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 9,
+   "track": "Cyber Security Engineer",
+   "engine": "abstain",
+   "p": 0.385,
+   "human": "reject",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 10,
+   "track": "Full Stack Developer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 11,
+   "track": "Embedded Engineer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 12,
+   "track": "Game Developer",
+   "engine": "abstain",
+   "p": 0.385,
+   "human": "borderline",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 13,
+   "track": "Blockchain Developer",
+   "engine": "match",
+   "p": 0.622,
+   "human": "reject",
+   "flagged": true,
+   "flag_reasons": [
+    "years_gap=-3.0<-1"
+   ],
+   "v": "DISAGREE"
+  },
+  {
+   "case": 14,
+   "track": "Product Manager",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 15,
+   "track": "Database Administrator",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 16,
+   "track": "UI/UX Designer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "borderline",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 17,
+   "track": "Cloud Architect",
+   "engine": "match",
+   "p": 0.622,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  },
+  {
+   "case": 18,
+   "track": "Computer Vision Engineer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "borderline",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 19,
+   "track": "Prompt Engineer",
+   "engine": "abstain",
+   "p": 0.125,
+   "human": "reject",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "PARTIAL"
+  },
+  {
+   "case": 20,
+   "track": "AR/VR Developer",
+   "engine": "match",
+   "p": 0.864,
+   "human": "hire",
+   "flagged": false,
+   "flag_reasons": null,
+   "v": "AGREE"
+  }
+ ],
+ "summary": {
+  "agree": 12,
+  "partial": 7,
+  "disagree": 1,
+  "disagree_flagged": 1
+ }
+}

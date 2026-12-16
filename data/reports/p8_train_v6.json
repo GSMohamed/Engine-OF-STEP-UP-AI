@@ -1,0 +1,75 @@
+{
+ "protocol": "frozen v5 pipeline; ONLY change: sample weights (gold274+benchmark_tech rows x4.0) to break the routing-feature shortcut exposed by the live 20-case audit",
+ "pool": {
+  "n_total": 15951,
+  "fit": 11313,
+  "calA": 1060,
+  "calB": 1077,
+  "test_v2": 1776,
+  "test_orig": 287,
+  "weighted_realistic": 2400
+ },
+ "M1_on_frozen_test_v2": {
+  "v6": {
+   "auc": 0.9725278451885268,
+   "n": 1776,
+   "accuracy": 0.9217,
+   "precision": 0.898,
+   "recall": 0.7865,
+   "f1": 0.8386
+  },
+  "v5": {
+   "auc": 0.9756378380256178,
+   "n": 1776,
+   "accuracy": 0.9229,
+   "precision": 0.8966,
+   "recall": 0.793,
+   "f1": 0.8416
+  }
+ },
+ "M2_on_original_frozen_test_287": {
+  "v6": {
+   "auc": 0.9385494287133631,
+   "n": 287,
+   "accuracy": 0.878,
+   "precision": 0.8783,
+   "recall": 0.8279,
+   "f1": 0.8523
+  },
+  "v5": {
+   "auc": 0.9378042722305018,
+   "n": 287,
+   "accuracy": 0.8641,
+   "precision": 0.8807,
+   "recall": 0.7869,
+   "f1": 0.8312
+  }
+ },
+ "M3_route_share": {
+  "v5_route_gain_share": 0.5357,
+  "v6_route_gain_share": 0.4674,
+  "v6_top_features": {
+   "route_rank": 421.138,
+   "route_norm": 144.8,
+   "listed_count": 101.252,
+   "years_req": 76.977,
+   "unverified_ratio": 64.501,
+   "route_cos": 50.001,
+   "pref_count": 48.886,
+   "seniority_gap": 38.204,
+   "route_jdconf": 35.561,
+   "years_gap": 30.55,
+   "req_count": 30.544,
+   "cv_tech_ratio": 30.356
+  }
+ },
+ "M4_overfit_gap": {
+  "auc_fit": 0.9814,
+  "auc_test_v2": 0.9725,
+  "auc_test_orig": 0.9385,
+  "gap_v2": 0.0089,
+  "gap_orig": 0.0429
+ },
+ "threshold_v6": 0.39000000000000007,
+ "calibrator": "platt+isotonic"
+}

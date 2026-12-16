@@ -1,0 +1,647 @@
+{
+ "primary_frozen_test_v2_1776": {
+  "n": 1776,
+  "C1_calibration": {
+   "ece_on_test": 0.0456,
+   "brier_on_test": 0.0596,
+   "pos_rate_cal": 0.2929,
+   "pos_rate_test": 0.2584
+  },
+  "C2_mondrian_conformal_novelty_cal": {
+   "method": "Sadinle set-valued Mondrian conformal (two one-sided quantiles per family)",
+   "alpha": 0.1,
+   "nominal_coverage": 0.9,
+   "q0_global": 0.3846,
+   "q1_global": 0.875,
+   "overall_label_in_set_on_test": 0.9566,
+   "overall_answered_fraction": 0.9184,
+   "overall_answered_accuracy": 0.9552,
+   "per_family": {
+    "ai_ml": {
+     "n_cal": 206,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 90,
+     "label_in_set_rate": 0.9667,
+     "answered": 77,
+     "answered_accuracy": 0.961,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "backend": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 73,
+     "label_in_set_rate": 0.9178,
+     "answered": 56,
+     "answered_accuracy": 0.8929,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "data": {
+     "n_cal": 810,
+     "q0": 0.6216,
+     "q1": 0.6154,
+     "n_test": 361,
+     "label_in_set_rate": 0.9086,
+     "answered": 326,
+     "answered_accuracy": 0.8988,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "default": {
+     "n_cal": 1551,
+     "q0": 0.3846,
+     "q1": 0.8,
+     "n_test": 513,
+     "label_in_set_rate": 1.0,
+     "answered": 513,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "devops": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 52,
+     "label_in_set_rate": 0.9808,
+     "answered": 49,
+     "answered_accuracy": 0.9796,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "embedded": {
+     "n_cal": 502,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 36,
+     "label_in_set_rate": 1.0,
+     "answered": 36,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "emerging": {
+     "n_cal": 386,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 198,
+     "label_in_set_rate": 0.9848,
+     "answered": 197,
+     "answered_accuracy": 0.9848,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "enterprise": {
+     "n_cal": 226,
+     "q0": 0.6216,
+     "q1": 0.9798,
+     "n_test": 58,
+     "label_in_set_rate": 1.0,
+     "answered": 40,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "frontend": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 100,
+     "label_in_set_rate": 0.89,
+     "answered": 76,
+     "answered_accuracy": 0.8553,
+     "shrunk_to_global": true,
+     "met_nominal": false
+    },
+    "fullstack": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 62,
+     "label_in_set_rate": 1.0,
+     "answered": 40,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "infra": {
+     "n_cal": 332,
+     "q0": 0.6578,
+     "q1": 0.1364,
+     "n_test": 57,
+     "label_in_set_rate": 0.7193,
+     "answered": 53,
+     "answered_accuracy": 0.7736,
+     "shrunk_to_global": false,
+     "met_nominal": false
+    },
+    "mobile": {
+     "n_cal": 118,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 23,
+     "label_in_set_rate": 1.0,
+     "answered": 23,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "network": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 15,
+     "label_in_set_rate": 1.0,
+     "answered": 12,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "product": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 33,
+     "label_in_set_rate": 1.0,
+     "answered": 33,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "qa": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 45,
+     "label_in_set_rate": 0.9556,
+     "answered": 40,
+     "answered_accuracy": 0.95,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "security": {
+     "n_cal": 126,
+     "q0": 0.2667,
+     "q1": 0.6154,
+     "n_test": 60,
+     "label_in_set_rate": 0.9667,
+     "answered": 60,
+     "answered_accuracy": 0.9667,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    }
+   },
+   "gate_overall_at_nominal": true
+  },
+  "C2b_diagnostic_base_cal_no_novelty": {
+   "method": "Sadinle set-valued Mondrian conformal (two one-sided quantiles per family)",
+   "alpha": 0.1,
+   "nominal_coverage": 0.9,
+   "q0_global": 0.3846,
+   "q1_global": 0.875,
+   "overall_label_in_set_on_test": 0.9566,
+   "overall_answered_fraction": 0.9184,
+   "overall_answered_accuracy": 0.9552,
+   "per_family": {
+    "ai_ml": {
+     "n_cal": 103,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 90,
+     "label_in_set_rate": 0.9667,
+     "answered": 77,
+     "answered_accuracy": 0.961,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "backend": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 73,
+     "label_in_set_rate": 0.9178,
+     "answered": 56,
+     "answered_accuracy": 0.8929,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "data": {
+     "n_cal": 405,
+     "q0": 0.6216,
+     "q1": 0.6154,
+     "n_test": 361,
+     "label_in_set_rate": 0.9086,
+     "answered": 326,
+     "answered_accuracy": 0.8988,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "default": {
+     "n_cal": 784,
+     "q0": 0.3846,
+     "q1": 0.7993,
+     "n_test": 513,
+     "label_in_set_rate": 1.0,
+     "answered": 513,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "devops": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 52,
+     "label_in_set_rate": 0.9808,
+     "answered": 49,
+     "answered_accuracy": 0.9796,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "embedded": {
+     "n_cal": 251,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 36,
+     "label_in_set_rate": 1.0,
+     "answered": 36,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "emerging": {
+     "n_cal": 193,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 198,
+     "label_in_set_rate": 0.9848,
+     "answered": 197,
+     "answered_accuracy": 0.9848,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "enterprise": {
+     "n_cal": 113,
+     "q0": 0.5405,
+     "q1": 0.9798,
+     "n_test": 58,
+     "label_in_set_rate": 1.0,
+     "answered": 40,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "frontend": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 100,
+     "label_in_set_rate": 0.89,
+     "answered": 76,
+     "answered_accuracy": 0.8553,
+     "shrunk_to_global": true,
+     "met_nominal": false
+    },
+    "fullstack": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 62,
+     "label_in_set_rate": 1.0,
+     "answered": 40,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "infra": {
+     "n_cal": 166,
+     "q0": 0.7309,
+     "q1": 0.1364,
+     "n_test": 57,
+     "label_in_set_rate": 0.7193,
+     "answered": 53,
+     "answered_accuracy": 0.7736,
+     "shrunk_to_global": false,
+     "met_nominal": false
+    },
+    "mobile": {
+     "n_cal": 59,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 23,
+     "label_in_set_rate": 1.0,
+     "answered": 23,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "network": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 15,
+     "label_in_set_rate": 1.0,
+     "answered": 12,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "product": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 33,
+     "label_in_set_rate": 1.0,
+     "answered": 33,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "qa": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 45,
+     "label_in_set_rate": 0.9556,
+     "answered": 40,
+     "answered_accuracy": 0.95,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "security": {
+     "n_cal": 63,
+     "q0": 0.2667,
+     "q1": 0.6154,
+     "n_test": 60,
+     "label_in_set_rate": 0.9667,
+     "answered": 60,
+     "answered_accuracy": 0.9667,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    }
+   },
+   "gate_overall_at_nominal": true
+  },
+  "C3_coverage_risk": {
+   "baseline_answer_all_error_rate": 0.0783,
+   "aurc": -0.0272,
+   "min_risk_at_coverage_ge_50pct": 0.0011,
+   "gate_beats_no_abstain_baseline": true
+  },
+  "C5_operating_point": {
+   "test_operating_point_answered_only": {
+    "n": 1631,
+    "accuracy": 0.9552,
+    "precision": 0.9229,
+    "recall": 0.8875,
+    "f1": 0.9048,
+    "coverage": 0.9184
+   },
+   "best_precision_at_recall_0.60_answered_only": {
+    "threshold": 0.8100000000000002,
+    "n": 1631,
+    "accuracy": 0.935,
+    "precision": 0.9279,
+    "recall": 0.7903,
+    "f1": 0.8536
+   }
+  }
+ },
+ "continuity_original_frozen_test_287": {
+  "n": 287,
+  "C1_calibration": {
+   "ece_on_test": 0.0732,
+   "brier_on_test": 0.099
+  },
+  "C2_mondrian_conformal_novelty_cal": {
+   "method": "Sadinle set-valued Mondrian conformal (two one-sided quantiles per family)",
+   "alpha": 0.1,
+   "nominal_coverage": 0.9,
+   "q0_global": 0.3846,
+   "q1_global": 0.875,
+   "overall_label_in_set_on_test": 0.9338,
+   "overall_answered_fraction": 0.8606,
+   "overall_answered_accuracy": 0.9231,
+   "per_family": {
+    "backend": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 45,
+     "label_in_set_rate": 0.9111,
+     "answered": 36,
+     "answered_accuracy": 0.8889,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "data": {
+     "n_cal": 810,
+     "q0": 0.6216,
+     "q1": 0.6154,
+     "n_test": 71,
+     "label_in_set_rate": 0.9155,
+     "answered": 61,
+     "answered_accuracy": 0.9016,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "default": {
+     "n_cal": 1551,
+     "q0": 0.3846,
+     "q1": 0.8,
+     "n_test": 123,
+     "label_in_set_rate": 0.9431,
+     "answered": 109,
+     "answered_accuracy": 0.9358,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "devops": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 10,
+     "label_in_set_rate": 1.0,
+     "answered": 8,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "emerging": {
+     "n_cal": 386,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 11,
+     "label_in_set_rate": 1.0,
+     "answered": 11,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "network": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 9,
+     "label_in_set_rate": 0.8889,
+     "answered": 4,
+     "answered_accuracy": 0.75,
+     "shrunk_to_global": true,
+     "met_nominal": false
+    },
+    "product": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 14,
+     "label_in_set_rate": 1.0,
+     "answered": 14,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "security": {
+     "n_cal": 126,
+     "q0": 0.2667,
+     "q1": 0.6154,
+     "n_test": 4,
+     "label_in_set_rate": 0.75,
+     "answered": 4,
+     "answered_accuracy": 0.75,
+     "shrunk_to_global": false,
+     "met_nominal": false
+    }
+   },
+   "gate_overall_at_nominal": true
+  },
+  "C2b_diagnostic_base_cal_no_novelty": {
+   "method": "Sadinle set-valued Mondrian conformal (two one-sided quantiles per family)",
+   "alpha": 0.1,
+   "nominal_coverage": 0.9,
+   "q0_global": 0.3846,
+   "q1_global": 0.875,
+   "overall_label_in_set_on_test": 0.9303,
+   "overall_answered_fraction": 0.8711,
+   "overall_answered_accuracy": 0.92,
+   "per_family": {
+    "backend": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 45,
+     "label_in_set_rate": 0.9111,
+     "answered": 36,
+     "answered_accuracy": 0.8889,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "data": {
+     "n_cal": 405,
+     "q0": 0.6216,
+     "q1": 0.6154,
+     "n_test": 71,
+     "label_in_set_rate": 0.9155,
+     "answered": 61,
+     "answered_accuracy": 0.9016,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "default": {
+     "n_cal": 784,
+     "q0": 0.3846,
+     "q1": 0.7993,
+     "n_test": 123,
+     "label_in_set_rate": 0.935,
+     "answered": 112,
+     "answered_accuracy": 0.9286,
+     "shrunk_to_global": false,
+     "met_nominal": true
+    },
+    "devops": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 10,
+     "label_in_set_rate": 1.0,
+     "answered": 8,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "emerging": {
+     "n_cal": 193,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 11,
+     "label_in_set_rate": 1.0,
+     "answered": 11,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "network": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 9,
+     "label_in_set_rate": 0.8889,
+     "answered": 4,
+     "answered_accuracy": 0.75,
+     "shrunk_to_global": true,
+     "met_nominal": false
+    },
+    "product": {
+     "n_cal": 0,
+     "q0": 0.3846,
+     "q1": 0.875,
+     "n_test": 14,
+     "label_in_set_rate": 1.0,
+     "answered": 14,
+     "answered_accuracy": 1.0,
+     "shrunk_to_global": true,
+     "met_nominal": true
+    },
+    "security": {
+     "n_cal": 63,
+     "q0": 0.2667,
+     "q1": 0.6154,
+     "n_test": 4,
+     "label_in_set_rate": 0.75,
+     "answered": 4,
+     "answered_accuracy": 0.75,
+     "shrunk_to_global": false,
+     "met_nominal": false
+    }
+   },
+   "gate_overall_at_nominal": true
+  },
+  "C3_coverage_risk": {
+   "baseline_answer_all_error_rate": 0.122,
+   "aurc": -0.0497,
+   "min_risk_at_coverage_ge_50pct": 0.0442,
+   "gate_beats_no_abstain_baseline": true
+  },
+  "C5_operating_point": {
+   "test_operating_point_answered_only": {
+    "n": 247,
+    "accuracy": 0.9231,
+    "precision": 0.9167,
+    "recall": 0.9083,
+    "f1": 0.9124,
+    "coverage": 0.8606
+   },
+   "best_precision_at_recall_0.60_answered_only": {
+    "threshold": 0.8100000000000002,
+    "n": 247,
+    "accuracy": 0.8259,
+    "precision": 0.9459,
+    "recall": 0.6422,
+    "f1": 0.765
+   }
+  }
+ },
+ "protocol": "v5 conformal; calibration = calA ∪ calB ∪ 2,120 paraphrased-JD novelty rows (build_cal_novelty.py — decided before any test measurement); Sadinle per-family; measured one-shot on both frozen tests; base-cal diagnostic reported for attribution"
+}

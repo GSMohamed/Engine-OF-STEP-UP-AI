@@ -83,7 +83,40 @@ export class RouteRouter {
     return best;
   }
 
-  /** The 4 routing features for a (CV, JD) pair. */
+  /** Family map for family-aware routing (track -> conformal family). */
+  setFamilyMap(familyOfTrack: Record<string, string>): void {
+    this.familyOfTrack = familyOfTrack ?? {};
+  }
+  private familyOfTrack: Record<string, string> = {};
+
+  /**
+   * Best CV-supported track WITHIN the JD track's family (P8 fix).
+   *
+   * Real-world JDs sometimes carry a header naming a different track than
+   * the one their requirements describe (e.g. a 'Machine Learning Engineer'
+   * header whose body asks for LangChain/RAG). Exact-name routing then
+   * punishes a perfectly matching candidate. Family-level routing measures
+   * support for the JD's track FAMILY — the same unit the conformal layer
+   * calibrates over — which is robust to title-vs-body naming drift.
+   * With no family map set, behavior is unchanged (exact semantics).
+   */
+  familyBestTrack(cvText: string, jdTrack: string): string {
+    const fam = this.familyOfTrack[jdTrack];
+    if (!fam) return jdTrack;
+    const scores = this.routeScores(cvText);
+    let best: string = jdTrack; let bestV = -Infinity;
+    for (const [t, v] of scores) {
+      if (this.familyOfTrack[t] !== fam) continue;
+      if (v > bestV + 1e-12) { best = t; bestV = v; }
+    }
+    return best;
+  }
+
+  /** The 4 routing features for a (CV, JD) pair.
+   *  Semantics are EXACT-TRACK (identical to the training-time router in
+   *  system/p7/build_features_v5.py). The familyBestTrack helper exists for
+   *  the integration layer only; using it here would shift 30% of frozen
+   *  test rows off their training-time feature values (train/serve skew). */
   routeFeatures(cvText: string, jdTitle: string, jdText: string): {
     route_norm: number; route_rank: number; route_cos: number; route_jdconf: number;
   } {
