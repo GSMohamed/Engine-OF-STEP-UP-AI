@@ -12,7 +12,7 @@ distribution, and correctness on the 20 labeled cases (agree/partial/flagged).
 """
 import json, sys, time, urllib.request, urllib.error, re
 
-BASE = "http://127.0.0.1:8788"
+BASE = "http://127.0.0.1:8787"
 sys.path.insert(0, "/home/z/my-project/scripts")
 from p8_live20 import CASES  # noqa: E402
 

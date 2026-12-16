@@ -1,0 +1,545 @@
+{
+ "n": 50,
+ "http_failures": 0,
+ "wall_s": 1.4,
+ "latency_p50_ms": 25.0,
+ "latency_p95_ms": 61.6,
+ "latency_max_ms": 90.9,
+ "decision_distribution": {
+  "match": 15,
+  "abstain": 22,
+  "no_match": 12,
+  "fail-closed-400": 1
+ },
+ "labeled_20": {
+  "agree": 10,
+  "partial": 9,
+  "disagree": 1,
+  "disagree_but_flagged": 0
+ },
+ "edge_results": [
+  {
+   "tag": "edge:empty-cv",
+   "decision": "fail-closed-400",
+   "ok": true
+  },
+  {
+   "tag": "edge:junk-cv",
+   "decision": "no_match",
+   "ok": true
+  },
+  {
+   "tag": "edge:no-req-jd",
+   "decision": "match",
+   "ok": true
+  },
+  {
+   "tag": "edge:arabic-cv",
+   "decision": "no_match",
+   "ok": true
+  },
+  {
+   "tag": "edge:photo-like-cv",
+   "decision": "no_match",
+   "ok": true
+  },
+  {
+   "tag": "edge:senior-mismatch",
+   "decision": "no_match",
+   "ok": true
+  },
+  {
+   "tag": "edge:duplicate-lines",
+   "decision": "abstain",
+   "ok": true
+  },
+  {
+   "tag": "edge:mixed-lang",
+   "decision": "abstain",
+   "ok": true
+  },
+  {
+   "tag": "edge:long-cv",
+   "decision": "abstain",
+   "ok": true
+  },
+  {
+   "tag": "edge:one-skill",
+   "decision": "no_match",
+   "ok": true
+  }
+ ],
+ "results": [
+  {
+   "i": 0,
+   "tag": "live:Frontend Developer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.842,
+   "latencyMs": 25.0,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 1,
+   "tag": "live:Backend Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 29.3,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 2,
+   "tag": "live:DevOps Engineer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.681,
+   "latencyMs": 18.1,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 3,
+   "tag": "live:Data Scientist",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.223,
+   "latencyMs": 19.4,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 4,
+   "tag": "live:Data Engineer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 18.5,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 5,
+   "tag": "live:Mobile Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.223,
+   "latencyMs": 29.9,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 6,
+   "tag": "live:AI / Generative AI Engineer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 19.1,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 7,
+   "tag": "live:QA Engineer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 27.2,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 8,
+   "tag": "live:Cyber Security Engineer",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.162,
+   "latencyMs": 27.5,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 9,
+   "tag": "live:Full Stack Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 16.2,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 10,
+   "tag": "live:Embedded Engineer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.698,
+   "latencyMs": 28.0,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 11,
+   "tag": "live:Game Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 24.7,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 12,
+   "tag": "live:Blockchain Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 26.7,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 13,
+   "tag": "live:Product Manager",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 25.8,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 14,
+   "tag": "live:Database Administrator",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.526,
+   "latencyMs": 25.6,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 15,
+   "tag": "live:UI/UX Designer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.664,
+   "latencyMs": 26.0,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 16,
+   "tag": "live:Cloud Architect",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.077,
+   "latencyMs": 25.0,
+   "flagged": false,
+   "verdict": "DISAGREE"
+  },
+  {
+   "i": 17,
+   "tag": "live:Computer Vision Engineer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.8,
+   "latencyMs": 15.5,
+   "flagged": false,
+   "verdict": "PARTIAL"
+  },
+  {
+   "i": 18,
+   "tag": "live:Prompt Engineer",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.043,
+   "latencyMs": 23.6,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 19,
+   "tag": "live:AR/VR Developer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.82,
+   "latencyMs": 24.8,
+   "flagged": false,
+   "verdict": "AGREE"
+  },
+  {
+   "i": 20,
+   "tag": "mut:Frontend Developer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.842,
+   "latencyMs": 65.0,
+   "flagged": false
+  },
+  {
+   "i": 21,
+   "tag": "mut:Backend Developer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.541,
+   "latencyMs": 25.3,
+   "flagged": false
+  },
+  {
+   "i": 22,
+   "tag": "mut:DevOps Engineer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.541,
+   "latencyMs": 18.5,
+   "flagged": false
+  },
+  {
+   "i": 23,
+   "tag": "mut:Data Scientist",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 90.9,
+   "flagged": false
+  },
+  {
+   "i": 24,
+   "tag": "mut:Data Engineer",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.043,
+   "latencyMs": 61.6,
+   "flagged": false
+  },
+  {
+   "i": 25,
+   "tag": "mut:Mobile Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.223,
+   "latencyMs": 24.0,
+   "flagged": false
+  },
+  {
+   "i": 26,
+   "tag": "mut:AI / Generative AI Engineer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.223,
+   "latencyMs": 25.7,
+   "flagged": false
+  },
+  {
+   "i": 27,
+   "tag": "mut:QA Engineer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.077,
+   "latencyMs": 29.7,
+   "flagged": false
+  },
+  {
+   "i": 28,
+   "tag": "mut:Cyber Security Engineer",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.043,
+   "latencyMs": 40.1,
+   "flagged": false
+  },
+  {
+   "i": 29,
+   "tag": "mut:Full Stack Developer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.526,
+   "latencyMs": 14.7,
+   "flagged": false
+  },
+  {
+   "i": 30,
+   "tag": "mut:Embedded Engineer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.698,
+   "latencyMs": 22.8,
+   "flagged": false
+  },
+  {
+   "i": 31,
+   "tag": "mut:Game Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 22.8,
+   "flagged": false
+  },
+  {
+   "i": 32,
+   "tag": "mut:Blockchain Developer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 56.0,
+   "flagged": false
+  },
+  {
+   "i": 33,
+   "tag": "mut:Product Manager",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 36.8,
+   "flagged": false
+  },
+  {
+   "i": 34,
+   "tag": "mut:Database Administrator",
+   "ok": true,
+   "decision": "match",
+   "p": 0.681,
+   "latencyMs": 22.3,
+   "flagged": false
+  },
+  {
+   "i": 35,
+   "tag": "mut:UI/UX Designer",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 57.7,
+   "flagged": false
+  },
+  {
+   "i": 36,
+   "tag": "mut:Cloud Architect",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.162,
+   "latencyMs": 24.9,
+   "flagged": false
+  },
+  {
+   "i": 37,
+   "tag": "mut:Computer Vision Engineer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.842,
+   "latencyMs": 13.7,
+   "flagged": false
+  },
+  {
+   "i": 38,
+   "tag": "mut:Prompt Engineer",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.043,
+   "latencyMs": 21.4,
+   "flagged": false
+  },
+  {
+   "i": 39,
+   "tag": "mut:AR/VR Developer",
+   "ok": true,
+   "decision": "match",
+   "p": 0.842,
+   "latencyMs": 21.2,
+   "flagged": false
+  },
+  {
+   "i": 40,
+   "tag": "edge:empty-cv",
+   "ok": true,
+   "decision": "fail-closed-400",
+   "p": null,
+   "latencyMs": 0.6,
+   "flagged": false,
+   "failClosed": true
+  },
+  {
+   "i": 41,
+   "tag": "edge:junk-cv",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.022,
+   "latencyMs": 13.0,
+   "flagged": false
+  },
+  {
+   "i": 42,
+   "tag": "edge:no-req-jd",
+   "ok": true,
+   "decision": "match",
+   "p": 0.223,
+   "latencyMs": 29.1,
+   "flagged": false
+  },
+  {
+   "i": 43,
+   "tag": "edge:arabic-cv",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.043,
+   "latencyMs": 15.2,
+   "flagged": false
+  },
+  {
+   "i": 44,
+   "tag": "edge:photo-like-cv",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.043,
+   "latencyMs": 38.7,
+   "flagged": false
+  },
+  {
+   "i": 45,
+   "tag": "edge:senior-mismatch",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.022,
+   "latencyMs": 55.2,
+   "flagged": false
+  },
+  {
+   "i": 46,
+   "tag": "edge:duplicate-lines",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.417,
+   "latencyMs": 14.9,
+   "flagged": false
+  },
+  {
+   "i": 47,
+   "tag": "edge:mixed-lang",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.077,
+   "latencyMs": 31.0,
+   "flagged": false
+  },
+  {
+   "i": 48,
+   "tag": "edge:long-cv",
+   "ok": true,
+   "decision": "abstain",
+   "p": 0.162,
+   "latencyMs": 29.3,
+   "flagged": false
+  },
+  {
+   "i": 49,
+   "tag": "edge:one-skill",
+   "ok": true,
+   "decision": "no_match",
+   "p": 0.077,
+   "latencyMs": 17.5,
+   "flagged": false
+  }
+ ]
+}

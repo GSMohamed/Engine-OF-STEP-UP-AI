@@ -1,0 +1,42 @@
+{
+ "stats": {
+  "train:total": 6241,
+  "train:title-contains": 301,
+  "train:label0": 2560,
+  "train:title-inferred": 3515,
+  "train:nontech-dropped": 869,
+  "train:potential-dropped": 1556,
+  "train:label1": 1256,
+  "test:total": 1759,
+  "test:title-inferred": 964,
+  "test:label0": 725,
+  "test:nontech-dropped": 219,
+  "test:title-contains": 124,
+  "test:title-exact": 8,
+  "test:potential-dropped": 444,
+  "test:label1": 371
+ },
+ "n_train": 3816,
+ "n_test": 1096,
+ "train_slice_dist": {
+  "fit": 2671,
+  "calA": 572,
+  "calB": 573
+ },
+ "test_labels": {
+  "0": 725,
+  "1": 371
+ },
+ "track_dist_top10": {
+  "Business Analyst": 1189,
+  "Backend Developer": 887,
+  "IT Support / Helpdesk Specialist": 808,
+  "Data Analyst": 505,
+  "Frontend Developer": 293,
+  "Data Engineer": 241,
+  "Machine Learning Engineer": 199,
+  "DevOps Engineer": 175,
+  "ERP / Salesforce Developer": 144,
+  "System Administrator": 96
+ }
+}

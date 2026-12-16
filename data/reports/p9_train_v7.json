@@ -1,0 +1,97 @@
+{
+ "protocol": "frozen v6 protocol + REAL human-annotated rows (rjf) at weight 3.0; rjf real-test (1,096) frozen; one-shot measurement on three frozen tests",
+ "pool": {
+  "n_old": 15951,
+  "n_real": 4912,
+  "fit": 13984,
+  "calA": 1632,
+  "calB": 1650,
+  "test_v2": 1776,
+  "test_orig": 287,
+  "test_real": 1096
+ },
+ "M1_on_frozen_test_v2": {
+  "v7": {
+   "auc": 0.974896733349545,
+   "n": 1776,
+   "accuracy": 0.9285,
+   "precision": 0.8388,
+   "recall": 0.8954,
+   "f1": 0.8662
+  },
+  "v6": {
+   "auc": 0.9725278451885268,
+   "n": 1776,
+   "accuracy": 0.9217,
+   "precision": 0.898,
+   "recall": 0.7865,
+   "f1": 0.8386
+  }
+ },
+ "M2_on_original_frozen_287": {
+  "v7": {
+   "auc": 0.9199205166418282,
+   "n": 287,
+   "accuracy": 0.8571,
+   "precision": 0.8092,
+   "recall": 0.8689,
+   "f1": 0.8379
+  },
+  "v6": {
+   "auc": 0.9385494287133631,
+   "n": 287,
+   "accuracy": 0.878,
+   "precision": 0.8783,
+   "recall": 0.8279,
+   "f1": 0.8523
+  }
+ },
+ "M3_on_real_rjf_test": {
+  "v7": {
+   "auc": 0.790099451621898,
+   "n": 1096,
+   "accuracy": 0.7454,
+   "precision": 0.6369,
+   "recall": 0.5768,
+   "f1": 0.6054
+  },
+  "v6": {
+   "auc": 0.6649130960126406,
+   "n": 1096,
+   "accuracy": 0.6743,
+   "precision": 0.5194,
+   "recall": 0.504,
+   "f1": 0.5116
+  },
+  "v5": {
+   "auc": 0.6418366019146761,
+   "n": 1096,
+   "accuracy": 0.6569,
+   "precision": 0.4928,
+   "recall": 0.4609,
+   "f1": 0.4763
+  }
+ },
+ "M4_overfit": {
+  "auc_fit": 0.9707,
+  "auc_test_v2": 0.9749,
+  "auc_test_orig": 0.9199,
+  "auc_test_real": 0.7901
+ },
+ "threshold_v7": 0.32000000000000006,
+ "calibrator": "platt+isotonic",
+ "top_features": {
+  "route_rank": 573.047,
+  "route_norm": 147.538,
+  "unverified_ratio": 81.449,
+  "listed_count": 79.011,
+  "years_req": 77.432,
+  "years_gap": 57.31,
+  "pref_cov": 56.741,
+  "stale_cov": 55.415,
+  "route_jdconf": 54.831,
+  "req_count": 52.812,
+  "sem_missing_mean": 48.902,
+  "fresh_missing": 47.867
+ }
+}

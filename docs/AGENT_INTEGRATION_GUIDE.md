@@ -1,7 +1,7 @@
 <div dir="rtl">
 
-# دليل الإدماج — Agent Handoff Guide (P8)
-## ربط محرك المطابقة الإنتاجي (v6) بالموقع بدل النسخة القديمة
+# دليل الإدماج — Agent Handoff Guide (P9)
+## ربط محرك المطابقة الإنتاجي (v7) بالموقع بدل النسخة القديمة
 
 > **لمن هذا الملف؟** لأي وكيل/مطور (human أو AI agent) هيستلم هذا المستودع ويكلّفه بوصل محرك المطابقة الجديد بالموقع مكان نظام التقييم القديم. كل الأرقام هنا **مقيسة فعلًا** — المراجعة البشرية الكاملة في [`P8_HUMAN_REVIEW.md`](P8_HUMAN_REVIEW.md) والتقرير الفني في [`P8_REPORT.md`](P8_REPORT.md).
 >
@@ -11,32 +11,32 @@
 
 ## 1) ما هو الـ Production Stack بالضبط؟
 
-الحزمة النهائية المطلقة للإنتاج (**P8**، محلية 100% بلا أي مفتاح خارجي):
+الحزمة النهائية المطلقة للإنتاج (**P9**، محلية 100% بلا أي مفتاح خارجي):
 
 | المكوّن | الملف | الحالة على الريبو |
 |---|---|---|
-| النموذج **v6** (27 فيتشر = 23 مجمّدة + 4 توجيه) | `model-engine/cv-analyzer-engine-v2/model_v6.json` | ✅ مرفوع |
-| معايرة conformal فوق v6 (Sadinle + novelty-extended + خريطة عائلات مصححة) | `model-engine/cv-analyzer-engine-v2/p8-calibration.json` | ✅ مرفوع |
+| النموذج **v7** (27 فيتشر، مدرَّب على بيانات حقيقية موسومة بشريًا أيضًا) | `model-engine/cv-analyzer-engine-v2/model_v7.json` | ✅ مرفوع |
+| معايرة conformal فوق v7 (Sadinle + novelty + كميات عائلات real-first من البيانات الحقيقية) | `model-engine/cv-analyzer-engine-v2/p9-calibration.json` | ✅ مرفوع |
 | قواميس التوجيه (49 مسارًا) | `model-engine/cv-analyzer-engine-v2/p7-route-profiles.json` | ✅ مرفوع |
 | OCR محلي (عربي+إنجليزي) | `model-engine/cv-analyzer-engine-v2/tessdata-local/` (ara+eng) | ✅ مرفوع |
 | خادم HTTP الإنتاجي | `model-engine/cv-analyzer-engine-v2/serve-p7.ts` | ✅ مرفوع (defaults على v6+p8cal) |
 | طبقة الابتلاع (أقسام EN/AR + OCR + DOCX) | `model-engine/cv-analyzer-engine-v2/ingest.ts` | ✅ مرفوع |
 | محرك القرار (conformal + Saabas + بوابة الأدلة) | `model-engine/cv-analyzer-engine-v2/p3-inference.ts` | ✅ مرفوع |
-| عينة تعادل بايثون/TS (20 صفًا حقيقيًا) | `model-engine/cv-analyzer-engine-v2/p8_parity_sample.json` | ✅ مرفوع |
-| عقود الإنتاج (34) | `model-engine/cv-analyzer-engine-v2/test-p8-inference.ts` | ✅ مرفوع |
+| عينة تعادل بايثون/TS (20 صفًا حقيقيًا) | `model-engine/cv-analyzer-engine-v2/p9_parity_sample.json` | ✅ مرفوع |
+| عقود الإنتاج (37) | `model-engine/cv-analyzer-engine-v2/test-p9-inference.ts` | ✅ مرفوع |
 | عقود الابتلاع (44) | `model-engine/cv-analyzer-engine-v2/test-ingest.ts` | ✅ مرفوع |
 
-**الأرقام المرجعية (كلها مقيسة على القسمين المجمّدين):** F1 اختبار v2 = 0.8386 · F1 القسم الأصلي = **0.8523** · فجوة أوفرفيت 0.009 · conformal label-in-set = **0.9566/0.9338** · دقة المجيبين = 0.9552/0.9231 · تعادل py/ts = 0.00e+0 · الضغط: 50 تقييمًا بـp95=27ms · هلوسة 0/22.
+**الأرقام المرجعية (كلها مقيسة):** F1 اختبار v2 = **0.8662** · F1 القسم الأصلي = 0.8379 · **الاختبار الحقيقي المجمّد (1,096 زوجًا حقيقيًا بشري التوسيم): F1 0.605 / AUC 0.790** (كان 0.476/0.642 قبل P9) · conformal label-in-set = **0.959 (v2) · 0.909 (الأصلي) · 0.909 (الحقيقي)** كلها فوق الاسمي 90% · تعادل py/ts = 0.00e+0 · الضغط: 50 تقييمًا p95=62ms · هلوسة 0/22.
 
 ## 2) التشغيل في 3 خطوات
 
 ```bash
 cd model-engine/cv-analyzer-engine-v2
 npm install                                  # مرة واحدة
-npx tsx test-p8-inference.ts                  # يجب أن يطبع: 34 passed, 0 failed
-npx tsx serve-p7.ts                           # defaults: model_v6.json + p8-calibration.json
+npx tsx test-p9-inference.ts                  # يجب أن يطبع: 37 passed, 0 failed
+npx tsx serve-p7.ts                           # defaults: model_v7.json + p9-calibration.json
 # PORT (default 8787), HOST (default 127.0.0.1)
-# لا حاجة لأي P7_MODEL/P7_CAL — الحزمة النهائية هي الافتراضية
+# لا حاجة لأي P7_MODEL/P7_CAL — الحزمة النهائية (v7) هي الافتراضية
 ```
 
 متطلبات النظام للـOCR: `tesseract 5.x` + `pdftoppm` (poppler-utils) — **كلاهما حزم لينكس قياسية مجانية، لا مفاتيح، لا خدمات سحابية**. الـe5 محلي تحت `models/Xenova/multilingual-e5-small` (سكربت التحميل: `scripts/download_e5_model.sh` — مرة واحدة).
@@ -97,21 +97,21 @@ curl -s -X POST http://127.0.0.1:8787/evaluate \
 ## 6) عقود ما قبل الإطلاق (shipped مع الكود — لا تتخطَّ)
 
 ```bash
-npx tsx test-p8-inference.ts      # 34/34: parity, additivity, fail-closed, BBSE, metrics
+npx tsx test-p9-inference.ts      # 37/37: parity, additivity, fail-closed, BBSE, evidence gate, metrics
 npx tsx test-ingest.ts            # 44/44: أقسام EN/AR, PDF/DOCX/OCR, JD, fail-closed
 npx tsx test-p7-hallucination.ts  # 0/22 حقن هلوسة
 ```
 
 ## 7) ترقية من النسخة القديمة (serve-p5/v3.2)
 
-| القديم (v3.2) | الجديد (P8/v6) |
+| القديم (v3.2) | الجديد (P9/v7) |
 |---|---|
 | 23 فيتشر | 27 فيتشر (+4 توجيه) |
 | القرار من score فقط | القرار + **بوابة أدلة استشارية** |
 | بلا ابتلاع (نص فقط) | **PDF/DOCX/صور + OCR عربي** |
 | تقسيم عتبات 21 عقدًا | 34 عقدًا (parity + routing + evidence) |
-| F1 (أصلي) 0.696 | **0.8523** |
-| المجيبون 41.5% بدقة 0.832 | المجيبون **91.8%** بدقة **0.9552** |
+| F1 (أصلي) 0.696 | **0.8379** · (حقيقي: 0.476→**0.605**) |
+| المجيبون 41.5% بدقة 0.832 | v2: المجيبون **90%** بدقة **0.954** · الحقيقي: المجيبون 46.9% بدقة 0.805 (امتناع صادق) |
 
 **خطوات الترقية:** (1) أوقف serve-p5 · (2) شغّل serve-p7 (نفس الجهاز، نفس node) · (3) وجّه كول الواجهة من `/decide`-only إلى `/evaluate` (أو `/ingest` للملفات) · (4) اعرض حالات abstain/evidenceGate كما في §4.
 

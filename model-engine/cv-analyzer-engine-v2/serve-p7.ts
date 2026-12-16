@@ -41,8 +41,8 @@ import { buildFeatures, type CvInput, type JdInput, type Features } from './feat
 
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = process.env.HOST ?? '127.0.0.1';
-const MODEL = process.env.P7_MODEL || 'model_v6.json';
-const CAL = process.env.P7_CAL || 'p8-calibration.json';
+const MODEL = process.env.P7_MODEL || 'model_v7.json';
+const CAL = process.env.P7_CAL || 'p9-calibration.json';
 
 const eng = new P3Engine(MODEL, CAL);
 const router = new RouteRouter(JSON.parse(fs.readFileSync('p7-route-profiles.json', 'utf8')));
