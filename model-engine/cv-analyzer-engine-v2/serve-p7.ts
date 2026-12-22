@@ -41,11 +41,14 @@ import { buildFeatures, type CvInput, type JdInput, type Features } from './feat
 
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = process.env.HOST ?? '127.0.0.1';
-// v10 (clean retrain) is the production default: the nosem 24-feature model
-// over the CLEAN tree-JD router profiles + unified 49/49 family map — no e5
-// needed, zero train/serve skew. v9/v8/v7 stay loadable via P7_MODEL/P7_CAL.
-const MODEL = process.env.P7_MODEL || 'model_v10_nosem.json';
-const CAL = process.env.P7_CAL || 'p9-calibration-v10-nosem.json';
+// v10.1 (the clean retrain that closes train/serve skew) is the production
+// default: the nosem 24-feature anti-bloat depth-6 model over the CLEAN
+// tree-canonical-JD router profiles (zero raw CVs / zero ESCO prose unigrams)
+// + the exclude_hints ontology ("star schema, snowflake" no longer extracts
+// the Snowflake cloud DW) + max-F1 calibration thresholds floored at
+// 0.85*global. v10/v9/v8/v7 stay loadable via P7_MODEL/P7_CAL.
+const MODEL = process.env.P7_MODEL || 'model_v10_1_nosem.json';
+const CAL = process.env.P7_CAL || 'p9-calibration-v10_1-nosem.json';
 
 const eng = new P3Engine(MODEL, CAL);
 const router = new RouteRouter(JSON.parse(fs.readFileSync('p7-route-profiles.json', 'utf8')));

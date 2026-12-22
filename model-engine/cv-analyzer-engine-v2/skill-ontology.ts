@@ -21,7 +21,7 @@ export function normalizeTerm(input: string): string {
 
 // ---------- snapshot types (what the importer exports) ----------
 export interface NodeRec  { id: number; key: string; label: string; kind: string; domain: string }
-export interface AliasRec { node_id: number; alias_norm: string; needs_context: boolean; context_hints: string[] | null }
+export interface AliasRec { node_id: number; alias_norm: string; needs_context: boolean; context_hints: string[] | null; exclude_hints?: string[] | null }
 export interface EdgeRec  { src_id: number; dst_id: number; relation: string; weight: number }
 export interface Snapshot { version: string; nodes: NodeRec[]; aliases: AliasRec[]; edges: EdgeRec[] }
 
@@ -80,7 +80,7 @@ export class SkillOntology {
     const indeg = new Map<number, number>();
     for (const id of this.nodes.keys()) indeg.set(id, 0);
     for (const edges of this.up.values()) for (const e of edges) indeg.set(e.dst_id, (indeg.get(e.dst_id) ?? 0) + 1);
-    const queue = [...indeg].filter(([, d]) => d === 0).map(([id]) => id);
+    const queue = [...indeg].filter(([, d]) => d === 0).map(([id, id2]: [number, number] => id);
     const order: number[] = [];
     while (queue.length) {
       const u = queue.shift()!;
@@ -116,7 +116,13 @@ export class SkillOntology {
         if (!cands) continue;
         const around = new Set(tokens.slice(Math.max(0, i - CONTEXT_WINDOW), i + n + CONTEXT_WINDOW));
         for (const a of cands) {
-          if (a.needs_context && !(a.context_hints ?? []).some(h => around.has(normalizeTerm(h)))) {
+          const hasPosHint = (a.context_hints ?? []).some(h => around.has(normalizeTerm(h)));
+          if (a.needs_context && !hasPosHint) {
+            skipped.push(tokens.slice(i, i + n).join(' '));
+            continue;
+          }
+          // v10.1: optional negative-context guard (e.g. "star schema, snowflake" should not trigger Snowflake cloud DW)
+          if (a.exclude_hints?.length && a.exclude_hints.some(h => around.has(normalizeTerm(h))) && !hasPosHint) {
             skipped.push(tokens.slice(i, i + n).join(' '));
             continue;
           }
