@@ -80,7 +80,7 @@ export class SkillOntology {
     const indeg = new Map<number, number>();
     for (const id of this.nodes.keys()) indeg.set(id, 0);
     for (const edges of this.up.values()) for (const e of edges) indeg.set(e.dst_id, (indeg.get(e.dst_id) ?? 0) + 1);
-    const queue = [...indeg].filter(([, d]) => d === 0).map(([id, id2]: [number, number] => id);
+    const queue = [...indeg].filter(([, d]) => d === 0).map(([id]) => id);
     const order: number[] = [];
     while (queue.length) {
       const u = queue.shift()!;
