@@ -35,7 +35,9 @@ export class XgbModel {
     while (node.leaf === undefined) {
       const raw = f[node.split!];
       let next: number;
-      if (raw === undefined || Number.isNaN(raw)) next = node.missing!;
+      // v10: null === missing too (feature vectors arriving from JSON — e.g.
+      // parity samples / API payloads — serialize NaN as null)
+      if (raw === undefined || raw === null || Number.isNaN(raw)) next = node.missing!;
       else next = Math.fround(raw) < Math.fround(node.split_condition!) ? node.yes! : node.no!;   // XGBoost: yes when x < cond
       node = node.children!.find(c => c.nodeid === next)!;
     }

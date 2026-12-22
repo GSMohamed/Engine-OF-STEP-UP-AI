@@ -47,49 +47,102 @@ const jdYears = (t: string): number => {
 // ---------- CV side ----------
 const EDU_LINE = /university|college|bachelor|master|b\.?sc|m\.?sc|faculty|school|جامعة|كلية|بكالوريوس/i;
 const RANGE = /\b((?:19|20)\d{2})\s*(?:-|–|—|to|until|till|إلى|الى)\s*((?:19|20)\d{2}|present|current|now|ongoing|حتى الآن|الآن|الان)/gi;
+// month-anchored ranges: "Jan 2024 - Mar 2025", "March 2024 – Present"
+const RANGE_MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+((?:19|20)\d{2})\s*(?:-|–|—|to|until|till|إلى|الى)\s*(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?((?:19|20)\d{2}|present|current|now|ongoing|حتى الآن|الآن|الان)/gi;
+// single years mentioned inside an EXPERIENCE-type section (v8 fix): a CV that
+// lists training/internship entries by year ("ITI 2024", "Digital Egypt 2026")
+// carries real, dated experience even without a from-to range.
+const SINGLE_YEAR = /\b((?:19|20)\d{2})\b/g;
 
-/** Union of year ranges (overlaps counted once). Education lines are skipped. */
+const SECTION_HEAD = /^\s*(?:EXPERIENCE|EXPERIENCE\s*&\s*TRAINING|WORK\s+EXPERIENCE|PROFESSIONAL\s+EXPERIENCE|INTERNSHIPS?|TRAININGS?|EMPLOYMENT|PRACTICAL\s+EXPERIENCE|الخبرات?|الخبرة\s*العملية|التدريب(?:ات)?)\b/i;
+const SECTION_END = /^(experience|work experience|professional experience|education|education details|company details|achievements|tasks|projects|certifications?|summary|profile|languages|الخبرات|الخبرة العملية|التعليم|المشاريع|الشهادات|اللغات|ملخص مهني)\b/i;
+
+/** Union of year ranges (overlaps counted once). Education lines are skipped.
+ * v8: also counts month-anchored ranges and single-year experience entries
+ * (merged by the same interval-union, so a year already inside a range adds 0). */
 export function estimateYears(text: string, nowYear = new Date().getFullYear()): { years: number; known: boolean } {
   const iv: [number, number][] = [];
-  for (const line of text.split(/\r?\n/)) {
+  const lines = text.split(/\r?\n/);
+  let expActive = false;
+  for (const line of lines) {
+    if (SECTION_HEAD.test(line)) expActive = true;
+    else if (SECTION_END.test(line.trim())) expActive = false;
     if (EDU_LINE.test(line)) continue;
     for (const m of line.matchAll(RANGE)) {
       const s = Number(m[1]);
       const e = /^\d/.test(m[2]) ? Number(m[2]) : nowYear;
       if (s <= e && e <= nowYear + 1 && e - s <= 45) iv.push([s, e]);
     }
+    RANGE_MONTH.lastIndex = 0;
+    for (const m of line.matchAll(RANGE_MONTH)) {
+      const s = Number(m[2]);
+      const e = /^\d/.test(m[4]) ? Number(m[4]) : nowYear;
+      if (s <= e && e <= nowYear + 1 && e - s <= 45) iv.push([s, e]);
+    }
+    // single years inside experience sections -> point-in-time activity markers.
+    // A lone year is NOT a 0-year gap: it evidences work IN that year. Two
+    // markers 2+ years apart evidence a professional SPAN (report case 4:
+    // "ITI 2024" + "Digital Egypt 2026" = at least ~2y of dated activity).
+    if (expActive && !EDU_LINE.test(line)) {
+      for (const m of line.matchAll(SINGLE_YEAR)) {
+        const y = Number(m[1]);
+        if (y <= nowYear + 1) iv.push([y, y]);
+      }
+    }
   }
   if (iv.length) {
     iv.sort((a, b) => a[0] - b[0]);
-    let total = 0, [cs, ce] = iv[0];
-    for (const [s, e] of iv.slice(1)) { if (s <= ce) ce = Math.max(ce, e); else { total += ce - cs; cs = s; ce = e; } }
+    // widen each single-year marker to a [y, y+1) activity year so the union
+    // counts time, then merge (classic ranges already span their full width)
+    let total = 0, [cs, ce] = [iv[0][0], iv[0][0] === iv[0][1] ? iv[0][0] + 1 : iv[0][1]];
+    for (const [s, e] of iv.slice(1)) {
+      const ee = s === e ? s + 1 : e;                       // marker -> 1y
+      if (s <= ce) ce = Math.max(ce, ee);
+      else { total += ce - cs; cs = s; ce = ee; }
+    }
     return { years: total + (ce - cs), known: true };
   }
   const m = text.match(/(\d{1,2})\s*\+?\s*(?:years|yrs|سنوات|سنة|سنين)/i);       // stated claim, weaker evidence
   return m ? { years: Number(m[1]), known: true } : { years: 0, known: false };
 }
 
-const SECTION_END = /^(experience|work experience|professional experience|education|education details|company details|achievements|tasks|projects|certifications?|summary|profile|languages|الخبرات|التعليم|المشاريع|الشهادات)\b/i;
-/** Terms the candidate LISTS in a skills section (used for the unverified ratio). */
+/** Terms the candidate LISTS in a skills section (used for the unverified ratio). English + Arabic headers (P2).
+ * v8: headers may be COMPOSITE ("CORE & TECHNICAL SKILLS", "SKILLS & TOOLS",
+ * "TECHNICAL & SOFT SKILLS") and may mix '&' with '_'; the list continues
+ * over Category: skill, skill lines under the header, not just comma runs. */
 export function listedTerms(text: string): string[] {
   const lines = text.split(/\r?\n/);
-  const head = /^\s*(technical\s+skills|core\s+skills|skills|tech\s+stack|technologies)\s*[:\-]?\s*(.*)$/i;
+  const head = /^\s*(?:technical\s*(?:&|and)?\s*(core\s*)?skills?|core\s*(?:&|and)?\s*technical\s*skills?|core\s+skills|skills(?:\s*(?:&|and)\s*(?:tools|abilities|expertise)?)?|tech\s+stack|technologies|المهارات التقنية|المهارات|الخبرات التقنية)\s*[:\-–]?\s*(.*)$/i;
   const out: string[] = [];
   for (let i = 0; i < lines.length; i++) {
-    const m = lines[i].match(head);
+    const m = lines[i].match(head) || lines[i].match(AR_SKILLS_HEAD);
     if (!m) continue;
     const chunk = [m[2]];
     for (let j = i + 1; j < lines.length && j < i + 12; j++) {
       const l = lines[j].trim();
-      if (!l || SECTION_END.test(l)) break;
+      if (!l || SECTION_END.test(l) || head.test(lines[j])) break;   // next header starts a new list
       chunk.push(l);
     }
     const rawString = chunk.join(',');
-    if ((rawString.match(/[,|;]/g) || []).length < 2) continue;
-    for (const piece of rawString.split(/[,|;]+/)) {
-      const t = piece.replace(/^[\s\-*]+/, '').trim();
-      const stopwords = /^(and|or|with|using|for|in|the|a|an|of|to|is|on)$/i;
-      const isJunk = /university|institute|college|school|company|maharashtra/i.test(t);
+    // a real skills list has separators OR several "Category: skill, skill" lines;
+    // a prose sentence (no separators) is not a list
+    const seps = (rawString.match(/[,،|;]/g) ?? []).length;
+    if (seps < 2) {
+      const catLines = chunk.filter(c => /^[^,،]{0,30}:/.test(c.trim()) && c.includes(',')).length;
+      if (catLines < 2) continue;
+    }
+    for (const piece of rawString.split(/[,،|;]+/)) {          // Arabic comma too
+      // strip a leading "Category:" prefix before the term test (v8)
+      // v9: balanced-paren cleanup — a list fragment may keep a trailing
+      // ')' ("Power BI (DAX)" -> "Power BI", "Power Pivot)") or split
+      // "Analysis: Cash Flow, IRR)" mid-paren; drop orphan ')' pieces and
+      // strip the paren-group when it is not closed on the piece.
+      let t = piece.replace(/^[\s\-*•]+/, '').replace(/^[^:]{1,28}:\s*/, '').trim();
+      if (t.endsWith(')') && !t.includes('(')) continue;      // orphan closer: "IRR)"
+      if (t.endsWith(')')) t = t.replace(/\s*\([^()]*\)\s*$/, '').trim();  // "Power BI (DAX)"
+      if (!t) continue;
+      const stopwords = /^(and|or|with|using|for|in|the|a|an|of|to|is|on|في|مع|و|على)$/i;
+      const isJunk = /university|institute|college|school|company|maharashtra|جامعة|كلية/i.test(t);
       if (!isJunk && t.length >= 2 && t.length <= 40 && t.split(/\s+/).length <= 3 && !stopwords.test(t)) {
         out.push(t);
       }
@@ -113,7 +166,9 @@ function titleSim(a: string, b: string): number {
   return inter / (A.size + B.size - inter);
 }
 const seniority = (t: string) => (/\b(intern|trainee|junior|jr)\b/i.test(t) ? 0 : /\b(senior|sr|lead|principal|staff|head|architect)\b/i.test(t) ? 2 : 1);
-const ROLE_LINE = /(developer|engineer|analyst|scientist|devops|designer|architect|tester|\bqa\b|مهندس|مطور)/i;
+const ROLE_LINE = /(developer|engineer|analyst|scientist|devops|designer|architect|tester|\bqa\b|مهندس|مطور|محلل بيانات|مطور ويب)/i;
+/** Arabic section header for a skills list (P2): المهارات التقنية: ... */
+const AR_SKILLS_HEAD = /^\s*(المهارات التقنية|المهارات|مهاراتي|الخبرات التقنية)\s*[:\-–]?\s*(.*)$/;
 const cvTitle = (cv: CvInput) => cv.title ?? cv.text.split(/\r?\n/).slice(0, 10).find(l => ROLE_LINE.test(l) && l.length < 80) ?? '';
 
 // ---------- main ----------
@@ -153,7 +208,14 @@ export async function buildFeatures(
     req_direct_cov: reqIds.length ? reqCov.items.filter(i => i.via === 'direct').length / reqIds.length : 0,
     req_count: reqIds.length,
     req_missing_count: missing.length,
-    pref_cov: prefIds.length ? prefCov.score : 0,
+    // v10 fix: when the JD lists NO preferred skills (pref_count === 0) the
+    // candidate must NOT be punished (old value 0.0 cost -0.19..-0.25 to every
+    // pair with an unpreferring JD). v10 semantics: NaN ("no signal" — the
+    // spec's first choice) so the +1 monotone constraint stays causally valid:
+    // when no prefs are asked, the feature carries no information; xgboost
+    // routes it to the learned missing branch. Identical in training
+    // extraction and serving (GSM_V10_FINAL_RETRAIN_PLAN step 2.1).
+    pref_cov: prefIds.length ? prefCov.score : NaN,
     pref_count: prefIds.length,
     sem_missing_mean: sem.meanMax,
     sem_missing_max: sem.maxMax,
