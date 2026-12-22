@@ -11,8 +11,15 @@
 //   route_cos    — cosine of the CV's routing vector and the JD's
 //   route_jdconf — JD self-routing margin: top / second-best
 //
-// JD track resolution: the explicit 'Job Title: <track>' header when
-// present, else the JD self-routing argmax (works for real-world JDs).
+// JD track resolution (v8 fix for the live-test routing failures):
+//   1. explicit header (Job Title: / Position Title: / Role: / Job Role:)
+//      with decoration stripping — the raw header line almost never equals
+//      an official track verbatim ("Data Analyst (Remote — Immediate Start)",
+//      "Junior Data Scientist — Predictive Analytics");
+//   2. token-subset containment ("Business Intelligence Developer" ⊂
+//      "Business Intelligence (BI) Developer") when unambiguous;
+//   3. JD self-routing argmax (works for real-world JDs with no header).
+// The SAME ladder runs in the Python training pipeline, so parity holds.
 // Pure deterministic text statistics — nothing is extracted, nothing is
 // invented: the zero-hallucination contract is untouched.
 // =====================================================================
@@ -26,6 +33,9 @@ export interface RouteProfiles {
 }
 
 const WORD = /[a-z0-9\u0600-\u06FF]+/g;
+const HDR_RE = /(?:job\s*title|position\s*title|^role|job\s*role)\s*[:\-]\s*([^\n]{3,80})/im;
+const SENIOR_WORDS = new Set(['junior', 'senior', 'sr', 'jr', 'lead', 'principal', 'staff', 'associate', 'entry', 'level']);
+const STOP = new Set(['the', 'a', 'of', 'and', 'in', 'i']);
 
 export function toks(t: string): string[] {
   const out: string[] = [];
@@ -33,9 +43,16 @@ export function toks(t: string): string[] {
   return out;
 }
 
+/** Content tokens of a title (lowercased, punctuation/parentheticals/seniority dropped). */
+function titleTokenSet(t: string): Set<string> {
+  const bare = t.toLowerCase().replace(/\s*[\(\[\-–—].*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  return new Set(bare.split(/\s+/).filter(w => w && !STOP.has(w) && !SENIOR_WORDS.has(w)));
+}
+
 export class RouteRouter {
   private tracks: string[];
   private profiles: Record<string, Map<string, number>>;
+  private trackTokSets: Map<string, Set<string>> = new Map();
   readonly nTracks: number;
 
   constructor(payload: RouteProfiles) {
@@ -43,6 +60,7 @@ export class RouteRouter {
     this.profiles = {};
     for (const t of this.tracks) {
       this.profiles[t] = new Map(Object.entries(payload.profiles[t] ?? {}));
+      this.trackTokSets.set(t, titleTokenSet(t));
     }
     this.nTracks = this.tracks.length;
   }
@@ -63,16 +81,57 @@ export class RouteRouter {
         const c = cv.get(w);
         if (c) s += x * (1.0 + 0.1 * Math.min(1.0, Math.log1p(c)));
       }
-      if (jdt.has(t)) s += 0.15;
+      // v8 fix: the boost used to test `jdt.has(t)` — tokenized JD text against
+      // the FULL track name ('Data Analyst') — which can never match. Compare
+      // in the same token space instead.
+      if (this.trackTokSets.get(t) && [...this.trackTokSets.get(t)!].every(w => jdt.has(w))) s += 0.15;
       out.set(t, s);
     }
     return out;
   }
 
-  /** The pair's JD track: header when present, else self-routing argmax. */
+  /**
+   * Title -> official track resolution ladder (v8 fix; the frozen protocol):
+   *   1. header candidates (Job Title:/Position Title:/Role:/Job Role:, the
+   *      jdTitle argument, or a short colon-free first line),
+   *      decorations stripped, matched EXACTLY on content tokens;
+   *   2. unambiguous token-SUBSET containment either way;
+   *   3. null (caller falls back to self-routing argmax).
+   * `firstLine` default ON mirrors the Python pipeline; serving passes the
+   * site's job title through jdTitle, which takes precedence over it.
+   */
+  resolveTitleTrack(jdText: string, jdTitle = '', useFirstLine = true): string | null {
+    const cands: string[] = [];
+    const m = jdText.match(HDR_RE);
+    if (m) cands.push(m[1].trim());
+    if (jdTitle.trim()) cands.push(jdTitle.trim());
+    if (useFirstLine) {
+      const first = jdText.split(/\r?\n/)[0]?.trim() ?? '';
+      // a plausible title line: short, no colon (else it's a header/label), no trailing period
+      if (first && first.length <= 80 && !first.includes(':') && !/[.!?]$/.test(first)) cands.push(first);
+    }
+    for (const c of cands) {
+      const ct = this.trackTokSets.get(this.tracks[0]) !== undefined ? titleTokenSet(c) : titleTokenSet(c);
+      if (!ct.size) continue;
+      for (const name of this.tracks) {
+        const nt = this.trackTokSets.get(name)!;
+        if (nt.size === ct.size && [...ct].every(w => nt.has(w))) return name;
+      }
+      const sub = this.tracks.filter(name => {
+        const nt = this.trackTokSets.get(name)!;
+        const aSub = [...ct].every(w => nt.has(w)) && nt.size > ct.size;
+        const bSub = [...nt].every(w => ct.has(w)) && ct.size > nt.size;
+        return aSub || bSub;
+      });
+      if (sub.length === 1) return sub[0];
+    }
+    return null;
+  }
+
+  /** The pair's JD track: title ladder when it resolves, else self-routing argmax. */
   jdTrackOf(jdText: string, jdTitle = ''): string | null {
-    const m = jdText.match(/^Job Title:\s*(.+)$/m);
-    if (m && this.tracks.includes(m[1].trim())) return m[1].trim();
+    const byTitle = this.resolveTitleTrack(jdText, jdTitle);
+    if (byTitle) return byTitle;
     const sc = this.routeScores(jdText, jdTitle, jdText);
     let best: string | null = null; let bestV = -Infinity;
     for (const [t, v] of sc) {
@@ -113,16 +172,32 @@ export class RouteRouter {
   }
 
   /** The 4 routing features for a (CV, JD) pair.
-   *  Semantics are EXACT-TRACK (identical to the training-time router in
-   *  system/p7/build_features_v5.py). The familyBestTrack helper exists for
-   *  the integration layer only; using it here would shift 30% of frozen
-   *  test rows off their training-time feature values (train/serve skew). */
+   *  Track resolution uses the v8 title ladder (header decorations, subset
+   *  containment, first line) with a family-level fallback for the
+   *  route_norm/rank measurements: when the JD's resolved track has zero
+   *  CV support but its FAMILY has a best track that does, the norm/rank
+   *  are measured on the family-best track — the unit the conformal layer
+   *  calibrates over. A candidate with req_cov=1.0 inside the same family
+   *  can no longer be crushed to route_norm≈0 by a title-vs-body naming
+   *  drift alone. The Python training pipeline mirrors this exactly. */
   routeFeatures(cvText: string, jdTitle: string, jdText: string): {
     route_norm: number; route_rank: number; route_cos: number; route_jdconf: number;
   } {
     const scores = this.routeScores(cvText, jdTitle, jdText);
     const jself = this.routeScores(jdText, jdTitle, jdText);
-    const tJd = this.jdTrackOf(jdText, jdTitle);
+    let tJd = this.resolveTitleTrack(jdText, jdTitle);
+    if (tJd === null) {
+      let best: string | null = null; let bestV = -Infinity;
+      for (const [t, v] of jself) {
+        if (best === null || v > bestV + 1e-12 || (Math.abs(v - bestV) <= 1e-12 && t < best)) { best = t; bestV = v; }
+      }
+      tJd = best;
+    }
+    // family fallback when the resolved track has no CV signal at all
+    if (tJd !== null && (scores.get(tJd) ?? 0) <= 0) {
+      const famBest = this.familyBestTrack(cvText, tJd);
+      if (famBest !== tJd && (scores.get(famBest) ?? 0) > 0) tJd = famBest;
+    }
 
     let rn = 0.0, rr = this.nTracks;
     if (tJd !== null && scores.has(tJd)) {
