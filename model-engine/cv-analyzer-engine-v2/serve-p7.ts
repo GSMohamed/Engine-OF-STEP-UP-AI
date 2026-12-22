@@ -41,8 +41,11 @@ import { buildFeatures, type CvInput, type JdInput, type Features } from './feat
 
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = process.env.HOST ?? '127.0.0.1';
-const MODEL = process.env.P7_MODEL || 'model_v7.json';
-const CAL = process.env.P7_CAL || 'p9-calibration.json';
+// v10 (clean retrain) is the production default: the nosem 24-feature model
+// over the CLEAN tree-JD router profiles + unified 49/49 family map — no e5
+// needed, zero train/serve skew. v9/v8/v7 stay loadable via P7_MODEL/P7_CAL.
+const MODEL = process.env.P7_MODEL || 'model_v10_nosem.json';
+const CAL = process.env.P7_CAL || 'p9-calibration-v10-nosem.json';
 
 const eng = new P3Engine(MODEL, CAL);
 const router = new RouteRouter(JSON.parse(fs.readFileSync('p7-route-profiles.json', 'utf8')));
@@ -51,6 +54,19 @@ const router = new RouteRouter(JSON.parse(fs.readFileSync('p7-route-profiles.jso
 router.setFamilyMap((eng.cal as any).family_of_track ?? {});
 const t0 = Date.now();
 let served = 0;
+
+/** Feature adapter: the pipeline always computes the full 27-feature vector;
+ * a NOSEM model (24 features, e.g. model_v9_nosem) must not receive the
+ * sem_* keys — assertFeatures is fail-closed on unknown names. Subselect
+ * EXACTLY the model's feature_names, keeping the full vector for the API
+ * response (so callers still see the whole evidence). */
+function featuresForModel(feats: Record<string, number>): Record<string, number> {
+  const want = (eng as any).names as string[] | undefined;
+  if (!want) return feats;
+  const out: Record<string, number> = {};
+  for (const n of want) out[n] = feats[n] ?? 0;
+  return out;
+}
 
 // ---- full-pipeline engine (lazy: e5 weighs ~118MB, load on first use) ----
 const ONTOLOGY = process.env.P7_ONTOLOGY || 'ontology.snapshot.json';
@@ -69,8 +85,12 @@ async function getPipeline(): Promise<{ ont: SkillOntology; matcher: SemanticMat
     matcher = new SemanticMatcher(emb);
     console.log('[serve-p7] e5 embedder loaded (local ONNX, offline)');
   } catch (e: any) {
-    // e5 unavailable => semantic features degrade to 0 (the model was trained
-    // with a no-sem variant too; decisions stay valid, slightly less recall)
+    // e5 unavailable => semantic features degrade to 0. This is an OFFICIALLY
+    // SUPPORTED mode (report problem 2): a model trained without the sem_*
+    // features would avoid the train/serve skew entirely; with v8 the sem_*
+    // weights simply lose their contribution and the decision stays valid
+    // (slightly less recall). The e5 download is one command:
+    //   bash scripts/download_e5_model.sh   (~118MB, Xenova/multilingual-e5-small)
     console.warn('[serve-p7] e5 not available, semantic features degraded:', String(e?.message ?? e).slice(0, 120));
   }
   fullPipe = { ont, matcher };
@@ -298,7 +318,7 @@ const server = http.createServer(async (req, res) => {
         const jdTrack = router.jdTrackOf(body.jdText, jdTitle);
         out.route = { features: router.routeFeatures(ing.text, jdTitle, body.jdText), jdTrack };
         out.features = feats;
-        out.decision = eng.decide(feats as any, jdTrack ?? undefined, 1.0);
+        out.decision = eng.decide(featuresForModel(feats), jdTrack ?? undefined, 1.0);
       }
       served++;
       out.latencyMs = Number((Date.now() - t).toFixed(1));
@@ -324,7 +344,7 @@ const server = http.createServer(async (req, res) => {
       const jdTitle = typeof body.jdTitle === 'string' && body.jdTitle.trim() ? body.jdTitle : (jd.title ?? '');
       const feats = await fullFeatures(cvText, jdTitle, jdText);
       const jdTrack = router.jdTrackOf(jdText, jdTitle);
-      const decision = eng.decide(feats as any, jdTrack ?? undefined, typeof body.mult === 'number' ? body.mult : 1.0);
+      const decision = eng.decide(featuresForModel(feats), jdTrack ?? undefined, typeof body.mult === 'number' ? body.mult : 1.0);
       served++;
       return json(res, 200, {
         cvSections: secs.map(s => ({ kind: s.kind, header: s.header, text: s.text })),
