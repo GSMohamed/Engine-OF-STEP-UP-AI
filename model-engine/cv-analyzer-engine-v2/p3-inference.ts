@@ -186,10 +186,13 @@ export class P3Engine {
       while (node.leaf === undefined) {
         const f: string = node.split;
         const v = features[f];
-        const goYes = v === undefined || Number.isNaN(v) ||
-          Math.fround(v) < Math.fround(node.split_condition);
-        const takenId = goYes ? node.yes : node.no;
-        const otherId = goYes ? node.no : node.yes;
+        // v10: NaN/null/undefined follow the tree's learned missing branch
+        // (xgb-inference walk semantics), so additivity holds under the v10
+        // pref_cov=NaN semantics: sum(phi) === margin - E[root] exactly.
+        const isMissing = v === undefined || v === null || Number.isNaN(v);
+        const takenId = isMissing ? node.missing
+          : (Math.fround(v) < Math.fround(node.split_condition) ? node.yes : node.no);
+        const otherId = takenId === node.yes ? node.no : node.yes;
         const taken = node.children.find((c: any) => c.nodeid === takenId)!;
         const other = node.children.find((c: any) => c.nodeid === otherId)!;
         const nT = this.leafCount(taken), nO = this.leafCount(other);
@@ -213,8 +216,6 @@ export class P3Engine {
   }
 
   // ---- subtree statistics (leaf-count weighted expectations), cached ----
-  private meanCache = new Map<number, number>();    // id(node) -> expectation
-  private leafCountCache = new Map<number, number>();
   private computeMeans(node: any): number {
     const k = id(node);
     let m = this.meanCache.get(k);
